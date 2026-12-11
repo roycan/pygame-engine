@@ -1,6 +1,6 @@
 # 🌀 RogueEdu — MISSION B-1: Three Shinobi, One Shared Game
 
-*(Mission B-1 · SG 13 · Chūnin Edition · VS Code Scroll · 30 minutes)*
+*(Mission B-1 · SG 13 · Chūnin Edition · VS Code Scroll · 35 minutes)*
 
 > **-promotion on record—** your squad cleared the C-rank missions, so the village
 > now issues you **chūnin** orders. B-rank work: one shared repository, three hands.
@@ -9,9 +9,12 @@
 
 **Name:** ______________________ **Squad:** ______ **My shinobi role:** ______________ **Machine:** ______
 
-**Sensei-prepared before today (you can trust it):** every machine is signed in to GitHub,
-your squad's team repository exists, Git identity is configured, and the baseline game
-was verified by the sensei.
+**Sensei-prepared before today (you can trust it):** every machine is signed in to
+GitHub, and the **baseline game** was verified by the sensei on the **sensei's
+repository** — the link posted on the LMS. Your squad's **own** repository does not
+exist yet: **your squad forges it in Phase 1, Step 1B.** One honest warning: a fresh
+machine may not know a shinobi's name yet. If Git ever asks for your **name and
+email**, that is normal — Rescue R-1 in Phase 1 fixes it in one minute.
 
 **The mission:** three shinobi. Two independent contributions. One playable game.
 One shared history. The mission succeeds when **both improvements live in one game you
@@ -45,9 +48,10 @@ interface at a time — that is the law.
 ![Loremaster](loremaster.png) ![Arena-Master](arena-master.png) ![Scout](scout.png)
 
 Each shinobi drives **their own machine** and their **own copy** (clone) of the squad
-repository — three shinobi, three independent histories. Squad of four? Welcome the
-**Co-Scout / Field Tester**: they pull the finished `main` independently and re-verify
-everything in Phase 5.
+repository — three shinobi, three independent histories. (The squad repository itself
+is born in Phase 1, Step 1B.) Squad of four? Welcome the **Co-Scout / Field Tester**:
+they clone the squad URL with everyone else, then pull the finished `main` again and
+re-verify everything in Phase 5.
 
 **⚠️ Why separate files?** Two shinobi editing two *different* files cannot collide on
 the same line — the usual source of merge fights. That makes a clean merge *likely*,
@@ -67,18 +71,76 @@ Saving a file is **not** committing. Committing is **not** pushing. Pushing does
 ## 🥷 PHASE 0 — Mission Briefing (1 min)
 
 Assign roles, sit at your machines, open this scroll on the Navigator's screen.
-Retrieve your squad's repository link from the **LMS (Google Classroom)** — your
-sensei posted it there — and write it here: `________________________________`
+Retrieve the **sensei's repository link** from the **LMS (Google Classroom)** and
+write it here: `________________________________`
+
+Your squad's **own** link does not exist yet — your squad forges it in Phase 1, and
+the founder writes it here: `________________________________`  *(Two links, two
+jobs: the sensei's link is the source; the squad link is your home. Never mix them.)*
 
 ---
 
-## 🥷 PHASE 1 — Clone the Village Game (5 mins, all three machines)
+## 🥷 PHASE 1 — Clone the Village, Then Make It Yours (9 mins — founder first, joiners right after)
 
-**Steps (each shinobi, own machine):**
-1. VS Code → **Welcome tab → "Clone Git Repository"** (or `Ctrl+Shift+P` →
-   **Git: Clone**). Paste the squad URL, choose **Documents**, **Open** when asked.
-2. ⚖️ Open a terminal in VS Code (`Ctrl+`\`), enter the game folder and run the
-   chakra check (Git Bash):
+![Phase 1, Step 1: Clone Git Repository](07-assets/welcome.jpeg)
+
+**Step 1A — Clone the sensei's game (every shinobi, own machine):**
+1. VS Code → **Welcome tab → "Clone Git Repository…"** (or `Ctrl+Shift+P` →
+   **Git: Clone**). Paste the **sensei's** URL, choose **Documents**, **Open** when
+   asked. What lands on your machine: the game files **and** a hidden `.git` folder —
+   the sensei's history. Step 1B is about that folder.
+
+**Step 1B — Make it your squad's own (Loremaster drives; Arena-Master & Scout: write
+your Phase 2 predictions while you wait):**
+
+The hidden `.git` folder is Git's **history vault** — every scroll this repository
+has ever sealed, starting with the sensei's. A squad needs its **own** vault and its
+**own** history. So the founder retires the sensei's vault and opens a fresh one:
+
+2. **Unhide the vault.** `Ctrl+,` (Settings) → search **`files.exclude`** → uncheck
+   **`**/.git`**. The hidden `.git` folder appears in the Explorer. *(VS Code hides
+   vaults by default so nobody pokes one by accident.)*
+3. **Delete the vault.** Right-click `.git` in the Explorer → **Delete**. *(The game
+   files stay on disk; the sensei's history is gone. Your folder is now just a folder
+   with a game in it — no repository at all. Exactly what we want: a blank page to
+   write squad history on.)* Then tick `**/.git` back on — hidden vaults are happy
+   vaults.
+4. **Open the squad vault.** Source Control panel (`Ctrl+Shift+G`) → **Initialize
+   Repository** (or `Ctrl+Shift+P` → **Git: Initialize Repository**).
+5. **Seal the first squad scroll:** click the **`+`** on the **Changes** header (stage
+   everything), message `baseline: sensei's verified game`, **Commit**.
+6. **Give the squad a home on GitHub:** click **Publish Branch** → **Publish to
+   GitHub private repository** → name it `rogue-edu-squad-1` (squad number!) → Enter.
+   GitHub opens in your browser: **this repository is your squad's now.**
+7. **Invite the squad:** on the GitHub page → **Settings → Collaborators → Add
+   people** → add Arena-Master's and Scout's usernames. They accept from their
+   GitHub notifications. *(No invite = no push. A teammate whose push later fails
+   with **403** comes back to this step.)*
+8. **Arena-Master & Scout:** Welcome tab → **Clone Git Repository…** → paste the
+   **squad's** URL (Loremaster's `rogue-edu-squad-1`), choose **Documents**, **Open**.
+
+*(If the LMS link is already your squad's **own** repository — not the sensei's —
+skip Step 1B: clone that link in Step 1A and you are already home.)*
+
+> 🛟 **Rescue R-1 — Git says "Please tell me who you are"** (or asks for a **name**
+> and **email**). Not a bug: every commit is **signed** with its author's name and
+> email, and this machine doesn't know your signature yet. Once per machine, in
+> Git Bash (⚖️):
+> ```
+> git config --global user.name "BraveKnight"
+> git config --global user.email "brave.knight@school.edu"
+> ```
+> Use the name and email your sensei gave you — ideally the email linked to your
+> GitHub account. Then click **Commit** again. You will never see this message on
+> this machine again.
+
+**Step 1C — the chakra check (every shinobi, on the squad repository):**
+9. ⚖️ Open a terminal — click the **`∨` next to `+`** in the terminal panel → choose
+   **Git Bash**. *(PowerShell speaks a different dialect. This scroll speaks Git
+   Bash — one interface at a time, the law.)*
+
+   ![Phase 1 — open Git Bash from the terminal panel's `∨` menu](07-assets/git-bash.jpeg)
+
    ```
    cd rogue_edu
    python check_my_class.py
@@ -93,19 +155,22 @@ sensei posted it there — and write it here: `________________________________`
 Summary: 3 passed, 0 warnings, 0 failures.
 ```
 
-3. ⚖️ Still in Git Bash, read your machine's history line:
-   ```
-   git log --oneline -1
-   ```
+10. ⚖️ Still in Git Bash, read your machine's history line:
+    ```
+    git log --oneline -1
+    ```
 
 **✅ Evidence 1 of 3 — Git history.** All three machines write the **same short hash**:
 `________`  (Three machines, one shared history. That is the point.)
 
-**If it differs:** a machine cloned before the sensei's final prep → re-clone (rescue card #5).
+**If it differs:** that machine cloned the **sensei's** repository instead of the
+**squad's** — delete the folder, re-clone the squad URL (Step 1A with the right link).
 
 ---
 
 ## 🥷 PHASE 2 — Two Paths Diverge (6 mins — Loremaster & Arena-Master in parallel; Scout plans)
+
+![Phase 2, Step 1: Click 'main' at bottom left → Select 'Create new branch…'](07-assets/create-new-branch.jpeg)
 
 **Loremaster (own machine, own clone):**
 1. Click the **branch name in the status bar** (bottom-left) → **Create new branch…**
@@ -147,6 +212,8 @@ branches growing in private. Nobody's game broke. **That is what branching is fo
 
 ## 🥷 PHASE 3 — Ledger Your Work (5 mins — Loremaster & Arena-Master in parallel)
 
+![Phase 3, Steps 1–4: Stage, Commit, and Publish](07-assets/commit.jpeg)
+
 **Each developer, on their own machine and branch:**
 1. Open the **Source Control panel** (`Ctrl+Shift+G`). Your file sits under
    **Changes** with an **M** badge. Predict first: has your edit entered history yet?
@@ -156,6 +223,8 @@ branches growing in private. Nobody's game broke. **That is what branching is fo
 3. Type a message that follows the formula, then click **Commit**:
    - Loremaster: `lore: Elder warns of the second slime and its strike range`
    - Arena-Master: `arena: second slime guards the grove`
+   *(Git refusing with "Please tell me who you are"? That is Rescue R-1 from Phase 1
+   — a signature problem, once per machine. Fix it, then click **Commit** again.)*
 4. Click **Publish Branch** (the cloud button). Your branch — which exists only on
    your machine until now — flies to GitHub. This is **push**.
 5. **Say what just happened:** my commit lives in ______ history and ______ history.
@@ -175,6 +244,8 @@ short hash: Loremaster `________` · Arena-Master `________`
 (Check the status bar. Merging onto the wrong branch is the classic Genin mistake —
 rescue card #4 tells the story.)
 
+![Phase 4, Steps 1–2: Pull & Merge](07-assets/pull-branch.jpeg)
+
 1. Status bar → switch to **`main`** → Source Control **⋯ menu → Pull**.
    *(Fetch happened in Phase 2; Pull = fetch + integrate into your working folder.)*
 2. `Ctrl+Shift+P` → **Git: Merge Branch…** → choose **`origin/feature/elder-lore`**.
@@ -190,6 +261,8 @@ rescue card #4 tells the story.)
 
 **Expected result:** `Summary: 3 passed, 0 warnings, 0 failures.` — and the top of
 your graph shows a **merge commit with two parents** (two lines flowing in).
+
+![Phase 4, Step 4: Evidence 2 of 3 — compare your graph to this one](07-assets/finish-log.jpeg)
 
 **✅ Evidence 2 of 3 — Integration.** Scout records:
 - Merge output said "no conflicts": ______ (VS Code merged without asking you to fix anything)
@@ -236,7 +309,7 @@ running the game proved the mission.**
 
 ---
 
-## 🥷 PHASE 6 — Evidence Scroll & Exit (3 mins)
+## 🥷 PHASE 6 — Evidence Scroll & Exit (4 mins)
 
 **Your three evidence categories — all three, or the mission is incomplete:**
 | # | Category | Where it lives |
@@ -255,6 +328,9 @@ running the game proved the mission.**
 4. The merge said "no conflicts." Did that prove the game works? What proved it?
    ______________________________________________
 5. **Fetch vs Pull:** what does `fetch` show you, and what does `pull` do on top of it?
+   ______________________________________________
+6. In Phase 1 you deleted the sensei's `.git` folder. What disappeared forever, what
+   stayed on your disk, and why did the squad need it gone?
    ______________________________________________
 
 **Rank earned:** ________  **Sensei stamp:** ________
