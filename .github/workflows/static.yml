@@ -1,10 +1,13 @@
 name: pages
 
-# Deploys the STATIC slide decks in slides/ to GitHub Pages.
+# Deploys the STATIC site to GitHub Pages: the OOP concept decks from
+# slides/ (at the site root, preserving every existing URL) plus the
+# mission scrolls from workshops/ (served at /workshops/, with the index
+# that links each scroll to its GitHub-rendered markdown).
 #
 # The Flask app itself stays on Render (in-memory GAMES, gunicorn --workers 1);
-# Pages serves ONLY the decks. Both host from the SAME repo, so new decks
-# committed under slides/ go live with zero copying and zero second repo.
+# Pages serves ONLY static files. Both host from the SAME repo, so new decks
+# or scrolls go live with zero copying and zero second repo.
 #
 # One-time manual step (repo owner): Settings -> Pages -> Source = "GitHub Actions".
 
@@ -13,6 +16,7 @@ on:
     branches: [main]
     paths:
       - "slides/**"
+      - "workshops/**"
       - ".github/workflows/static.yml"
   workflow_dispatch: # manual re-deploy, e.g. after a Pages settings change
 
@@ -35,8 +39,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Assemble the combined Pages artifact
+        run: |
+          mkdir -p pages-out/workshops
+          cp -r slides/. pages-out/
+          cp -r workshops/. pages-out/workshops/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: slides
+          path: pages-out
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RogueEdu · Mission Scrolls</title>
+<style>
+  /* Same paper/ink/teal palette as the Concept Decks index (slides/index.html)
+     so the two halves of the Pages site read as one place. */
+  :root{
+    --paper:#f7f3ec; --paper2:#efe9dd; --ink:#23211c; --muted:#6f6a5c;
+    --line:#d9d2c2; --teal:#0e7268; --teal-wash:#e2efeb;
+    --serif:"Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --mono:ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{background:#2a2721; font-family:var(--serif); color:var(--ink);
+       padding:48px 16px 64px}
+  .wrap{max-width:880px; margin:0 auto}
+  .kicker{font-family:var(--mono); font-size:13px; letter-spacing:.18em;
+          text-transform:uppercase; color:#8fd3c7; margin-bottom:10px}
+  h1{color:var(--paper); font-size:clamp(30px, 6vw, 46px); line-height:1.05;
+     letter-spacing:-.01em; margin-bottom:8px}
+  .sub{color:#b5ae9d; font-size:16px; line-height:1.5; margin-bottom:28px; max-width:640px}
+  section.phase{margin-bottom:30px}
+  section.phase h2{color:var(--paper); font-size:clamp(20px, 4vw, 26px);
+                   border-bottom:1px solid #4a453a; padding-bottom:8px; margin-bottom:14px}
+  section.phase h2 .count{font-family:var(--mono); font-size:13px; color:#8a8474;
+                          font-weight:400; margin-left:8px}
+  .slot{margin-bottom:12px}
+  /* The whole card is the tap target: on a phone the entire block is the
+     button, comfortably above the 44px minimum. */
+  .card{display:block; background:var(--paper); border:1px solid var(--line);
+        border-radius:14px; padding:18px 20px; text-decoration:none; color:var(--ink);
+        transition:transform .12s ease, box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px); box-shadow:0 10px 60px rgba(0,0,0,.5)}
+  .card:focus-visible, .deck:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
+  .card .row{display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap}
+  .badge{font-family:var(--mono); font-size:13px; font-weight:700; letter-spacing:.1em;
+         color:var(--teal)}
+  .type{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+        color:var(--muted); border:1px solid var(--line); background:var(--paper2);
+        padding:2px 8px; border-radius:999px}
+  .card h3{font-size:19px; margin-bottom:4px}
+  .card p{font-size:15px; color:#3c382f; line-height:1.45}
+  .card .file{font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;
+              word-break:break-all}
+  /* Concept-deck cross-links (Phase 3 fills these in): a small chip link
+     beside the card, pointing at the deck hosted on this same site. */
+  .deck{display:inline-block; margin:6px 0 0 4px; font-family:var(--mono); font-size:12px;
+        font-weight:700; letter-spacing:.06em; color:var(--teal); text-decoration:none;
+        border:1px solid var(--teal); background:var(--teal-wash); padding:6px 12px;
+        border-radius:999px}
+  .deck:hover{background:var(--teal); color:var(--paper)}
+  footer{margin-top:30px; font-family:var(--mono); font-size:12px; color:#8a8474;
+         border-top:1px solid #4a453a; padding-top:14px; line-height:1.7}
+  footer code{font-family:var(--mono); background:#22201b; color:#e9e4d8;
+              padding:2px 8px; border-radius:6px}
+  /* Phones are the primary reading device: tighten the frame so the card
+     text keeps a comfortable measure at 360px. */
+  @media (max-width: 640px){
+    body{padding:28px 12px 44px}
+    .card{padding:16px 16px}
+    .card h3{font-size:18px}
+    .card p{font-size:14.5px}
+    .sub{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">RogueEdu · Grade 9 OOP</div>
+  <h1>Mission Scrolls</h1>
+  <p class="sub">Every workshop and mission in teaching order. Tapping a scroll opens it in
+     GitHub's rendered view — tables, checkboxes and screenshots included. The paired
+     concept decks live on this same site. On a phone? Tap a card and go.</p>
+  <a class="deck" href="../index.html">Concept Decks →</a>
+
+  <main>
+  <section class="phase">
+    <h2>Setup & Onboarding <span class="count">2 scrolls</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/workshop_01_meet_the_engine.md">
+        <div class="row"><span class="badge">W1</span><span class="type">Setup</span></div>
+        <h3>Meet the Engine</h3>
+        <p>Install Python, VS Code and Git, wake the engine, and meet the referee you will code against.</p>
+        <div class="file">workshop_01_meet_the_engine.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/02_mission_d1-c2_rogue_edu.md">
+        <div class="row"><span class="badge">D1–C2</span><span class="type">Mission</span></div>
+        <h3>Onboarding Mission Scroll</h3>
+        <p>Fork, clone, branch and commit — the Genin loop that makes the repo yours.</p>
+        <div class="file">02_mission_d1-c2_rogue_edu.md</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="phase">
+    <h2>Solo Missions <span class="count">4 scrolls</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/03_mission_c3_summon_shadow.md">
+        <div class="row"><span class="badge">C-3</span><span class="type">Mission</span></div>
+        <h3>Summon a Shadow</h3>
+        <p>Subclass your first monster: a personality, stats and an intent the engine can run.</p>
+        <div class="file">03_mission_c3_summon_shadow.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/04_mission_c4_tactical_retreat.md">
+        <div class="row"><span class="badge">C-4</span><span class="type">Mission</span></div>
+        <h3>Tactical Retreat</h3>
+        <p>Read the board through the safe view and teach your monster when fleeing is the smart move.</p>
+        <div class="file">04_mission_c4_tactical_retreat.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/05_mission_c5_mimics_trap.md">
+        <div class="row"><span class="badge">C-5</span><span class="type">Mission</span></div>
+        <h3>The Mimic's Trap</h3>
+        <p>Hide a mimic in plain sight — conditionals, state, and the art of the ambush.</p>
+        <div class="file">05_mission_c5_mimics_trap.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/06_mission_c6_forbidden_summon.md">
+        <div class="row"><span class="badge">C-6</span><span class="type">Mission</span></div>
+        <h3>The Forbidden Summon</h3>
+        <p>Break the stat limits on purpose and watch the engine clamp them — loudly.</p>
+        <div class="file">06_mission_c6_forbidden_summon.md</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="phase">
+    <h2>Squad & Git <span class="count">3 scrolls</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/07_mission_b1_three_shinobi_one_game.md">
+        <div class="row"><span class="badge">B-1</span><span class="type">Mission</span></div>
+        <h3>Three Shinobi, One Shared Game</h3>
+        <p>Your squad's first shared repo: clone, branch, commit, publish, pull, merge.</p>
+        <div class="file">07_mission_b1_three_shinobi_one_game.md</div>
+      </a>
+      <a class="deck" href="../SG13_git-github-concept-deck.html">Deck SG13 · Git & GitHub</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/08_mission_b2_three_shinobi_one_trusted_change.md">
+        <div class="row"><span class="badge">B-2</span><span class="type">Mission</span></div>
+        <h3>Three Shinobi, One Trusted Change</h3>
+        <p>One line, one pull request, one review stamp — the full trusted-change loop.</p>
+        <div class="file">08_mission_b2_three_shinobi_one_trusted_change.md</div>
+      </a>
+      <a class="deck" href="../SG14_git-collaboration-concept-deck.html">Deck SG14 · Pull Requests & Code Review</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/08_mission_b2_ila_conflicting_scrolls.md">
+        <div class="row"><span class="badge">B-2</span><span class="type">ILA</span></div>
+        <h3>The Conflicting Scrolls</h3>
+        <p>Force a merge conflict on purpose, resolve it by hand, then revert it — every trap, twice.</p>
+        <div class="file">08_mission_b2_ila_conflicting_scrolls.md</div>
+      </a>
+      <a class="deck" href="../SG14_git-collaboration-concept-deck.html">Deck SG14 · Pull Requests & Code Review</a>
+    </div>
+  </section>
+
+  <section class="phase">
+    <h2>Blueprint & Planning <span class="count">5 scrolls</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/09_mission_d4_shinobi_blueprint.md">
+        <div class="row"><span class="badge">D-4</span><span class="type">Workshop</span></div>
+        <h3>The Shinobi's Blueprint Mission</h3>
+        <p>Scope a real feature before coding it — requirements and the plan your squad will defend.</p>
+        <div class="file">09_mission_d4_shinobi_blueprint.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/09_mission_d4_record.md">
+        <div class="row"><span class="badge">D-4</span><span class="type">Record</span></div>
+        <h3>Mission Record</h3>
+        <p>One page per squad: the blueprint decisions, written where everyone can see them.</p>
+        <div class="file">09_mission_d4_record.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/10_mission_d5_three_shinobi_one_feasible_mission.md">
+        <div class="row"><span class="badge">D-5</span><span class="type">Workshop</span></div>
+        <h3>Three Shinobi, One Feasible Mission</h3>
+        <p>Price the feature menu in effort tokens and choose a mission you can actually ship.</p>
+        <div class="file">10_mission_d5_three_shinobi_one_feasible_mission.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/10_mission_d5_feature_menu.md">
+        <div class="row"><span class="badge">D-5</span><span class="type">Printable</span></div>
+        <h3>Feature & Effort-Token Menu</h3>
+        <p>Printable: every feature priced, so scope becomes a choice, not a wish.</p>
+        <div class="file">10_mission_d5_feature_menu.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/10_mission_d5_squad_mission_management_card.md">
+        <div class="row"><span class="badge">D-5</span><span class="type">Printable</span></div>
+        <h3>Squad Mission Management Card</h3>
+        <p>Printable: who ships what, by when — the squad's single source of truth.</p>
+        <div class="file">10_mission_d5_squad_mission_management_card.md</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="phase">
+    <h2>The Data Lab <span class="count">9 scrolls</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/11_mission_c7_the_library_scroll.md">
+        <div class="row"><span class="badge">C-7</span><span class="type">Workshop</span></div>
+        <h3>The Library Scroll: Equip the Data Lab</h3>
+        <p>Install and verify matplotlib the professional way, then plot bacteria growth.</p>
+        <div class="file">11_mission_c7_the_library_scroll.md</div>
+      </a>
+      <a class="deck" href="../SG17_frameworks-libraries-concept-deck.html">Deck SG17 · The Shinobi's Tool Scroll</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/11_mission_c7_lab_record.md">
+        <div class="row"><span class="badge">C-7</span><span class="type">Record</span></div>
+        <h3>Lab Record</h3>
+        <p>Evidence page: the pip show line, the graph window, and the saved PNG.</p>
+        <div class="file">11_mission_c7_lab_record.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/12_mission_c8_the_shinobi_data_ledger.md">
+        <div class="row"><span class="badge">C-8</span><span class="type">Workshop</span></div>
+        <h3>The Shinobi Data Ledger</h3>
+        <p>Raw data is never automatically trustworthy — clean the ledger before you decide with it.</p>
+        <div class="file">12_mission_c8_the_shinobi_data_ledger.md</div>
+      </a>
+      <a class="deck" href="../SG18_data-handling-concept-deck.html">Deck SG18 · The Shinobi's Data Scroll</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/12_mission_c8_data_record.md">
+        <div class="row"><span class="badge">C-8</span><span class="type">Record</span></div>
+        <h3>Data Record</h3>
+        <p>The cleaning rules your squad applied, defended line by line.</p>
+        <div class="file">12_mission_c8_data_record.md</div>
+      </a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/13_mission_c9_the_shinobis_tally_scroll.md">
+        <div class="row"><span class="badge">C-9</span><span class="type">Workshop</span></div>
+        <h3>The Shinobi's Tally Scroll</h3>
+        <p>Filter, group, aggregate — descriptive statistics on the mission tally.</p>
+        <div class="file">13_mission_c9_the_shinobis_tally_scroll.md</div>
+      </a>
+      <a class="deck" href="../SG19_basic-data-analysis-concept-deck.html">Deck SG19 · Basic Data Analysis</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/14_mission_c10_four_scrolls_one_truth.md">
+        <div class="row"><span class="badge">C-10</span><span class="type">Workshop</span></div>
+        <h3>Four Scrolls, One Truth</h3>
+        <p>CSV, TXT, JSON and XML: four formats, one dataset, one equality proof.</p>
+        <div class="file">14_mission_c10_four_scrolls_one_truth.md</div>
+      </a>
+      <a class="deck" href="../SG20_handling-data-sources-concept-deck.html">Deck SG20 · Handling Data Sources</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/15_mission_c11_the_honest_chart.md">
+        <div class="row"><span class="badge">C-11</span><span class="type">Workshop</span></div>
+        <h3>The Honest Chart</h3>
+        <p>Chart the canteen data without lying with axes — visualization that earns trust.</p>
+        <div class="file">15_mission_c11_the_honest_chart.md</div>
+      </a>
+      <a class="deck" href="../SG21_data-visualization-concept-deck.html">Deck SG21 · Data Visualization</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/16_mission_c12_the_broken_seal.md">
+        <div class="row"><span class="badge">C-12</span><span class="type">Workshop</span></div>
+        <h3>The Broken Seal</h3>
+        <p>Where data came from, who it belongs to, and the ethics of using it.</p>
+        <div class="file">16_mission_c12_the_broken_seal.md</div>
+      </a>
+      <a class="deck" href="../SG22_ethical-use-of-data-concept-deck.html">Deck SG22 · Ethical Use of Data</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/17_mission_c13_the_scribes_mark.md">
+        <div class="row"><span class="badge">C-13</span><span class="type">Workshop</span></div>
+        <h3>The Scribe's Mark</h3>
+        <p>Document the code so the next shinobi reads the why, not just the what.</p>
+        <div class="file">17_mission_c13_the_scribes_mark.md</div>
+      </a>
+      <a class="deck" href="../SG23_code-documentation-concept-deck.html">Deck SG23 · Code Documentation</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    Scrolls are plain <code>.md</code> files in <code>workshops/</code> — GitHub renders them,
+    images included. Offline (from the workshop ZIP) the same files sit right next to this
+    page. Concept decks: <code>slides/</code>.
+  </footer>
+</div>
+</body>
+</html>
