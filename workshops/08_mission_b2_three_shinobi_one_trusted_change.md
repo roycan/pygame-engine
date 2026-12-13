@@ -10,6 +10,11 @@
 machine signed in · Git identity configured · the **GitHub Pull Requests and Issues
 extension** installed · baseline game verified by the sensei.
 
+**🏠 At home without the sensei's setup?** Install that extension yourself **before Phase 2**:
+VS Code → **Extensions** (`Ctrl+Shift+X`) → search **"GitHub Pull Requests"** → pick the one
+published by **GitHub** → **Install** → sign in to GitHub when asked. *(Phases 2 and 3 drive
+the PR from this panel; without it, Phase 2's github.com web fallback still works.)*
+
 **The mission:** a contribution is **not trusted because its author says it works.**
 The squad **reviews, discusses, improves, integrates, and verifies** — and only then
 does a change enter the village game.
@@ -54,6 +59,9 @@ pass with everyone in seat — tomorrow's mission rotates the chairs.
 **⏱ Timing:** 18 minutes of active steps + 2 for briefing, transitions, and
 contingencies. The scroll shows every phase budget.
 
+*📷 Screenshots below show one squad's reference run — your PR numbers, turn numbers, and
+hashes will differ. Match the **buttons and badges**, not the digits.*
+
 ---
 
 ## 🥷 PHASE 0 — Briefing & the Stamp Law (2 min)
@@ -78,6 +86,9 @@ check tells the truth about warnings.
 ## 🥷 PHASE 1 — The Author Forges a Change (4 min — Loremaster drives)
 
 1. Status bar (bottom-left) → **Create new branch…** → exactly: `feature/slime-stats`
+
+   ![Phase 1, Step 1: branch creation from the status bar — click main at the bottom left, choose Create new branch, type the exact name feature/slime-stats. Never edit main directly](08-assets/phase_1_step_1_branch_creation_status_bar.png)
+
 2. Open `rogue_edu/student_starter/classes.py`. Find the Slime's `__init__` and make
    the line read **exactly**:
    ```python
@@ -89,6 +100,9 @@ check tells the truth about warnings.
    ```
    **Look closely.** The check says 3 passed — and something else. Copy the warning
    line, word for word: ________________________________________________
+
+   ![Phase 1, Step 3: the WARN output trap — 3 passed but 1 warning: attack_power 99 exceeds the engine max of 40 and was clamped. Copy the WARN line and ship it — do NOT fix it yet; it is the reviewer's evidence](08-assets/phase_1_step_3_warn_output_trap.png)
+
 4. **Predict before the PR:** your scroll claims the slime becomes "truly dangerous."
    After this warning, what attack_power will the game actually use? ______
    Does this first attempt satisfy the Design Requirement? ______ *(The Reviewer will
@@ -108,6 +122,9 @@ itself. It is an **invitation to judge**.
 1. In VS Code, after the push, use the **GitHub Pull Requests** panel: **Create Pull
    Request** → base: **main** ← compare: **feature/slime-stats**.
    *(Web fallback: github.com → your squad repo → "Compare & pull request" banner.)*
+
+   ![Phase 2, Steps 1–2: opening the PR — the GitHub Pull Requests panel, Base: main ← Compare: feature/slime-stats, the title formula, the two-sentence claim, Create (web fallback bottom-right)](08-assets/phase_2_steps_1_to_2_opening_the_pr.png)
+
 2. **Title** (formula): `stats: make the slime dangerous`
 3. **Description — the author's claim, in two sentences:**
    > What it changes: ________________________________________________
@@ -150,6 +167,8 @@ inspect the **actual changes**.
    **Finish review → Request changes**, summary: *"Engine clamps 99→40 (WARN). The
    mission 'truly dangerous' fails. Propose values inside [0, 40] — and honestly."*
 
+   ![Phase 3, Steps 1 & 4: the reviewer's verdict — Files changed confirms one line of one file; hover the changed line, click the blue + for an inline comment, then Request changes with the quoted WARN and Submit review](08-assets/phase_3_steps_1_and_4_inline_comment_request_changes.png)
+
 **⚠️ Honest machinery note:** Request changes **asks** — under the Stamp Law the merge
 button still works. **The squad enforces the stamp, not the machine.** Merging without
 a stamp is not a hack; it is a *violation*.
@@ -174,6 +193,8 @@ Feedback is not an insult; it is free testing by a fresh pair of eyes.
    the same branch**. The PR **updates itself** — new commits appear for review. No new
    PR, no ceremony: the same scroll, a cleaner draft.
 
+   ![Phase 4, Step 3: the PR updates itself — the requested-changes comment and the new review-fix commit appear on the SAME PR. Do not close it, do not open a new one](08-assets/phase_4_step_3_auto_updating_pr.png)
+
 ---
 
 ## 🥷 PHASE 5 — The Stamp (1 min — Arena-Master)
@@ -181,6 +202,8 @@ Feedback is not an insult; it is free testing by a fresh pair of eyes.
 Re-open **Files Changed** — confirm only the intended line changed, values inside
 [0, 40], chakra green. **Finish review → Approve**, summary: *"Values valid, warning
 gone, mission honest. Stamped."* 🌀
+
+![Phase 5 & Phase 6, Step 1: left — the stamp: Finish review → Approve → Submit review (the Stamp Law); right — the merge dropdown: Create a merge commit chosen, Squash and Rebase crossed out](08-assets/phase_5_and_6_step_1_approve_and_merge_commit.png)
 
 ---
 
@@ -194,6 +217,8 @@ gone, mission honest. Stamped."* 🌀
 3. ⚖️ Chakra check on main: expect `Summary: 3 passed, 0 warnings, 0 failures.`
 4. Launch the game and **verify the claim — now an honest one:** the slime bites
    harder. Evidence: a bite costs ______ hp (was 3, now 6).
+
+![Phase 6, Step 4: the honest claim verified in the game — Turn 7: Slime attacks Hero! Hero takes 6 damage, HP 25 → 19. Your turn numbers will differ; the 6-damage bite should not](08-assets/phase_6_step_4_game_verification_6hp_bite.png)
 
 **The final distinction — write it in your scroll:** the first version was
 **technically** *processed* by the engine but **wrong** (a lying claim + a silent

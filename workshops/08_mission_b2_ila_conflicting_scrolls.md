@@ -22,6 +22,9 @@ verifies. **The roles are the curriculum — take your seat.**
 **⏱ Timing:** 2 briefing · 6 authoring · 3 first merge · 6 conflict + resolution ·
 3 stamp + merge · 4 pull + verify · 1 recovery drill · 5 Protect the Village. Total 30.
 
+*📷 Screenshots below show one squad's reference run — your PR numbers, times, and
+hashes will differ. Match the **buttons and badges**, not the digits.*
+
 ---
 
 ## 🥷 PHASE 0 — Briefing (2 min)
@@ -49,6 +52,9 @@ marker hold — the first author's or the second's? Why? ______________
 
 **Scroll 2 — Loremaster (machine 2):**
 1. **From `main` again** (not from scroll 1!): new branch `feature/elder-lore`
+
+   ![Phase 1 — Scroll 2, Step 1: the branching base check — the status bar must say main before creating feature/elder-lore. Never branch from scroll 1's branch!](08-assets/phase_1_step_2_branching_base_check.png)
+
 2. The Elder's quoted line becomes **exactly**:
    ```python
    "Two slimes now guard this grove -- keep your back to a corner!"
@@ -66,6 +72,9 @@ files — like B-1 — never collide on a line.)
 
 Scout reviews quickly (rubric: one line, on-territory, sensible warning), stamps
 (**Approve**), **Merge pull request → Create a merge commit**.
+
+![Phase 2 (and again in Phase 4): left — the stamp: Files changed → Review changes → Approve → Submit review; right — the merge: Merge pull request ▼ → Create a merge commit (never squash, never rebase)](08-assets/phase_2_and_4_stamp_and_merge_commit.png)
+
 **Ledger:** scroll 1 merged at ____:____. Main now says: ________________________________
 
 ---
@@ -75,6 +84,9 @@ Scout reviews quickly (rubric: one line, on-territory, sensible warning), stamps
 1. On GitHub (or the extension), PR 2 now shows: **"This branch has conflicts that must
    be resolved."** The machine refuses to guess. **This is the moment — observe it
    before touching anything.**
+
+   ![Phase 3, Step 1: the conflict banner — the machine refuses to guess. DO NOT click "Resolve conflicts" on the web; resolve locally instead](08-assets/phase_3_step_1_conflict_banner_trap.png)
+
 2. Resolution happens **on the feature branch** (never on main, never on the web by
    hand-waving). On scroll 2's machine (Git Bash):
    ```
@@ -97,6 +109,9 @@ Scout reviews quickly (rubric: one line, on-territory, sensible warning), stamps
    ```python
            "The walls hold, traveler, and two slimes now guard this grove -- they bite hardest at your corners!"
    ```
+
+   ![Phase 3, Steps 3–4: the conflict block in VS Code — HEAD = your branch's words (top), origin/main = what main already received (bottom). Delete all three marker lines and type the combined line by hand — do NOT click "Accept Both Changes"](08-assets/phase_3_steps_3_to_4_vscode_conflict_editor.png)
+
 5. ⚖️ `python check_my_class.py` → expect `Summary: 3 passed, 0 warnings, 0 failures.`
 6. Stage, commit: `merge main: keep both warnings -- walls hold AND two slimes`, **push
    to the same branch**. The PR **updates itself** and the conflict banner disappears.
@@ -114,6 +129,9 @@ the fight is still on). ⚖️ Chakra check on the branch: green? **Approve.**
 Scout: **Merge** → dropdown → **Create a merge commit** (not squash, not rebase — same
 rule as the classroom scroll) → **Ledger:** merged at ____:____.
 
+*(Same stamp-and-merge dance as Phase 2 — its screenshot shows both panels; this time
+they happen on PR 2's page.)*
+
 ---
 
 ## 🥷 PHASE 5 — The Village Reunites, Again (4 min — all three shinobi)
@@ -123,6 +141,8 @@ All machines: switch to `main`, **pull**. Then, each machine:
 2. Launch the game, bump the Elder 🧙, and copy the combined line **verbatim**:
    ________________________________________________________________
 3. Confirm **both ideas** survived: the walls ______ AND the two slimes ______.
+
+![Phase 5, Step 2: the combined warning appears in the Turn Log after the Hero bumps the Elder — blurred here on purpose: launch the game and copy YOUR line](08-assets/phase_5_step_2_game_verification.jpeg)
 
 **✅ Evidence:** PR 2's conflict → resolution → approval → merge, visible in the PR's
 timeline; the combined line heard in the game. (Screenshot the PR page for the ledger.)
@@ -135,6 +155,8 @@ You edited `classes.py` by accident (add `# oops` to any line, save). The **M** 
 appears. It is uncommitted — so it is yours to erase:
 `git restore rogue_edu/student_starter/classes.py` — or VS Code Source Control →
 **Discard Changes** (↩). Dirty files after: ____
+
+![Phase 6: Recovery Drill — the M badge on classes.py and the ↩ Discard Changes click in Source Control (the button version of git restore)](08-assets/phase_6_recovery_drill_discard_changes.png)
 
 *Drills 3–4 (recover a deleted file; restore an older committed version) are
 sensei-demonstrated — full script in the tale/rescue guide. Fast squads: run them
@@ -159,6 +181,9 @@ already shared — without erasing history.**
 2. **Rollback:** on GitHub, the merged PR's page → bottom, **Revert** button →
    *Revert pull request* → a **new** PR appears proposing the undo → review stamp →
    merge it. Pull on all machines.
+
+   ![Phase 7, Step 2: the Revert button sits at the bottom of the merged PR, next to Delete branch — it opens a NEW undo PR instead of erasing history](08-assets/phase_7_step_2_github_revert_button.png)
+
 3. ⚖️ Chakra check → green. Game: pillars back to **5**, (8, 2) empty. **The game
    returned — and the history did not lie:** `git log --oneline -4` shows the revert as
    a **new commit**, recorded like any other contribution.
@@ -186,6 +211,8 @@ and after.
 **Insights → Contributors**: the bars are your real commits, turned into pictures.
 Read it: who authored the most this month? (Whether this satisfies SG 14's
 data-visualization objective is a sensei decision — see the alignment file.)
+
+![Phase 8 (optional): Insights → Contributors — the squad's real commits drawn as bars over the month; read the bars: who authored the most?](08-assets/phase_8_optional_insights_contributors.png)
 
 ---
 
