@@ -71,7 +71,7 @@ Saving a file is **not** committing. Committing is **not** pushing. Pushing does
 ## 🥷 PHASE 0 — Mission Briefing (1 min)
 
 Assign roles, sit at your machines, open this scroll on the Navigator's screen.
-Retrieve the **sensei's repository link** from the **LMS (Google Classroom)** and
+Retrieve the **sensei's repository link** from the **LMS (K-Upp / SciHigh)** and
 write it here: `________________________________`
 
 Your squad's **own** link does not exist yet — your squad forges it in Phase 1, and
