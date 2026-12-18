@@ -47,6 +47,7 @@ def create_game() -> GameEngine:
 
     # -- Enemies (registration order = the order they take turns) --------
     game.add_villain(Slime(x=7, y=7))
+    game.add_villain(Slime(x=4, y=7))  # grove guard (Arena-Master)
 
     # -- Friendlies -------------------------------------------------------
     game.add_npc(Elder(x=2, y=8))
