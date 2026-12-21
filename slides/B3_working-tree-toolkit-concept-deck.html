@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Working-Tree Toolkit — Bonus B-3 Teaching Deck · RogueEdu Grade 9</title>
+<style>
+  :root{
+    --paper:#f7f3ec; --paper2:#efe9dd; --ink:#23211c; --muted:#6f6a5c;
+    --line:#d9d2c2; --teal:#0e7268; --teal-wash:#e2efeb;
+    --amber:#96591a; --amber-wash:#f4ead6; --red:#a13a2e; --red-wash:#f6e3df;
+    --green:#2e6b34; --green-wash:#e6efe2;
+    --serif:"Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --mono:ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{background:#2a2721; font-family:var(--serif); color:var(--ink); overflow:hidden}
+  #stage{position:fixed; inset:0}
+  #scaler{position:absolute; transform-origin:top left}
+  .slide{width:1920px; height:1080px; background:var(--paper); position:absolute;
+         padding:80px 110px 110px; display:none; flex-direction:column;
+         box-shadow:0 10px 60px rgba(0,0,0,.5)}
+  .slide.active{display:flex}
+  .kicker{font-family:var(--mono); font-size:20px; letter-spacing:.18em;
+          text-transform:uppercase; color:var(--teal); margin-bottom:14px}
+  h1{font-size:104px; line-height:1.02; font-weight:700; letter-spacing:-.01em}
+  h2{font-size:60px; line-height:1.05; font-weight:700; margin-bottom:8px}
+  .sub{font-size:28px; color:var(--muted); line-height:1.4; max-width:1500px}
+  .small{font-size:21px; color:var(--muted); line-height:1.4}
+  .foot{position:absolute; left:110px; right:110px; bottom:40px;
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-family:var(--mono); font-size:18px; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:14px}
+  .src{font-family:var(--mono); font-size:18px; color:var(--muted)}
+  .src b{color:var(--ink); font-weight:600}
+  .lab{display:inline-block; font-family:var(--mono); font-size:16px; padding:4px 12px;
+       border-radius:999px; vertical-align:middle; white-space:nowrap}
+  .cw{background:var(--ink); color:var(--paper)}
+  .pr{background:var(--teal); color:#fff}
+  .re{background:var(--green); color:#fff}
+  .flag{background:var(--amber-wash); border:1px solid #e2cba0; border-radius:12px;
+        padding:16px 24px; font-size:23px; line-height:1.45}
+  .flag b{color:var(--amber)}
+  .note{background:var(--teal-wash); border:1px solid #bcd8d1; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .note b{color:var(--teal)}
+  .warn{background:var(--red-wash); border:1px solid #e4c2bb; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .warn b{color:var(--red)}
+  .grid{display:grid; gap:24px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card h3{font-size:30px; margin-bottom:10px}
+  .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding-left:32px; position:relative; margin-bottom:8px}
+  ul.ticks li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-weight:700}
+  pre.code{font-family:var(--mono); font-size:23px; line-height:1.5; background:#22201b;
+           color:#e9e4d8; border-radius:12px; padding:22px 28px; overflow:hidden}
+  pre.code .k{color:#8fd3c7}
+  pre.code .s{color:#e6c98a}
+  pre.code .c{color:#8a8474; font-style:italic}
+  pre.code .d{color:#f0a5a0}
+  pre.code .g{color:#a7d78f}
+  pre.code .b{color:#f0a5a0}
+  code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
+       padding:2px 8px; border-radius:6px}
+  .vflow{display:flex; flex-direction:column; align-items:stretch; gap:0}
+  .vf{background:#fffdf8; border:1px solid var(--line); border-radius:12px;
+      padding:16px 24px; text-align:center; font-size:26px}
+  .vf b{font-family:var(--mono)}
+  .varr{text-align:center; font-size:34px; color:var(--ink); line-height:1.2; padding:2px 0}
+  .vf.bad{background:var(--red-wash); border-color:#e4c2bb}
+  .vf.good{background:var(--green-wash); border-color:#c4d8bd}
+  .vf.guard{background:var(--teal-wash); border-color:#bcd8d1}
+  /* four-station flow (slide 1) */
+  .f4{display:grid; grid-template-columns:1fr 84px 1fr 84px 1fr 84px 1.1fr; align-items:stretch; gap:0}
+  .f4 .st{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:22px 24px}
+  .f4 .st h4{font-size:27px; margin-bottom:8px}
+  .f4 .st p{font-size:20px; line-height:1.4; color:#3c382f}
+  .f4 .st.remote{border:3px solid var(--teal)}
+  .f4 .op{display:flex; flex-direction:column; align-items:center; justify-content:center;
+          color:var(--teal); font-family:var(--mono)}
+  .f4 .op .a{font-size:40px; line-height:1}
+  .f4 .op .t{font-size:16px; color:var(--muted); text-align:center; margin-top:6px}
+  .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
+        border:1px solid var(--line); border-radius:8px; padding:3px 10px}
+  /* tightened card stack — keeps dense two-column slides off the foot line */
+  .tight>.card{padding:18px 24px}
+  .tight>.card h3{font-size:27px; margin-bottom:6px}
+  .tight>.card p{font-size:22px; line-height:1.4}
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
+  .reveal.shown{opacity:1; transform:none}
+  .pausechip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--amber);
+             color:#fff; border-radius:999px; padding:5px 16px; letter-spacing:.08em}
+  table.cmp{width:100%; border-collapse:collapse; font-size:24px}
+  table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
+               color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
+  table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
+  #hud{position:fixed; right:26px; bottom:20px; z-index:50; display:flex; gap:10px;
+       font-family:var(--mono); color:#cfc8b8; align-items:center}
+  #hud button{background:#3a362e; color:#e8e2d4; border:1px solid #57524a;
+              border-radius:8px; font-family:var(--mono); font-size:16px; padding:8px 14px; cursor:pointer}
+  @media print{
+    body{background:#fff; overflow:visible}
+    #stage{position:static}
+    #hud{display:none}
+    .slide{display:flex !important; position:relative; width:1920px; height:1080px;
+           box-shadow:none; page-break-after:always; inset:auto}
+    .reveal{opacity:1 !important; transform:none !important}
+    @page{size:1920px 1080px; margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+
+<!-- ================= SLIDE 1 · TITLE ================= -->
+<section class="slide" id="s1">
+  <div class="kicker">Git Collaboration Tool Part 3 · Bonus · Grade 9 CS · 10 minutes (6 slides) · optional — not an SG competency</div>
+  <h1>The Working-Tree Toolkit</h1>
+  <p class="sub" style="margin-top:20px; font-size:34px; color:var(--ink)">
+    <b>Inspect your work. Protect your repository. Switch tasks without losing progress.</b></p>
+  <p class="sub" style="margin-top:14px">Your workspace — <i>before</i> it becomes history.
+    Companion deck to the optional Mission B-3.</p>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:44px">
+    <div class="card">
+      <h3>Where this deck goes</h3>
+      <ul class="ticks">
+        <li><b>1 · Reading your changes:</b> status answers <i>which files</i>, diff answers
+        <i>what lines</i> — and looking changes nothing</li>
+        <li><b>2 · Changing branches:</b> where your uncommitted work goes — and when Git
+        says no</li>
+        <li><b>3 · The drawer:</b> stash parks your mid-mission edits · pop brings them back</li>
+        <li><b>4 · Predict:</b> four missions, four tools — branch, stash, discard, or revert?</li>
+      </ul>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+        <h3 style="color:var(--green)">Bonus material <span class="lab re">Mission B-3</span></h3>
+        <p class="small">This deck carries <b>no new SG number</b>. SG13 and SG14 remain the
+        required Git decks; this one accompanies the <b>optional</b> Mission B-3 lab and can be
+        skipped without losing a competency.</p>
+      </div>
+      <div class="card">
+        <h3>What you should already know <span class="small">(SG13)</span></h3>
+        <p class="small">The four stages (slide 6) · M / U badges (slide 10) · what a branch is
+        and the blocking warning (slides 15, 19). Everything else is built here.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>workshops/18_mission_b3_the_shinobis_working_tree_toolkit.md</b> — companion scroll · prerequisite: <b>SG13</b> slides 6, 10, 15, 19</span><span>1 / 6</span></div>
+</section>
+
+<!-- ================= SLIDE 2 · STATUS VS DIFF ================= -->
+<section class="slide" id="s2">
+  <div class="kicker">1 · Reading your changes — status versus diff</div>
+  <h2>Two questions. Two answers. Zero risk.</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.1fr; margin-top:26px">
+    <div>
+<pre class="code" style="font-size:21px"><span class="c">SOURCE CONTROL — status</span>
+<span class="c">CHANGES</span>                  <span class="c">M  U</span>
+  <span class="s">M</span>  mission_log.txt
+  <span class="d">U</span>  new_jutsu.py
+
+<span class="c">→ which files changed,</span>
+<span class="c">  and what state are they in?</span></pre>
+      <p class="small" style="margin-top:12px"><b>Status</b> is the list: M = a tracked file
+      changed since the last commit · U = a file Git has never recorded. It is a
+      <b>label, not a change</b> — the badge appears by itself when you save.</p>
+    </div>
+    <div>
+<pre class="code" style="font-size:21px"><span class="c">mission_log.txt — click the row, read the diff</span>
+@@ -3,4 +3,4 @@
+   Day 1: The training ground opened.
+   Day 2: Two dummies stood in the grove.
+<span class="g">+  Day 3: A new jutsu was written in the dust.</span>
+   Day 4: The squad ran the game together.</pre>
+      <p class="small" style="margin-top:12px"><b>Diff</b> is the detail: the actual
+      line-by-line changes — <b>green + lines added, red − lines removed</b>, compared against
+      the last commit. <b>VS Code first:</b> the Source Control panel gives you status; one
+      click on a row gives you the diff.</p>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:24px">
+    <div class="note reveal"><b>The read-only law:</b> opening a diff <b>never stages, never
+    commits, never changes a file</b>. It is a magnifying glass, not a pen — you can look as
+    long as you like. <span class="lab re">B-3 Mission 1</span> built its whole first evidence
+    table by looking only.</div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG13 slide 10</b> vocabulary (M/U) extended to the diff view · behavior verified in <b>Mission B-3 M1</b> (staged vs unstaged, read-only)</span><span>2 / 6</span></div>
+</section>
+
+<!-- ================= SLIDE 3 · BRANCH SWITCH ================= -->
+<section class="slide" id="s3">
+  <div class="kicker">2 · Uncommitted work meets a branch switch</div>
+  <h2>What happens when you change branches?</h2>
+  <svg viewBox="0 0 1500 210" style="width:100%; margin-top:20px" aria-hidden="true">
+    <line x1="60" y1="150" x2="1440" y2="150" stroke="#0e7268" stroke-width="8"/>
+    <circle cx="150" cy="150" r="15" fill="#0e7268"/><circle cx="450" cy="150" r="15" fill="#0e7268"/>
+    <circle cx="750" cy="150" r="15" fill="#0e7268"/><circle cx="1050" cy="150" r="15" fill="#0e7268"/>
+    <circle cx="1350" cy="150" r="15" fill="#0e7268"/>
+    <path d="M 450 150 C 600 55, 760 50, 950 50" stroke="#96591a" stroke-width="6" fill="none"/>
+    <line x1="950" y1="50" x2="1230" y2="50" stroke="#96591a" stroke-width="6"/>
+    <path d="M 1230 50 C 1310 50, 1330 100, 1350 140" stroke="#96591a" stroke-width="6" fill="none"/>
+    <circle cx="950" cy="50" r="13" fill="#96591a"/><circle cx="1230" cy="50" r="13" fill="#96591a"/>
+    <circle cx="840" cy="50" r="22" fill="#2e6b34"/>
+    <text x="840" y="59" text-anchor="middle" font-family="monospace" font-size="24" fill="#fff">M</text>
+    <text x="80" y="200" font-family="monospace" font-size="28" fill="#23211c">main</text>
+    <text x="560" y="30" font-family="monospace" font-size="26" fill="#96591a">feature/new-jutsu</text>
+    <text x="700" y="105" font-family="monospace" font-size="22" fill="#6f6a5c">your uncommitted edit rides along — still uncommitted</text>
+  </svg>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:18px">
+    <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+      <h3 style="color:var(--green)">Safe: your work travels with you</h3>
+      <p class="small">If the switch <b>would not overwrite anything you edited</b>, your
+      uncommitted changes simply <b>carry over to the new branch — still uncommitted</b>.
+      The M badge follows you. History has not moved.</p></div>
+    <div class="card" style="background:var(--red-wash); border-color:#e4c2bb">
+      <h3 style="color:var(--red)">Blocked: Git protects your work</h3>
+      <p class="small">If the target branch holds <b>different versions of files you edited</b>,
+      Git refuses: <i>“Please clean your repository working tree before checkout.”</i>
+      Nothing is broken and nothing is lost — the guard fired <b>because</b> your work mattered.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:20px">
+    <div class="warn"><b>The misconception to kill:</b> creating a branch <b>does not commit</b>
+    your modifications, and you do <b>not</b> have to commit — or stash — first. Git blocks
+    only the switch that would <b>overwrite</b> local work; every other switch carries your
+    changes over, uncommitted.</div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG13 slide 19</b> blocking message (retained) · carrying behavior verified in <b>Mission B-3 M3</b> (checkout carried M + U, zero commits made)</span><span>3 / 6</span></div>
+</section>
+
+<!-- ================= SLIDE 4 · STASH ================= -->
+<section class="slide" id="s4">
+  <div class="kicker">3 · Stash — park, don't record</div>
+  <h2>The Drawer: stash your mid-mission edits</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr; margin-top:16px">
+    <div class="vflow">
+      <div class="vf"><b>mission_log.txt</b> edited — badge <b>M</b>, unsaved to history</div>
+      <div class="varr">↓ <span style="font-family:var(--mono); font-size:20px; color:var(--muted)">Source Control ··· → Stash → Stash</span></div>
+      <div class="vf guard">working folder: <b>no M left</b> — changes are <b>parked in the drawer</b></div>
+      <div class="varr">↓</div>
+      <div class="vf good">the folder is quiet — switch, test, help a teammate…
+      <span class="small">(<b>U</b> files never entered the drawer; they stay put)</span></div>
+    </div>
+    <div class="grid tight" style="grid-template-columns:1fr">
+      <div class="card"><h3>Not a commit</h3>
+        <p class="small">A stash <b>never enters your branch's history</b>: no message on your
+        timeline, nothing for <code>git log</code> to show your squad. The drawer sits
+        <b>beside</b> the history line — it is not a station on it.</p></div>
+      <div class="card"><h3>Not shared — local only</h3>
+        <p class="small">A stash lives on <b>your machine and nowhere else</b>. Nothing reaches
+        GitHub: no push, no pull, teammates cannot see it. <span class="lab cw">verified</span>
+        <b>Stash is a local tool — GitHub is not involved at any step.</b></p></div>
+      <div class="card" style="border:3px solid var(--amber)"><h3>Untracked files stay outside</h3>
+        <p class="small">The default stash parks <b>tracked changes only</b>. Your
+        <b>U</b> files remain in the folder, untouched — saving you from a surprise
+        “where did my new file go?” <span class="lab re">B-3 M4</span></p></div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:12px">
+    <div class="note" style="font-size:21px"><b>Name it when you park it:</b> the stash message
+    box (“Optionally provide a stash message”) is your label on the drawer —
+    <code>parked mid-mission</code> will still mean something an hour later.</div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>Mission B-3 M4</b> · stash push/list behavior verified in scratch rehearsal (tracked parked, untracked remain, local-only)</span><span>4 / 6</span></div>
+</section>
+
+<!-- ================= SLIDE 5 · POP ================= -->
+<section class="slide" id="s5">
+  <div class="kicker">4 · Pop — retrieval</div>
+  <h2>Pop: bring your work back</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr; margin-top:16px">
+    <div class="vflow">
+      <div class="vf guard">stash list: <b>#1 “parked mid-mission”</b></div>
+      <div class="varr">↓ <span style="font-family:var(--mono); font-size:20px; color:var(--muted)">Source Control ··· → Stash → Pop Latest Stash</span></div>
+      <div class="vf good">your changes return to the folder — <b>still uncommitted</b>, M badges back</div>
+      <div class="varr">↓</div>
+      <div class="vf"><b>stash list: empty</b> — the drawer emptied into your working folder</div>
+    </div>
+    <div class="grid tight" style="grid-template-columns:1fr">
+      <div class="card"><h3>Pop = retrieve <i>and</i> remove</h3>
+        <p class="small">When a pop <b>succeeds</b>, that stash entry is <b>gone</b> — its
+        contents now live in your folder. Pop is not a copy; it is a <b>move</b>.
+        <span class="lab re">verified</span> git reports the entry as dropped the moment your
+        files come back.</p></div>
+      <div class="card"><h3>Peeking is free</h3>
+        <p class="small"><b>View Stash…</b> opens the list <b>without taking anything</b> —
+        read the message, decide, then Pop. Looking never empties the drawer.</p></div>
+      <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+        <h3 style="color:var(--amber)">The empty-list rule — whose rule?</h3>
+        <p class="small">Mission B-3 <b>requires an empty stash list before you leave</b> —
+        the <b>lab's exit requirement</b>, <b>not</b> a universal Git rule. Outside the lab a
+        stash may sit for days. Retrieval is the skill; the deadline is ours.</p></div>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:12px">
+    <div class="note" style="font-size:21px"><b>The B-3 law, said out loud:</b> never end a
+    mission with work still in the drawer — <b>every parked change gets retrieved</b>.
+    Parked-and-forgotten is the only way to lose a stash for real.</div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>Mission B-3 M4</b> recovery mandate + exit evidence (stash list empty) · pop behavior verified in scratch rehearsal</span><span>5 / 6</span></div>
+</section>
+
+<!-- ================= SLIDE 6 · PREDICT: WHICH DOOR? ================= -->
+<section class="slide" id="s6">
+  <div class="kicker">5 · Predict — four missions, four tools</div>
+  <h2><span class="pausechip">PREDICT</span> Which door?</h2>
+  <p class="sub" style="margin-top:6px; font-size:26px">Commit to an answer before the reveal —
+    one wrong door costs a mission.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:20px">
+    <div class="card">
+      <h3><span class="chip">A</span> Half-done edit · machine needed in 10 minutes · nothing ready to commit</h3>
+      <p class="small reveal"><b>Stash.</b> Park it in the drawer, hand over the machine,
+      Pop when you return. <i>Discard would delete it — that's the wrong door.</i></p></div>
+    <div class="card">
+      <h3><span class="chip">B</span> Risky experiment · not ready for main · not ready for anyone to see</h3>
+      <p class="small reveal"><b>Create a branch.</b> Your uncommitted work carries over —
+      no commit needed yet. <i>That's Mission B-3 M3, and SG13 slide 15.</i></p></div>
+    <div class="card">
+      <h3><span class="chip">C</span> Changed a tracked file by mistake · old version was fine · nothing committed</h3>
+      <p class="small reveal"><b>Discard (restore).</b> Pull the file back from the last commit —
+      local, instant, yours. <i>Nothing shared, so nothing to revert.</i></p></div>
+    <div class="card">
+      <h3><span class="chip">D</span> Change already merged <i>and</i> pushed · broke the game for the whole squad</h3>
+      <p class="small reveal"><b>Revert.</b> A <b>new commit</b> that undoes it — shared history
+      is never erased. <i>SG14 slide 20: revert fixes the village; discard fixes your folder.</i></p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:20px">
+    <div class="note reveal" style="font-size:22px"><b>One sentence per door:</b> a <b>branch</b>
+    grows new work · a <b>stash</b> parks work in a drawer · a <b>discard</b> fixes your folder ·
+    a <b>revert</b> fixes the village's history. Local problem, local door — shared problem,
+    revert door.</div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>Mission B-3 Phase 5</b> four-door decision table · revert door per <b>SG14 slide 20</b> · discard door per SG14 slides 18–19</span><span>6 / 6</span></div>
+</section>
+
+</div></div>
+
+<div id="hud">
+  <button id="prev">←</button>
+  <span id="count">1 / 6</span>
+  <button id="next">→</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var scaler = document.getElementById('scaler');
+  var cur = 0;
+  function totalReveals(s){ return s ? s.querySelectorAll('.reveal').length : 0; }
+  function shownReveals(s){ return s ? s.querySelectorAll('.reveal.shown').length : 0; }
+  function fit(){
+    var sc = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    scaler.style.transform = 'scale('+sc+')';
+    scaler.style.left = ((window.innerWidth-1920*sc)/2)+'px';
+    scaler.style.top  = ((window.innerHeight-1080*sc)/2)+'px';
+  }
+  function show(k){
+    cur = Math.max(0, Math.min(slides.length-1, k));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    document.getElementById('count').textContent = (cur+1)+' / '+slides.length;
+    try{ localStorage.setItem('b3-slide', cur); }catch(e){}
+    location.hash = 's'+(cur+1);
+  }
+  function next(){
+    var s = slides[cur];
+    if (shownReveals(s) < totalReveals(s)){
+      s.querySelectorAll('.reveal:not(.shown)')[0].classList.add('shown');
+      return;
+    }
+    show(cur+1);
+  }
+  function prev(){
+    var s = slides[cur];
+    if (shownReveals(s) > 0){
+      var rs = s.querySelectorAll('.reveal.shown');
+      rs[rs.length-1].classList.remove('shown');
+      return;
+    }
+    show(cur-1);
+  }
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next();
+    else if (e.key==='ArrowLeft'||e.key==='PageUp') prev();
+    else if (e.key==='Home') show(0);
+    else if (e.key==='End') show(slides.length-1);
+  });
+  window.addEventListener('resize', fit);
+  var saved = 0;
+  try{ saved = parseInt(localStorage.getItem('b3-slide')||'0',10)||0; }catch(e){}
+  var h = parseInt((location.hash||'').replace('#s',''),10);
+  if (!isNaN(h) && h>=1 && h<=slides.length) saved = h-1;
+  fit(); show(saved);
+})();
+</script>
+</body>
+</html>

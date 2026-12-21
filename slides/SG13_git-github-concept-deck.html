@@ -92,6 +92,10 @@
   .f4 .op .t{font-size:16px; color:var(--muted); text-align:center; margin-top:6px}
   .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
         border:1px solid var(--line); border-radius:8px; padding:3px 10px}
+  /* tightened card stack — keeps dense two-column slides off the foot line */
+  .tight>.card{padding:18px 24px}
+  .tight>.card h3{font-size:27px; margin-bottom:6px}
+  .tight>.card p{font-size:22px; line-height:1.4}
   .reveal{opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
   .reveal.shown{opacity:1; transform:none}
   .pausechip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--amber);
@@ -280,11 +284,15 @@
   <div class="kicker">5 · The basic workflow — four stages</div>
   <h2>Where every change stands</h2>
   <div class="f4" style="margin-top:34px">
-    <div class="st"><h4>1 · Working directory</h4><p>Where <b>you edit files</b>. Saved work
-      lives here — and <b>no history has happened yet</b>.</p></div>
+    <div class="st"><h4>1 · Working directory</h4><p><b>One workspace, three names:</b>
+      <b>working directory = working folder = working tree</b> — the project files and
+      folders you're working with; in VS Code you see and manage them through
+      <b>Explorer</b>. Where <b>you edit files</b>: saved work lives here, and
+      <b>no history has happened yet</b>.</p></div>
     <div class="op"><div class="a">→</div><div class="t">git add<br><b>stage</b></div></div>
-    <div class="st"><h4>2 · Staging area</h4><p>The <b>prep zone</b>: you choose <i>which</i>
-      changes go into the next commit — the envelope.</p></div>
+    <div class="st"><h4>2 · Staging area</h4><p>Git also calls it the <b>index</b> —
+      the <b>prep zone</b>: you choose <i>which</i> changes go into the next commit —
+      the envelope. VS Code's <b>Staged Changes</b> list displays what is in it.</p></div>
     <div class="op"><div class="a">→</div><div class="t">git commit<br><b>record</b></div></div>
     <div class="st"><h4>3 · Local repository</h4><p><b>Permanent history on your machine.</b>
       The commit is a checkpoint, with a message and a hash.</p></div>
@@ -295,12 +303,15 @@
   </div>
   <div class="grid" style="grid-template-columns:1fr; margin-top:30px">
     <div class="note"><b>The first three stages live on your computer</b> <span class="lab cw">SG13</span> —
-    only push touches the network. <span class="lab re">Mission B-1 map</span>: working folder →
+    only push touches the network. <b>Terminology, said once:</b> <b>working directory = working
+    folder = working tree</b> — the project files and folders you're working with (in VS Code,
+    you see and manage them through <b>Explorer</b>); <b>staging area = index</b> — VS Code's
+    <b>Staged Changes</b> list displays its contents. <span class="lab re">Mission B-1 map</span>: working folder →
     the <b>Staged</b> list in VS Code → <code>git log</code> → the squad repo on GitHub.
     <i>Analogy: write the scroll · seal the envelope · file the checkpoint · send it to
     the hall.</i></div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG13 §1.2</b> (four stages, first three local) · stage = glossary "prep zone / index"</span><span>6 / 25</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG13 §1.2 + Glossary</b> (four stages, first three local; working directory, index — now carried in the teaching content, not only here)</span><span>6 / 25</span></div>
 </section>
 
 <!-- ================= SLIDE 7 · PREDICT SAVE vs STAGE vs COMMIT ================= -->
@@ -420,7 +431,7 @@
       <p class="small" style="margin-top:12px">Stylized — open <b>your</b> VS Code next to it
       and find every piece in the real panel. That matching is the skill.</p>
     </div>
-    <div class="grid" style="grid-template-columns:1fr">
+    <div class="grid tight" style="grid-template-columns:1fr">
       <div class="card"><h3><span class="chip">M</span> Modified</h3><p class="small">A file Git
       already tracks has <b>changed since the last commit</b>. <span class="lab cw">SG13 ILA</span></p></div>
       <div class="card" style="border:3px solid var(--amber)"><h3><span class="chip" style="background:var(--amber-wash)">U</span> Untracked — <b style="color:var(--amber)">a new file is U, not M</b></h3>
@@ -432,6 +443,13 @@
       go into the next commit; <b>Changes</b> wait — slide 7's staging area, made
       visible.</p></div>
     </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:8px">
+    <div class="note" style="font-size:20px"><b>Status vs diff:</b>
+    <b>status</b> answers <i>which files changed and their Git state</i> (M / U / A — the lists
+    above); <b>diff</b> answers <i>what exactly changed, line by line</i> — click a row:
+    <b>green + added, red − removed</b>. <b>Inspecting a diff is read-only:</b> it never stages,
+    commits, or changes a file. VS Code first: the panel gives status; the click gives the diff.</div>
   </div>
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG13 ILA (M definition)</b> · U/A extension flagged honestly on slide 22 · stylized panel, no screenshots</span><span>10 / 25</span></div>
 </section>
@@ -582,6 +600,9 @@
     <div class="note"><b>The honest mental model:</b> a branch is <b>just a movable name
     pointing at a line of work</b> — not a copy of files. That is why creating one is
     instant and why switching branches changes your folder so dramatically.
+    <b>HEAD marks where you currently are in Git history — usually the latest commit on
+    the branch you're working on.</b> The status bar shows your current branch; when you
+    switch branches, HEAD follows the new branch.
     <i>Naming law: <code>feature/&lt;what-it-does&gt;</code> — the name should tell the next
     reader what grows there.</i></div>
   </div>
@@ -713,16 +734,19 @@ from student_starter.classes import (
       It shows both versions and asks a human to decide. Resolving is normal, planned
       work — <b>SG 14 meets one on purpose.</b></p>
     </div>
-    <div class="grid" style="grid-template-columns:1fr">
+    <div class="grid tight" style="grid-template-columns:1fr">
       <div class="card"><h3>Why B-1 had none <span class="lab re">design honesty</span></h3>
         <p class="small">The two shinobi edited <b>two different files</b> — different lines
         of the same file merge automatically; different files cannot collide on a line.
         That made conflicts <b>unlikely — not impossible</b>. Off-territory edits can still
         collide.</p></div>
-      <div class="card"><h3>Not every warning is a conflict</h3>
-        <p class="small">“Please clean your repository working tree before checkout”
-        <span class="lab cw">SG13</span> = <b>uncommitted changes</b> blocking a switch. Nothing
-        is broken — commit or discard, then move. A guard, not a fight.</p></div>
+      <div class="card"><h3>Blocked or safe? Git checks before it switches</h3>
+        <p class="small"><b>Blocked:</b> “Please clean your repository working tree before
+        checkout” <span class="lab cw">SG13</span> = the switch <b>would overwrite your
+        uncommitted changes</b>, so Git refuses. Nothing broken — commit or discard, then move.</p>
+        <p class="small" style="margin-top:8px"><b>Safe:</b> when the switch
+        <b>wouldn't overwrite anything</b>, your changes <b>carry over — still uncommitted</b>
+        (M stays M). <b>You do <i>not</i> have to commit — or stash — first.</b></p></div>
       <div class="warn" style="font-size:21px"><b>Keep the distinctions separate:</b>
         uncommitted changes (your envelope is open) ≠ merge conflict (two sealed histories
         disagree on the same lines).</div>
