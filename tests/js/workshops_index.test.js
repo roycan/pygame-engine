@@ -49,6 +49,9 @@ const TEACHING_ORDER = [
   '15_mission_c11_the_honest_chart.md',
   '16_mission_c12_the_broken_seal.md',
   '17_mission_c13_the_scribes_mark.md',
+  // Optional bonus (B-3): not one of the five curriculum phases, listed after
+  // them; NN 18 is the next free number, so numbering stays monotonic here.
+  '18_mission_b3_the_shinobis_working_tree_toolkit.md',
 ];
 
 // Disk truth: every markdown in workshops/ is a scroll. A new workshop

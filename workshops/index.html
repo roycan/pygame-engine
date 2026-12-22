@@ -56,6 +56,14 @@
          border-top:1px solid #4a453a; padding-top:14px; line-height:1.7}
   footer code{font-family:var(--mono); background:#22201b; color:#e9e4d8;
               padding:2px 8px; border-radius:6px}
+  /* Optional bonus scroll (B-3): deliberately NOT a .phase — it is not one of
+     the five curriculum phases (not an SG competency), so it sits after them in
+     its own block, styled identically. The gate counts main section.phase == 5. */
+  section.bonus{margin-bottom:30px}
+  section.bonus h2{color:var(--paper); font-size:clamp(20px, 4vw, 26px);
+                   border-bottom:1px solid #4a453a; padding-bottom:8px; margin-bottom:14px}
+  section.bonus h2 .count{font-family:var(--mono); font-size:13px; color:#8a8474;
+                          font-weight:400; margin-left:8px}
   /* Phones are the primary reading device: tighten the frame so the card
      text keeps a comfortable measure at 360px. */
   @media (max-width: 640px){
@@ -288,6 +296,18 @@
         <div class="file">17_mission_c13_the_scribes_mark.md</div>
       </a>
       <a class="deck" href="../SG23_code-documentation-concept-deck.html">Deck SG23 · Code Documentation</a>
+    </div>
+  </section>
+
+  <section class="bonus">
+    <h2>Optional Bonus <span class="count">1 scroll</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/18_mission_b3_the_shinobis_working_tree_toolkit.md">
+        <div class="row"><span class="badge">B-3</span><span class="type">Bonus</span></div>
+        <h3>The Shinobi's Working-Tree Toolkit</h3>
+        <p>Inspect, ignore, branch and stash — manage your local workspace before anything becomes history. Optional: run any time after the B-2 ILA.</p>
+        <div class="file">18_mission_b3_the_shinobis_working_tree_toolkit.md</div>
+      </a>
     </div>
   </section>
   </main>
