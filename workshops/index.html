@@ -64,6 +64,15 @@
                    border-bottom:1px solid #4a453a; padding-bottom:8px; margin-bottom:14px}
   section.bonus h2 .count{font-family:var(--mono); font-size:13px; color:#8a8474;
                           font-weight:400; margin-left:8px}
+  /* E-series (SG24–28 workshops): also deliberately NOT a .phase -- the gate pins
+     exactly five curriculum phases. Quarter-4 project workshops sit here, styled
+     identically; numbered scrolls continue after the bonus block (NN 19-22 run in
+     teaching order: E-1, E-2, E-3, E-4). */
+  section.e-series{margin-bottom:30px}
+  section.e-series h2{color:var(--paper); font-size:clamp(20px, 4vw, 26px);
+                   border-bottom:1px solid #4a453a; padding-bottom:8px; margin-bottom:14px}
+  section.e-series h2 .count{font-family:var(--mono); font-size:13px; color:#8a8474;
+                          font-weight:400; margin-left:8px}
   /* Phones are the primary reading device: tighten the frame so the card
      text keeps a comfortable measure at 360px. */
   @media (max-width: 640px){
@@ -302,12 +311,52 @@
   <section class="bonus">
     <h2>Optional Bonus <span class="count">1 scroll</span></h2>
     <div class="slot">
-      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/18_mission_b3_the_shinobis_working_tree_toolkit.md">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/08_mission_b3_the_shinobis_working_tree_toolkit.md">
         <div class="row"><span class="badge">B-3</span><span class="type">Bonus</span></div>
         <h3>The Shinobi's Working-Tree Toolkit</h3>
         <p>Inspect, ignore, branch and stash — manage your local workspace before anything becomes history. Optional: run any time after the B-2 ILA.</p>
-        <div class="file">18_mission_b3_the_shinobis_working_tree_toolkit.md</div>
+        <div class="file">08_mission_b3_the_shinobis_working_tree_toolkit.md</div>
       </a>
+    </div>
+  </section>
+
+  <section class="e-series">
+    <h2>E-Series · Quarter 4 Project Work <span class="count">4 scrolls</span></h2>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/19_mission_e1_the_reforge.md">
+        <div class="row"><span class="badge">E-1</span><span class="type">Workshop</span></div>
+        <h3>The Reforge</h3>
+        <p>Refactor a working program without changing what it does, review a partner's code with the source's five questions, then add the new requirement — labeled as new.</p>
+        <div class="file">19_mission_e1_the_reforge.md</div>
+      </a>
+      <a class="deck" href="../SG24_modular-design-concept-deck.html">Deck SG24 · Modular Design</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/20_mission_e2_the_mission_board.md">
+        <div class="row"><span class="badge">E-2</span><span class="type">Workshop</span></div>
+        <h3>The Mission Board</h3>
+        <p>Plan work the way a team plans it — pick GitHub Projects or Google Sheets, build the tracker, and show progress moving. Same contract, same rubric, either path.</p>
+        <div class="file">20_mission_e2_the_mission_board.md</div>
+      </a>
+      <a class="deck" href="../SG25_project-tools-and-doc-collaboration-concept-deck.html">Deck SG25 · Project Tools &amp; Collaboration</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/21_mission_e3_the_village_council.md">
+        <div class="row"><span class="badge">E-3</span><span class="type">Workshop</span></div>
+        <h3>The Village Council</h3>
+        <p>Run the meeting your graded FA demands — three rounds, every shinobi facilitates once and takes minutes once, then read the change log as evidence.</p>
+        <div class="file">21_mission_e3_the_village_council.md</div>
+      </a>
+      <a class="deck" href="../SG26_code-collaboration-concept-deck.html">Deck SG26 · Code Collaboration</a>
+    </div>
+    <div class="slot">
+      <a class="card" href="https://github.com/roycan/pygame-engine/blob/main/workshops/22_mission_e4_the_broken_lab.md">
+        <div class="row"><span class="badge">E-4</span><span class="type">Workshop</span></div>
+        <h3>The Broken Lab</h3>
+        <p>One class, one job — learn SRP, sketch the split, and brief the 40-minute graded lab refactor you'll deliver on your own machine.</p>
+        <div class="file">22_mission_e4_the_broken_lab.md</div>
+      </a>
+      <a class="deck" href="../SG27_solid-srp-concept-deck.html">Deck SG27 · SOLID &amp; SRP</a>
     </div>
   </section>
   </main>

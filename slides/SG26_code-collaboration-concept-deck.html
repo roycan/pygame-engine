@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Village Council — SG26 Teaching Deck · RogueEdu Grade 9</title>
+<style>
+  :root{
+    --paper:#f7f3ec; --paper2:#efe9dd; --ink:#23211c; --muted:#6f6a5c;
+    --line:#d9d2c2; --teal:#0e7268; --teal-wash:#e2efeb;
+    --amber:#96591a; --amber-wash:#f4ead6; --red:#a13a2e; --red-wash:#f6e3df;
+    --green:#2e6b34; --green-wash:#e6efe2;
+    --serif:"Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --mono:ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{background:#2a2721; font-family:var(--serif); color:var(--ink); overflow:hidden}
+  #stage{position:fixed; inset:0}
+  #scaler{position:absolute; transform-origin:top left}
+  .slide{width:1920px; height:1080px; background:var(--paper); position:absolute;
+         padding:80px 110px 110px; display:none; flex-direction:column;
+         box-shadow:0 10px 60px rgba(0,0,0,.5)}
+  .slide.active{display:flex}
+  .kicker{font-family:var(--mono); font-size:20px; letter-spacing:.18em;
+          text-transform:uppercase; color:var(--teal); margin-bottom:14px}
+  h1{font-size:104px; line-height:1.02; font-weight:700; letter-spacing:-.01em}
+  h2{font-size:60px; line-height:1.05; font-weight:700; margin-bottom:8px}
+  .sub{font-size:28px; color:var(--muted); line-height:1.4; max-width:1500px}
+  .small{font-size:21px; color:var(--muted); line-height:1.4}
+  .foot{position:absolute; left:110px; right:110px; bottom:40px;
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-family:var(--mono); font-size:18px; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:14px}
+  .src{font-family:var(--mono); font-size:18px; color:var(--muted)}
+  .src b{color:var(--ink); font-weight:600}
+  .lab{display:inline-block; font-family:var(--mono); font-size:16px; padding:4px 12px;
+       border-radius:999px; vertical-align:middle; white-space:nowrap}
+  .cw{background:var(--ink); color:var(--paper)}
+  .pr{background:var(--teal); color:#fff}
+  .re{background:var(--green); color:#fff}
+  .flag{background:var(--amber-wash); border:1px solid #e2cba0; border-radius:12px;
+        padding:16px 24px; font-size:23px; line-height:1.45}
+  .flag b{color:var(--amber)}
+  .note{background:var(--teal-wash); border:1px solid #bcd8d1; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .note b{color:var(--teal)}
+  .warn{background:var(--red-wash); border:1px solid #e4c2bb; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .warn b{color:var(--red)}
+  .grid{display:grid; gap:24px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card h3{font-size:30px; margin-bottom:10px}
+  .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding-left:32px; position:relative; margin-bottom:8px}
+  ul.ticks li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-weight:700}
+  pre.code{font-family:var(--mono); font-size:23px; line-height:1.5; background:#22201b;
+           color:#e9e4d8; border-radius:12px; padding:22px 28px; overflow:hidden}
+  pre.code .k{color:#8fd3c7}
+  pre.code .s{color:#e6c98a}
+  pre.code .c{color:#8a8474; font-style:italic}
+  pre.code .d{color:#f0a5a0}
+  pre.code .g{color:#a7d78f}
+  code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
+       padding:2px 8px; border-radius:6px}
+  .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
+        border:1px solid var(--line); border-radius:8px; padding:3px 10px}
+  .tight>.card{padding:18px 24px}
+  .tight>.card h3{font-size:27px; margin-bottom:6px}
+  .tight>.card p{font-size:22px; line-height:1.4}
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
+  .reveal.shown{opacity:1; transform:none}
+  .pausechip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--amber);
+             color:#fff; border-radius:999px; padding:5px 16px; letter-spacing:.08em}
+  table.cmp{width:100%; border-collapse:collapse; font-size:24px}
+  table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
+               color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
+  table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
+  /* kanban mockup (slide 4) */
+  .kanban{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:14px}
+  .kanban .col{background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .kanban .col h4{font-family:var(--mono); font-size:19px; letter-spacing:.06em; text-transform:uppercase;
+                  color:var(--muted); margin-bottom:10px; border-bottom:2px solid var(--line); padding-bottom:8px}
+  .kanban .tk{background:var(--paper); border:1px solid var(--line); border-radius:10px;
+              padding:10px 12px; margin-bottom:10px; font-size:19px; line-height:1.35}
+  .kanban .tk b{font-size:20px}
+  .kanban .meta{font-family:var(--mono); font-size:15px; color:var(--muted); margin-top:6px}
+  .kanban .col.done h4{color:var(--green); border-color:#c4d8bd}
+  /* sheet mockup (slide 5) */
+  table.sheet{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:19px; margin-top:14px}
+  table.sheet th{background:var(--paper2); border:1px solid var(--line); padding:9px 12px;
+                 text-align:left; font-weight:600}
+  table.sheet td{border:1px solid var(--line); padding:8px 12px; background:#fffdf8}
+  table.sheet td.dd{color:var(--teal)}
+  @media print{
+    body{background:#fff; overflow:visible}
+    #stage{position:static}
+    #hud{display:none}
+    .slide{display:flex !important; position:relative; width:1920px; height:1080px;
+           box-shadow:none; page-break-after:always; inset:auto}
+    .reveal{opacity:1 !important; transform:none !important}
+    @page{size:1920px 1080px; margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+
+<!-- ================= s1 · TITLE ================= -->
+<section class="slide" id="s1">
+  <div class="kicker">SG26 · Code Collaboration &amp; Team Conferencing · Grade 9 CS · ≈ 12 min</div>
+  <h1>The Village Council</h1>
+  <p class="sub" style="margin-top:20px; font-size:34px; color:var(--ink)"><b>Contribute to the codebase. Convene the meeting. Document the decision.</b></p>
+  <p class="sub" style="margin-top:14px">Companion deck to Mission E-3 — your Git skills are already forged; today is the meeting side.</p>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:44px">
+    <div class="card">
+      <h3>Source learning objectives (SG26)</h3>
+      <ul class="ticks">
+        <li><b>1.</b> Explain the importance of code collaboration and effective communication</li>
+        <li><b>2.</b> Use a code collaboration platform (GitHub) to <b>contribute and review changes</b></li>
+        <li><b>3.</b> Apply <b>professional communication practices</b> in video conferencing</li>
+        <li><b>4.</b> <b>Conduct and document</b> a virtual meeting: agenda, discussions, decisions, assigned tasks, deadlines</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">Two sides, one competency</h3>
+      <p class="small"><b>Part A — GitHub:</b> you already learned this in B-1 / B-2 / the ILA.<br>
+      <b>Part B — Google Meet + minutes:</b> this deck and E-3 build this.<br>
+      <b>B-3 is optional — never a prerequisite.</b></p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>1 / 12</span></div>
+</section>
+
+<!-- ================= s2 · THE TWO SIDES ================= -->
+<section class="slide" id="s2">
+  <div class="kicker">SG26 · introduction</div>
+  <h2>Code needs teams; teams need channels</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Code collaboration platforms</h3>
+      <p class="small">Team members <b>share code, review changes, identify errors, resolve conflicts,</b> and keep an organized history — working on different parts while contributions are properly integrated.</p>
+      <p class="small" style="margin-top:10px">Examples your class already touches: <b>GitHub</b> (with Git and VS Code).</p>
+    </div>
+    <div class="card">
+      <h3>Instant messaging &amp; video conferencing</h3>
+      <p class="small">Tools like <b>Google Meet, Microsoft Teams, Zoom</b> let teams exchange ideas, coordinate responsibilities, conduct meetings, and <b>document important discussions</b>.</p>
+      <p class="small" style="margin-top:10px">Clear, respectful, professional communication <b>prevents misunderstandings</b> and keeps everyone informed.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:24px"><b>Why both in one SG:</b> successful development depends on <b>quality code and effective teamwork</b> — collaboration manages the code; communication makes sure everyone knows the plan.</div>
+  <div class="card" style="margin-top:22px">
+    <h3>The source's framing (§Introduction)</h3>
+    <p class="small">Previously: project management + document collaboration (SG25). Now: <b>code collaboration platforms and conferencing tools</b> that facilitate teamwork, streamline communication, and support efficient software development.</p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>2 / 12</span></div>
+</section>
+
+<!-- ================= s3 · PLATFORM CATEGORIES ================= -->
+<section class="slide" id="s3">
+  <div class="kicker">SG26 §1.1 · comparison of code collaboration platforms</div>
+  <h2>Three working models, three trade-offs</h2>
+  <table class="cmp" style="margin-top:26px">
+    <tr><th>Category</th><th>Model</th><th>Examples</th><th>Watch out for</th></tr>
+    <tr><td><b>Asynchronous &amp; DevOps</b></td><td>Work independently; share updates when needed — PRs, reviews, branches, CI/CD</td><td>GitHub, GitLab, Bitbucket</td><td>Needs Git/version-control knowledge; merge conflicts daunt beginners</td></tr>
+    <tr><td><b>Real-time / Pair tools</b></td><td>Edit together simultaneously — live code + terminal sharing</td><td>VS Live Share, CodeTogether, Tuple</td><td>Needs stable internet; scheduling; simultaneous editing can distract</td></tr>
+    <tr><td><b>Cloud IDEs &amp; AI environments</b></td><td>Shared online workspaces, often with AI assistance</td><td>Replit, GitHub Codespaces, Google Colab</td><td>Internet + usage limits/costs; data-privacy and overreliance concerns</td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card"><h3>Primary focus</h3><p class="small">Repo hosting &amp; CI/CD · vs · multiplayer editing · vs · ready-to-use workspaces.</p></div>
+    <div class="card"><h3>Collaboration type</h3><p class="small">Asynchronous (PRs + reviews) · vs · synchronous (live) · vs · hybrid (live sharing + AI).</p></div>
+  </div>
+  <div class="flag" style="margin-top:20px"><b>Grade 9 reality:</b> your campus uses the <b>asynchronous</b> model — GitHub with shared-repo pull requests — the one B-1/B-2 already practiced.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>3 / 12</span></div>
+</section>
+
+<!-- ================= s4 · RECALL ================= -->
+<section class="slide" id="s4">
+  <div class="kicker">what you already know — recall, not re-teaching</div>
+  <h2>Your GitHub foundation stands</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:30px">
+    <div class="card"><h3>B-1 · founding</h3><p class="small">One squad repository, one main line, roles at every phase — you built the shared codebase the FA's Part A <b>updates</b>.</p></div>
+    <div class="card"><h3>B-2 · review &amp; integrate</h3><p class="small">Pull requests, the reviewer's five checks, request-changes → fix → approve → merge — <b>Part A's "review changes" step</b>.</p></div>
+    <div class="card"><h3>B-2 ILA · conflicts</h3><p class="small">Real markers, resolution by merging <code>origin/main</code> into the branch, keep both ideas — recovery when integration bites.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:26px">
+    <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+      <h3 style="color:var(--green)">What E-3 does NOT do</h3>
+      <ul class="ticks">
+        <li>No Git mechanics re-taught — <b>recall only</b></li>
+        <li>No Git commands run in the workshop</li>
+        <li><b>Mission B-3 (working-tree toolkit) is optional and not assumed</b> — its stash/branch skills never appear here</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What E-3 DOES build</h3>
+      <p class="small">The <b>meeting side</b>: facilitator / note-taker / participant, a four-point agenda, minutes with named decisions — and reading a change log as <b>evidence</b>.</p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>4 / 12</span></div>
+</section>
+
+<!-- ================= s5 · FA PART A ================= -->
+<section class="slide" id="s5">
+  <div class="kicker">Graded FA · Part A — GitHub for team code collaboration (50-min FA)</div>
+  <h2>Code Together: your ongoing project, updated</h2>
+  <div class="grid" style="grid-template-columns:1fr 1.1fr; margin-top:24px">
+    <div class="card">
+      <h3>Five source roles (three students wear them)</h3>
+      <ul class="ticks">
+        <li><b>Project Coordinator/Team Lead</b> — assignments, progress, communication</li>
+        <li><b>Repository Manager</b> — creates/manages the repo, controls access</li>
+        <li><b>Programmer</b> — writes and updates the code</li>
+        <li><b>Code Reviewer</b> — errors, readability, quality before merge</li>
+        <li><b>Tester</b> — runs the program, verifies features</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The five procedure steps (source)</h3>
+      <ul class="ticks">
+        <li><b>Update the repository</b> — additional identified features of your <b>ongoing working project</b></li>
+        <li><b>Share and contribute code</b> — clone or edit via your usual workflow</li>
+        <li><b>Review changes</b> — PRs/proposed changes + <b>constructive feedback</b></li>
+        <li><b>Integrate and test</b> — approved changes merged, program run, features checked</li>
+        <li><b>Document contributions</b> — read the history, identify each member's contributions</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>Expected outputs &amp; guide questions</h3>
+    <p class="small">A shared GitHub repository of the working project · documented code contributions and reviewed changes (change logs). · <i>How did GitHub help you work on the same project? Why review before merging? What challenges did your team meet — and resolve?</i></p>
+  </div>
+  <div class="flag" style="margin-top:8px"><b>Timeline dependency:</b> Part A runs on the <b>ongoing project repository</b> — your teacher confirms the project timeline before the FA.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>5 / 12</span></div>
+</section>
+
+<!-- ================= s6 · FA PART B ================= -->
+<section class="slide" id="s6">
+  <div class="kicker">Graded FA · Part B — Google Meet as a conferencing tool</div>
+  <h2>Code Together: the meeting that documents itself</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>The procedure (source, in order)</h3>
+      <ul class="ticks">
+        <li><b>Team lead prepares the agenda</b> (coding-project related), assigns <b>facilitator · note-taker · participants</b>, schedules the Meet, shares the link</li>
+        <li><b>Facilitator conducts:</b> project goals, task assignments, progress, deadlines, possible programming challenges — taking turns, listening actively, communicating respectfully</li>
+        <li><b>Note-taker documents</b> in a shared Google Doc</li>
+        <li><b>Facilitator summarizes and follows up</b> — reviews decisions, confirms each member's responsibilities</li>
+      </ul>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+        <h3 style="color:var(--teal)">Expected outputs (Docs)</h3>
+        <ul class="ticks">
+          <li>Proof of the meeting (screenshots/attendees)</li>
+          <li><b>Meeting-minutes document</b> including the <b>scheduled Google Calendar invitation</b></li>
+          <li><b>List of tasks, assigned members, deadlines</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Final reflection</h3>
+        <p class="small">"How will you use GitHub and Google Meet together to collaborate effectively, communicate with your team, and improve your future programming projects?"</p>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:20px"><b>Submission:</b> a shared folder named <code>sectionGroupNoTeamCollaboration</code> with the outputs and reflection — through the platform your teacher specifies.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>6 / 12</span></div>
+</section>
+
+<!-- ================= s7 · MINUTES ANATOMY ================= -->
+<section class="slide" id="s7">
+  <div class="kicker">SG26 Part B · the note-taker's six fields</div>
+  <h2>Minutes: the six fields that make a meeting real</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:30px">
+    <div class="card"><h3>① Agenda</h3><p class="small">What the meeting is <b>for</b> — set by the lead before anyone joins.</p></div>
+    <div class="card"><h3>② Key discussion points</h3><p class="small">What was actually <b>said</b> — progress, blockers, challenges, in order.</p></div>
+    <div class="card"><h3>③ Decisions</h3><p class="small">What the team <b>agreed</b> — not suggestions, agreements.</p></div>
+    <div class="card"><h3>④ Assigned tasks</h3><p class="small">The <b>work</b> that leaves the room with a name on it.</p></div>
+    <div class="card"><h3>⑤ Responsible members</h3><p class="small"><b>Who</b> — every task has exactly one owner the facilitator confirms.</p></div>
+    <div class="card"><h3>⑥ Deadlines</h3><p class="small"><b>When</b> — a date, not "soon". The line that makes minutes worth keeping.</p></div>
+  </div>
+  <div class="warn" style="margin-top:26px"><b>The law E-3 enforces:</b> a decision without a <b>name and a date</b> is not a decision — the note-taker reads the tasks back and the owning member confirms them before the round closes.</div>
+  <div class="card" style="margin-top:20px">
+    <h3>Why document? (source guide question)</h3>
+    <p class="small">Because discussions and decisions <b>outlive the call</b> — absent members read it, follow-ups check it, and the teacher grades it as evidence of a real team meeting.</p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>7 / 12</span></div>
+</section>
+
+<!-- ================= s8 · COMM PRACTICE ================= -->
+<section class="slide" id="s8">
+  <div class="kicker">SG26 §1.2 · communication best practices</div>
+  <h2>Professional in the room (and on the link)</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>What "professional" looks like at Grade 9</h3>
+      <ul class="ticks">
+        <li><b>Take turns</b> — one voice at a time; the facilitator manages the floor</li>
+        <li><b>Listen actively</b> — acknowledge before answering</li>
+        <li><b>Communicate respectfully</b> — prevents misunderstandings, keeps everyone informed</li>
+        <li><b>Camera/mic etiquette</b> — join ready; mute when not speaking</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Workflow automations (§1.2.1)</h3>
+      <p class="small">Ready-made automations connect two apps to do a task automatically: Zoom calls added to calendars, scheduled conferences when a booking happens, notifications for upcoming meetings.</p>
+      <p class="small" style="margin-top:10px"><b>Why it matters:</b> less manual scheduling = fewer missed meetings. The SG's ILA Task 2 asks what those automations have in common — they all <b>remove a manual step</b> from the team's routine.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:24px"><b>Tools named by the source:</b> Google Meet · Microsoft Teams · Zoom — your FA uses <b>Google Meet</b> (campus Google Workspace).</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>8 / 12</span></div>
+</section>
+
+<!-- ================= s9 · CHANGE LOG ================= -->
+<section class="slide" id="s9">
+  <div class="kicker">Part A's last step · interpret contribution evidence</div>
+  <h2>Read the history like a council, not a scoreboard</h2>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>A tiny log — answer by reading, not by counting</h3>
+      <pre class="code">3f9c1aa  Ana    feat: canteen item picker        <span class="g">merged main</span>
+81d0e5b  Ben    fix: total rounds to 2 decimals  <span class="g">merged main</span>
+c47a290  Cara   refactor: extract price helper   <span class="d">awaiting review</span></pre>
+      <p class="small" style="margin-top:10px">Three messages, three states. Now the skill questions:</p>
+      <ul class="ticks" style="margin-top:8px">
+        <li>Whose work is <b>integrated</b> — and whose is <b>waiting for a reviewer</b>?</li>
+        <li>What should the council <b>ask about</b> the awaiting entry?</li>
+        <li>Which entry shows review <b>changing the code</b>?</li>
+      </ul>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+        <h3 style="color:var(--amber)">What this is NOT</h3>
+        <p class="small">Not a leaderboard. Not commit-counting. Not a Git lesson — <b>nobody runs a command</b> in E-3. The source's step is <b>"identify each member's contributions"</b> — interpretation with evidence.</p>
+      </div>
+      <div class="card">
+        <h3>What it IS for</h3>
+        <p class="small">Walking into the council <b>knowing where to look</b> — the log tells the team which work needs review, which is done, and what the next task should be.</p>
+      </div>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:20px"><b>Practice log vs FA log:</b> E-3's log is fictional practice data; the graded Part A reads your <b>real project history</b>.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>9 / 12</span></div>
+</section>
+
+<!-- ================= s10 · PRACTICE VS FA ================= -->
+<section class="slide" id="s10">
+  <div class="kicker">E-3 three rounds ↔ the graded FA</div>
+  <h2>What practice builds, what the FA scores</h2>
+  <table class="cmp" style="margin-top:26px">
+    <tr><th>Today (E-3, offline)</th><th>The graded FA (50 min)</th></tr>
+    <tr><td>Three council rounds on paper-disk minutes</td><td><b>Part B:</b> one real Google Meet, agenda → facilitator → note-taker → confirmation</td></tr>
+    <tr><td>Fictional sample log, interpretation only</td><td><b>Part A:</b> your ongoing project's real history — update, contribute, review, integrate, document</td></tr>
+    <tr><td>Everyone facilitates <b>once</b> and notes <b>once</b> (rotation table)</td><td>Lead assigns facilitator / note-taker / participants <b>by name</b></td></tr>
+    <tr><td>Local <code>council_minutes.txt</code></td><td>Shared Google Doc <b>+ Calendar invitation + task list</b>, in folder <code>sectionGroupNoTeamCollaboration</code></td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>Performance rubric — both columns 100%</h3>
+      <p class="small"><b>Proper use of tool</b> GitHub 30% / Meet 25% · <b>Collaboration &amp; participation</b> 25/25 · <b>Quality of output or documentation</b> 30/30 · <b>Professionalism &amp; responsibility</b> 15/20.</p>
+      <p class="small" style="margin-top:8px">GitHub weighs technical work + documentation; Meet weighs communication + etiquette.</p>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">Two teacher confirmations (not yours)</h3>
+      <p class="small">Campus GitHub/Meet accounts + connectivity ready? Ongoing project repository exists on FA day? Your teacher answers both — <b>today's minutes skill is yours either way.</b></p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>10 / 12</span></div>
+</section>
+
+<!-- ================= s11 · TAKEAWAYS ================= -->
+<section class="slide" id="s11">
+  <div class="kicker">SG26 closing · key takeaways (source §Summary)</div>
+  <h2>Quality code, effective teamwork</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr; margin-top:30px">
+    <div class="card"><h3>Collaborate on the code</h3><p class="small">Share it, review it, integrate it — and <b>keep clear records</b> of who contributed what.</p></div>
+    <div class="card"><h3>Meet with intent</h3><p class="small">Agenda → discussion → decisions → tasks with <b>names and dates</b> — documented while memory is fresh.</p></div>
+    <div class="card"><h3>Communicate like a professional</h3><p class="small">Turn-taking, active listening, respect — <b>prevent misunderstandings</b> instead of repairing them.</p></div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>The source's last word:</b> successful software depends on <b>both quality code and effective teamwork</b> — code collaboration manages and improves the code; communication best practices make sure the team understands the plan.</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card"><h3>Next</h3><p class="small"><b>E-4 (SG27)</b> splits the classes by responsibility · <b>SG28</b> documents, licenses, and presents the capstone.</p></div>
+    <div class="card"><h3>Carry from E-2</h3><p class="small">Your tracker's tasks become the council's agenda material — planning (SG25) feeds meetings (SG26).</p></div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>11 / 12</span></div>
+</section>
+
+<!-- ================= s12 · SOURCES ================= -->
+<section class="slide" id="s12">
+  <div class="kicker">Sources &amp; honesty notes</div>
+  <h2>Where every claim came from</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Primary source</h3>
+      <ul class="ticks">
+        <li><code>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</code> — §1.1 platform categories · §1.2 conferencing + automations · ILA Tasks 1–2 · Graded FA "Code Together, Build Together" (Parts A/B, roles, outputs, reflection) · performance rubric</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Companion materials</h3>
+      <ul class="ticks">
+        <li><code>workshops/21_mission_e3_the_village_council.md</code> — Mission E-3 (35 min, three rotations)</li>
+        <li><code>teacher/mission_e3_teacher_prep.md</code> · <code>mission_e3_sg26_alignment.md</code> (teacher-only)</li>
+        <li>B-1/B-2/B-2 ILA recall claims — from those scrolls' verified content</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:24px"><b>Evidence labels:</b> rubric percentages and procedure steps are quoted from the source FA cell; the sample log on slide 9 is <b>fictional practice data</b>; pacing (12 slides ≈ 12 min) is a house estimate.</div>
+  <p class="small" style="margin-top:18px">Prepared by Sir Roy · PSHS curriculum · AI-assisted authoring reviewed by the teacher of record.</p>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 26 Code Collaboration and Team Conferencing_V2 .md</b> · companion scroll: <b>21_mission_e3_the_village_council.md</b></span><span>12 / 12</span></div>
+</section>
+</div></div>
+
+<div id="hud">
+  <button id="prev">←</button>
+  <span id="count">1 / 11</span>
+  <button id="next">→</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var scaler = document.getElementById('scaler');
+  var cur = 0;
+  function totalReveals(s){ return s ? s.querySelectorAll('.reveal').length : 0; }
+  function shownReveals(s){ return s ? s.querySelectorAll('.reveal.shown').length : 0; }
+  function fit(){
+    var sc = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    scaler.style.transform = 'scale('+sc+')';
+    scaler.style.left = ((window.innerWidth-1920*sc)/2)+'px';
+    scaler.style.top  = ((window.innerHeight-1080*sc)/2)+'px';
+  }
+  function show(k){
+    cur = Math.max(0, Math.min(slides.length-1, k));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    document.getElementById('count').textContent = (cur+1)+' / '+slides.length;
+    try{ localStorage.setItem('sg26-slide', cur); }catch(e){}
+    location.hash = 's'+(cur+1);
+  }
+  function next(){
+    var s = slides[cur];
+    if (shownReveals(s) < totalReveals(s)){
+      s.querySelectorAll('.reveal:not(.shown)')[0].classList.add('shown');
+      return;
+    }
+    show(cur+1);
+  }
+  function prev(){
+    var s = slides[cur];
+    if (shownReveals(s) > 0){
+      var rs = s.querySelectorAll('.reveal.shown');
+      rs[rs.length-1].classList.remove('shown');
+      return;
+    }
+    show(cur-1);
+  }
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next();
+    else if (e.key==='ArrowLeft'||e.key==='PageUp') prev();
+    else if (e.key==='Home') show(0);
+    else if (e.key==='End') show(slides.length-1);
+  });
+  window.addEventListener('resize', fit);
+  var saved = 0;
+  try{ saved = parseInt(localStorage.getItem('sg26-slide')||'0',10)||0; }catch(e){}
+  var h = parseInt((location.hash||'').replace('#s',''),10);
+  if (!isNaN(h) && h>=1 && h<=slides.length) saved = h-1;
+  fit(); show(saved);
+})();
+</script>
+</body>
+</html>

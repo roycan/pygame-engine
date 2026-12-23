@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reforge — SG24 Teaching Deck · RogueEdu Grade 9</title>
+<style>
+  :root{
+    --paper:#f7f3ec; --paper2:#efe9dd; --ink:#23211c; --muted:#6f6a5c;
+    --line:#d9d2c2; --teal:#0e7268; --teal-wash:#e2efeb;
+    --amber:#96591a; --amber-wash:#f4ead6; --red:#a13a2e; --red-wash:#f6e3df;
+    --green:#2e6b34; --green-wash:#e6efe2;
+    --serif:"Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --mono:ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{background:#2a2721; font-family:var(--serif); color:var(--ink); overflow:hidden}
+  #stage{position:fixed; inset:0}
+  #scaler{position:absolute; transform-origin:top left}
+  .slide{width:1920px; height:1080px; background:var(--paper); position:absolute;
+         padding:80px 110px 110px; display:none; flex-direction:column;
+         box-shadow:0 10px 60px rgba(0,0,0,.5)}
+  .slide.active{display:flex}
+  .kicker{font-family:var(--mono); font-size:20px; letter-spacing:.18em;
+          text-transform:uppercase; color:var(--teal); margin-bottom:14px}
+  h1{font-size:104px; line-height:1.02; font-weight:700; letter-spacing:-.01em}
+  h2{font-size:60px; line-height:1.05; font-weight:700; margin-bottom:8px}
+  .sub{font-size:28px; color:var(--muted); line-height:1.4; max-width:1500px}
+  .small{font-size:21px; color:var(--muted); line-height:1.4}
+  .foot{position:absolute; left:110px; right:110px; bottom:40px;
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-family:var(--mono); font-size:18px; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:14px}
+  .src{font-family:var(--mono); font-size:18px; color:var(--muted)}
+  .src b{color:var(--ink); font-weight:600}
+  .lab{display:inline-block; font-family:var(--mono); font-size:16px; padding:4px 12px;
+       border-radius:999px; vertical-align:middle; white-space:nowrap}
+  .cw{background:var(--ink); color:var(--paper)}
+  .pr{background:var(--teal); color:#fff}
+  .re{background:var(--green); color:#fff}
+  .flag{background:var(--amber-wash); border:1px solid #e2cba0; border-radius:12px;
+        padding:16px 24px; font-size:23px; line-height:1.45}
+  .flag b{color:var(--amber)}
+  .note{background:var(--teal-wash); border:1px solid #bcd8d1; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .note b{color:var(--teal)}
+  .warn{background:var(--red-wash); border:1px solid #e4c2bb; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .warn b{color:var(--red)}
+  .grid{display:grid; gap:24px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card h3{font-size:30px; margin-bottom:10px}
+  .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding-left:32px; position:relative; margin-bottom:8px}
+  ul.ticks li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-weight:700}
+  pre.code{font-family:var(--mono); font-size:23px; line-height:1.5; background:#22201b;
+           color:#e9e4d8; border-radius:12px; padding:22px 28px; overflow:hidden}
+  pre.code .k{color:#8fd3c7}
+  pre.code .s{color:#e6c98a}
+  pre.code .c{color:#8a8474; font-style:italic}
+  pre.code .d{color:#f0a5a0}
+  pre.code .g{color:#a7d78f}
+  code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
+       padding:2px 8px; border-radius:6px}
+  .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
+        border:1px solid var(--line); border-radius:8px; padding:3px 10px}
+  .tight>.card{padding:18px 24px}
+  .tight>.card h3{font-size:27px; margin-bottom:6px}
+  .tight>.card p{font-size:22px; line-height:1.4}
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
+  .reveal.shown{opacity:1; transform:none}
+  .pausechip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--amber);
+             color:#fff; border-radius:999px; padding:5px 16px; letter-spacing:.08em}
+  table.cmp{width:100%; border-collapse:collapse; font-size:24px}
+  table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
+               color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
+  table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
+  /* kanban mockup (slide 4) */
+  .kanban{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:14px}
+  .kanban .col{background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .kanban .col h4{font-family:var(--mono); font-size:19px; letter-spacing:.06em; text-transform:uppercase;
+                  color:var(--muted); margin-bottom:10px; border-bottom:2px solid var(--line); padding-bottom:8px}
+  .kanban .tk{background:var(--paper); border:1px solid var(--line); border-radius:10px;
+              padding:10px 12px; margin-bottom:10px; font-size:19px; line-height:1.35}
+  .kanban .tk b{font-size:20px}
+  .kanban .meta{font-family:var(--mono); font-size:15px; color:var(--muted); margin-top:6px}
+  .kanban .col.done h4{color:var(--green); border-color:#c4d8bd}
+  /* sheet mockup (slide 5) */
+  table.sheet{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:19px; margin-top:14px}
+  table.sheet th{background:var(--paper2); border:1px solid var(--line); padding:9px 12px;
+                 text-align:left; font-weight:600}
+  table.sheet td{border:1px solid var(--line); padding:8px 12px; background:#fffdf8}
+  table.sheet td.dd{color:var(--teal)}
+  @media print{
+    body{background:#fff; overflow:visible}
+    #stage{position:static}
+    #hud{display:none}
+    .slide{display:flex !important; position:relative; width:1920px; height:1080px;
+           box-shadow:none; page-break-after:always; inset:auto}
+    .reveal{opacity:1 !important; transform:none !important}
+    @page{size:1920px 1080px; margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+
+<!-- ================= s1 · TITLE ================= -->
+<section class="slide" id="s1">
+  <div class="kicker">SG24 · Modular Design · Grade 9 CS · ≈ 13 min</div>
+  <h1>The Reforge</h1>
+  <p class="sub" style="margin-top:20px; font-size:34px; color:var(--ink)"><b>Change the structure. Keep the behavior. Then, only then, change the rules.</b></p>
+  <p class="sub" style="margin-top:14px">Companion deck to Mission E-1 — a working program, made readable, without breaking what it does.</p>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:44px">
+    <div class="card">
+      <h3>Source learning objectives (SG24)</h3>
+      <ul class="ticks">
+        <li><b>1.</b> Explain the purpose of <b>modular design and code refactoring</b></li>
+        <li><b>2.</b> Review a classmate's code, give <b>specific feedback</b>, and check output, efficiency, and invalid-input handling</li>
+        <li><b>3.</b> Rewrite repeated or unclear code using <b>functions and descriptive names</b></li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">The law of this mission</h3>
+      <p class="small"><b>Stage 1:</b> structure changes, behavior must not — proof is the <b>identical output</b>.<br>
+      <b>Stage 2:</b> a new requirement (reject negatives) — <b>labeled as new</b>, never called refactoring.</p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>1 / 13</span></div>
+</section>
+
+<!-- ================= s2 · THE PROBLEM ================= -->
+<section class="slide" id="s2">
+  <div class="kicker">SG24 §1 · Why improve a working program?</div>
+  <h2>Working is the start, not the finish</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>A program can be right and still be wrong for maintainers</h3>
+      <ul class="ticks">
+        <li>Code <b>repeated in several places</b> takes more work to change</li>
+        <li><b>Unclear names</b> make mistakes harder to notice</li>
+        <li>Grade 8 gave you functions — group related code, call it as often as needed</li>
+      </ul>
+      <p class="small" style="margin-top:14px">Good development makes code <b>easier to read, test, and reuse</b> — not just runnable.</p>
+    </div>
+    <div class="card">
+      <h3>The canteen before <span class="chip">before.py</span></h3>
+      <pre class="code">water = 4 * 15
+sandwich = 3 * 35
+banana = 5 * 12
+<span class="d">print("Total sales:", water + sandwich + banana)</span></pre>
+      <p class="small" style="margin-top:12px">Correct total — and <b>three copies of the same calculation</b>. Change the formula? Edit three lines.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:22px"><b>The reforge question:</b> can the shape change while everything the program <i>does</i> stays exactly the same?</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §1 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>2 / 13</span></div>
+</section>
+
+<!-- ================= s3 · REFACTORING ================= -->
+<section class="slide" id="s3">
+  <div class="kicker">SG24 §1 · the definition</div>
+  <h2>Refactoring = structure in, behavior out… untouched</h2>
+  <p class="sub" style="margin-top:18px"><span class="lab cw">source wording</span> "Changing the structure of existing code <b>without changing what it should do</b>."</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:30px">
+    <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+      <h3 style="color:var(--green)">✓ Refactoring (Stage 1)</h3>
+      <ul class="ticks">
+        <li>Moves a calculation into a <b>named function</b></li>
+        <li>Gives data a <b>home</b> (a list)</li>
+        <li>Removes repetition — <b>same output, provable by running it</b></li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--red-wash); border-color:#e4c2bb">
+      <h3 style="color:var(--red)">✗ Not refactoring (Stage 2)</h3>
+      <ul class="ticks">
+        <li>Adding a <b>guard that rejects negatives</b> changes results on purpose</li>
+        <li>That is a <b>new requirement</b> (SG24 §4)</li>
+        <li>Announce it, test it — <b>never label it behavior-preserving</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:24px"><b>Two stages, never mixed:</b> a reviewer who cannot tell which act you performed cannot trust your work — and a "refactor" that silently changes behavior is a bug with good manners.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §1, §4 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>3 / 13</span></div>
+</section>
+
+<!-- ================= s4 · STAGE 1 ================= -->
+<section class="slide" id="s4">
+  <div class="kicker">SG24 §3 · make the program modular</div>
+  <h2>One function, one list, one loop</h2>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>after.py</h3>
+      <pre class="code"><span class="k">def</span> <span class="g">get_amount</span>(quantity, price):
+    <span class="k">return</span> quantity * price
+
+products = [
+    (<span class="s">"Water"</span>, 4, 15),
+    (<span class="s">"Sandwich"</span>, 3, 35),
+    (<span class="s">"Banana"</span>, 5, 12),
+]
+
+total_sales = 0
+<span class="k">for</span> name, quantity, price <span class="k">in</span> products:
+    total_sales += get_amount(quantity, price)
+
+<span class="d">print("Total sales:", total_sales)</span></pre>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card">
+        <h3>What changed</h3>
+        <ul class="ticks">
+          <li><b>Descriptive names</b> + consistent indentation</li>
+          <li>The repeated math now lives in <b>one function</b></li>
+          <li>Formula change = <b>one line</b>, not three</li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+        <h3 style="color:var(--amber)">The E-1 predict step</h3>
+        <p class="small">Before you run: will the output line differ? <span class="pausechip">PREDICT</span> — then run and <b>compare verbatim</b>. Different? Undo; the reforge failed.</p>
+      </div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:16px">Avoid creating many functions when <b>one clear function is enough</b> (source) — modularity is not a function-count contest.</p>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §3 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>4 / 13</span></div>
+</section>
+
+<!-- ================= s5 · REVIEW ================= -->
+<section class="slide" id="s5">
+  <div class="kicker">SG24 §2 · code review</div>
+  <h2>Review the code, not the person</h2>
+  <p class="sub" style="margin-top:16px"><span class="lab cw">source wording</span> reading another person's program to find <b>possible problems and ways to improve it</b> — respectful and specific.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card" style="background:var(--red-wash); border-color:#e4c2bb">
+      <h3 style="color:var(--red)">Not specific</h3>
+      <p class="small">"Your code is bad."</p>
+      <p class="small" style="margin-top:10px">Tells the author nothing. Fixes nothing. Damages the team.</p>
+    </div>
+    <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+      <h3 style="color:var(--green)">Specific</h3>
+      <p class="small">"Explain which line is difficult to follow and suggest a useful change — here is mine: …"</p>
+      <p class="small" style="margin-top:10px">Names the place, offers the improvement, respects the author.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>The five review questions (SG24 §2 — used verbatim in E-1)</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:8px">
+      <ul class="ticks">
+        <li>Does the program give the <b>correct total</b>?</li>
+        <li>Are <b>names meaningful</b>?</li>
+        <li>Is there <b>repeated logic</b> that could be a function?</li>
+      </ul>
+      <ul class="ticks">
+        <li>Does the program handle <b>zero and negative values</b>?</li>
+        <li>Are the changes <b>easy for another student to understand</b>?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:20px"><b>Individual evidence:</b> in E-1 every shinobi writes their own two comments — one strength, one improvement — for a named partner's file. A squad cannot review on someone's behalf.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §2 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>5 / 13</span></div>
+</section>
+
+<!-- ================= s6 · RELIABILITY ================= -->
+<section class="slide" id="s6">
+  <div class="kicker">SG24 §4 · check reliability and efficiency</div>
+  <h2>Normal inputs are the easy half</h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>Reliability — behaves as expected for unusual input too</h3>
+      <ul class="ticks">
+        <li>Quantity <b>zero</b> → amount <b>0</b> (a real answer, not a crash)</li>
+        <li>Negatives → <b>rejected</b> in this example <i>(that is Stage 2's rule)</i></li>
+        <li>Empty data → no division-by-zero; <b>check the list length first</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Efficiency — avoid unnecessary work</h3>
+      <ul class="ticks">
+        <li>after.py visits each product <b>once</b></li>
+        <li>Only the total? Don't scan the list many times</li>
+        <li><b>More complicated is not faster or better</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>The reliability test set (run before you believe it works)</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:6px">
+      <ul class="ticks">
+        <li><code>get_amount(0, 15)</code> → <b>0</b></li>
+        <li><code>get_amount(4, 15)</code> → <b>60</b></li>
+      </ul>
+      <ul class="ticks">
+        <li><code>get_amount(-1, 15)</code> → <span class="lab" style="background:var(--red); color:#fff">ValueError</span></li>
+        <li><code>get_amount(4, -15)</code> → <span class="lab" style="background:var(--red); color:#fff">ValueError</span></li>
+      </ul>
+    </div>
+    <p class="small" style="margin-top:10px">Tests 3–4 only behave this way <b>after Stage 2</b> — the baseline program returns −15 and −60, no error.</p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §4 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>6 / 13</span></div>
+</section>
+
+<!-- ================= s7 · STAGE 2 ================= -->
+<section class="slide" id="s7">
+  <div class="kicker">SG24 §4 · the new requirement</div>
+  <h2>Reject negatives — announced, not smuggled</h2>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>checked_amount.py <span class="lab" style="background:var(--amber); color:#fff">NEW REQUIREMENT</span></h3>
+      <pre class="code"><span class="k">def</span> get_amount(quantity, price):
+    <span class="k">if</span> quantity &lt; 0 <span class="k">or</span> price &lt; 0:
+        <span class="k">raise</span> <span class="d">ValueError</span>(<span class="s">"Quantity and price must not be negative"</span>)
+    <span class="k">return</span> quantity * price
+
+<span class="c"># print(get_amount(4, 15))  # 60</span></pre>
+      <p class="small" style="margin-top:10px">Raising an error lets the calling program <b>recognize invalid input</b> — a full app might catch it and ask the user again.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+        <h3 style="color:var(--amber)">Why this is NOT refactoring</h3>
+        <p class="small">The baseline <code>after.py</code> returns <b>−15</b> for <code>(−1, 15)</code>. The guard <b>changes that result</b>. Behavior change = new requirement (§4) — Stage 1's law forbids calling it a reforge.</p>
+      </div>
+      <div class="card">
+        <h3>The E-1 evidence pair</h3>
+        <p class="small">Stage 1 output <b>identical</b> to baseline ✓ · Stage 2 quick tests 1–2 unchanged, 3–4 now raise ✓ — both recorded, both labeled.</p>
+      </div>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:22px"><b>Say it in the review:</b> "This is a new requirement, not a refactor" is exactly the sentence a professional code review needs.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §4 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>7 / 13</span></div>
+</section>
+
+<!-- ================= s8 · OOP BRIDGE ================= -->
+<section class="slide" id="s8">
+  <div class="kicker">SG24 §5 · refactoring with OOP (20-min source block)</div>
+  <h2>Data and behavior, one blueprint</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>Encapsulation</h3>
+      <p class="small">Bundling <b>data + the functions that operate on it</b> inside one unit (a class). Related information stays structured; external code cannot casually modify internal values unsafely.</p>
+      <p class="small" style="margin-top:12px">Instead of product tuples floating in lists → an <b>Item</b> class that manages its own total cost.</p>
+    </div>
+    <div class="card">
+      <h3>Why OOP here?</h3>
+      <ul class="ticks">
+        <li>As programs grow, data and related behavior <b>belong together</b></li>
+        <li>Classes = blueprints creating objects with <b>attributes + methods</b></li>
+        <li>The canteen refactor (functions) → the canteen rebuild (classes) is the same instinct, scaled</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:24px"><b>E-1 boundary:</b> this deck <i>introduces</i>; the source's 30-minute ILA is where you <b>build</b> it. A five-minute preview is not instruction in operator overloading — and E-1 says so out loud.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §5 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>8 / 13</span></div>
+</section>
+
+<!-- ================= s9 · DUNDERS ================= -->
+<section class="slide" id="s9">
+  <div class="kicker">SG24 §5 · special methods you will meet in the ILA</div>
+  <h2>Three dunder names — recognition, not mastery</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:30px">
+    <div class="card">
+      <h3><code>__init__</code></h3>
+      <p class="small">The <b>constructor</b> — initializes an object's attributes when it is created. (You already know it from every class you have written.)</p>
+    </div>
+    <div class="card">
+      <h3><code>__str__</code></h3>
+      <p class="small">How the object is represented as <b>human-readable text when printed</b> — e.g. <code>Water: 4 x 15 = 60</code>.</p>
+    </div>
+    <div class="card">
+      <h3><code>__add__</code></h3>
+      <p class="small"><b>Operator overloading</b> — lets <code>+</code> work between objects: <code>Item + Item</code> adds their amounts. Python's <code>sum()</code> then works on a list of Items.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>The ILA's oop_example.py — the shape you will refactor toward</h3>
+    <pre class="code"><span class="k">class</span> <span class="g">Item</span>:
+    <span class="k">def</span> __init__(self, name, quantity, price): ...      <span class="c"># builds + validates</span>
+    <span class="k">def</span> get_amount(self): <span class="k">return</span> self.quantity * self.price
+    <span class="k">def</span> __add__(self, other): ...                       <span class="c"># Item + Item → total</span>
+    <span class="k">def</span> __str__(self): ...                              <span class="c"># printable line</span>
+
+total_sales = sum(products)   <span class="c"># operator overloading does the adding</span></pre>
+  </div>
+  <div class="warn" style="margin-top:8px"><b>Scope honesty:</b> E-1's workshop stops at the names. Writing dunders happens in the ILA with this model on screen — not in a preview.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §5 · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>9 / 13</span></div>
+</section>
+
+<!-- ================= s10 · ILA ================= -->
+<section class="slide" id="s10">
+  <div class="kicker">SG24 §4 · Independent Learning Activity · 30 minutes</div>
+  <h2>The ILA contract (pairs, individual evidence)</h2>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>The sequence (source, in order)</h3>
+      <ul class="ticks">
+        <li><b>Each student</b> writes a sales calculator — <b>at least three products</b> → <code>before.py</code></li>
+        <li><b>Exchange</b> programs; give <b>≥2 specific comments</b> (one strength, one improvement)</li>
+        <li><b>Refactor your pair's program to classes</b> → <code>after.py</code>: encapsulation + <b>dunder operator overloading</b></li>
+        <li><b>Test both versions</b> on the same three products; compare totals</li>
+        <li>Test <b>zero</b> and a <b>negative</b> quantity <b>using the checked function</b>; record what happens</li>
+        <li>Write a short explanation of one change that improved readability, reuse, or efficiency</li>
+        <li><b>Submit</b> both versions, test results, peer comments</li>
+      </ul>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+        <h3 style="color:var(--teal)">Rubric — 10 points (source)</h3>
+        <table class="cmp" style="font-size:22px">
+          <tr><td>Code Implementation (before + after)</td><td><b>4</b></td></tr>
+          <tr><td>Peer Review Comments</td><td><b>2</b></td></tr>
+          <tr><td>Testing &amp; Error Handling</td><td><b>2</b></td></tr>
+          <tr><td>Explanation &amp; Reflection</td><td><b>2</b></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>What E-1 already gave you</h3>
+        <p class="small">The five review questions, the two-stage law, the four quick tests — the ILA is where they meet <b>classes and dunders</b>.</p>
+      </div>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md ILA · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>10 / 13</span></div>
+</section>
+
+<!-- ================= s11 · MISSION PAIRING ================= -->
+<section class="slide" id="s11">
+  <div class="kicker">E-1 ↔ SG24 · how the pieces lock</div>
+  <h2>Mission E-1: The Reforge, phase by phase</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:28px">
+    <div class="card"><h3>Phase 0–1 · Stage 1</h3><p class="small">Baseline → predict → refactor to <code>after.py</code> → <b>identical output</b> is the proof. <span class="lab pr">behavior-preserving</span></p></div>
+    <div class="card"><h3>Phase 2 · Review</h3><p class="small">A→B→C rotation; five source questions; <b>two specific comments per shinobi</b>, named partner, own initials. <span class="lab pr">individual evidence</span></p></div>
+    <div class="card"><h3>Phase 3 · Stage 2</h3><p class="small">Guard added <b>as a labeled new requirement</b>; four quick tests; 3–4 raise <code>ValueError</code>. <span class="lab" style="background:var(--amber); color:#fff">new requirement</span></p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>Then: the 30-minute ILA</h3>
+      <p class="small">Own <code>before.py</code> → exchange → comments → classes with dunders → checked-function tests → submit. <b>10 points, source rubric.</b></p>
+    </div>
+    <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+      <h3 style="color:var(--amber)">Fully offline today</h3>
+      <p class="small">No Git, no GitHub, no accounts, no engine, <b>no chakra check</b> — VS Code and Python only. Evidence: outputs, review rows, four tests.</p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>11 / 13</span></div>
+</section>
+
+<!-- ================= s12 · TAKEAWAYS ================= -->
+<section class="slide" id="s12">
+  <div class="kicker">SG24 closing · key takeaways (source §Summary)</div>
+  <h2>The art of the reforge</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr; margin-top:30px">
+    <div class="card"><h3>Modular by design</h3><p class="small">Complex programs divide into <b>logical, manageable components</b> — functions first, classes when the program earns them.</p></div>
+    <div class="card"><h3>Review early, review kind</h3><p class="small">Peer reviews <b>identify potential flaws early</b> — specific beats harsh, every time.</p></div>
+    <div class="card"><h3>Test like it matters</h3><p class="small">Rigorous testing and proper error handling keep applications <b>robust and reliable</b> — normal <i>and</i> unusual inputs.</p></div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>The one sentence to keep:</b> refactoring improves the code <b>without changing the required output</b> — and a new requirement has the honesty to say so.</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card"><h3>Efficiency, honestly</h3><p class="small">Visiting data once, avoiding repetition, keeping names truthful — that is the whole efficiency lesson at this level.</p></div>
+    <div class="card"><h3>What's next</h3><p class="small"><b>E-2 (SG25)</b> plans the work · <b>E-3 (SG26)</b> runs the team · <b>E-4 (SG27)</b> splits the classes · <b>SG28</b> ships the capstone.</p></div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md §Summary · companion scroll: <b>19_mission_e1_the_reforge.md</b></b></span><span>12 / 13</span></div>
+</section>
+
+<!-- ================= s13 · SOURCES ================= -->
+<section class="slide" id="s13">
+  <div class="kicker">Sources &amp; honesty notes</div>
+  <h2>Where every claim came from</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Primary source</h3>
+      <ul class="ticks">
+        <li><code>curriculum/SG 24 - Modular Design.md</code> — §1 problem &amp; refactoring definition · §2 review questions · §3 before/after code · §4 reliability, checked function, quick tests · §5 OOP/dunders · ILA + 10-pt rubric</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Companion materials</h3>
+      <ul class="ticks">
+        <li><code>workshops/19_mission_e1_the_reforge.md</code> — Mission E-1 (35 min)</li>
+        <li><code>teacher/mission_e1_teacher_prep.md</code> · <code>mission_e1_sg24_alignment.md</code> (teacher-only)</li>
+        <li>Baseline behavior (no validation in <code>before/after.py</code>; guard is §4's addition) — <b>verified by executing the source's code</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:24px"><b>Evidence labels:</b> code outputs shown here were executed from the source's own blocks; SG wording is quoted with <span class="lab cw">source wording</span> chips; pacing (13 slides ≈ 13 min) is house estimate, not source text.</div>
+  <p class="small" style="margin-top:18px">Prepared by Sir Roy · PSHS curriculum · AI-assisted authoring reviewed by the teacher of record.</p>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 24 - Modular Design.md</b></span><span>13 / 13</span></div>
+</section>
+</div></div>
+
+<div id="hud">
+  <button id="prev">←</button>
+  <span id="count">1 / 11</span>
+  <button id="next">→</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var scaler = document.getElementById('scaler');
+  var cur = 0;
+  function totalReveals(s){ return s ? s.querySelectorAll('.reveal').length : 0; }
+  function shownReveals(s){ return s ? s.querySelectorAll('.reveal.shown').length : 0; }
+  function fit(){
+    var sc = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    scaler.style.transform = 'scale('+sc+')';
+    scaler.style.left = ((window.innerWidth-1920*sc)/2)+'px';
+    scaler.style.top  = ((window.innerHeight-1080*sc)/2)+'px';
+  }
+  function show(k){
+    cur = Math.max(0, Math.min(slides.length-1, k));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    document.getElementById('count').textContent = (cur+1)+' / '+slides.length;
+    try{ localStorage.setItem('sg24-slide', cur); }catch(e){}
+    location.hash = 's'+(cur+1);
+  }
+  function next(){
+    var s = slides[cur];
+    if (shownReveals(s) < totalReveals(s)){
+      s.querySelectorAll('.reveal:not(.shown)')[0].classList.add('shown');
+      return;
+    }
+    show(cur+1);
+  }
+  function prev(){
+    var s = slides[cur];
+    if (shownReveals(s) > 0){
+      var rs = s.querySelectorAll('.reveal.shown');
+      rs[rs.length-1].classList.remove('shown');
+      return;
+    }
+    show(cur-1);
+  }
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next();
+    else if (e.key==='ArrowLeft'||e.key==='PageUp') prev();
+    else if (e.key==='Home') show(0);
+    else if (e.key==='End') show(slides.length-1);
+  });
+  window.addEventListener('resize', fit);
+  var saved = 0;
+  try{ saved = parseInt(localStorage.getItem('sg24-slide')||'0',10)||0; }catch(e){}
+  var h = parseInt((location.hash||'').replace('#s',''),10);
+  if (!isNaN(h) && h>=1 && h<=slides.length) saved = h-1;
+  fit(); show(saved);
+})();
+</script>
+</body>
+</html>

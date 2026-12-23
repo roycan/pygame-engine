@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Broken Lab — SG27 Teaching Deck · RogueEdu Grade 9</title>
+<style>
+  :root{
+    --paper:#f7f3ec; --paper2:#efe9dd; --ink:#23211c; --muted:#6f6a5c;
+    --line:#d9d2c2; --teal:#0e7268; --teal-wash:#e2efeb;
+    --amber:#96591a; --amber-wash:#f4ead6; --red:#a13a2e; --red-wash:#f6e3df;
+    --green:#2e6b34; --green-wash:#e6efe2;
+    --serif:"Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --mono:ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{background:#2a2721; font-family:var(--serif); color:var(--ink); overflow:hidden}
+  #stage{position:fixed; inset:0}
+  #scaler{position:absolute; transform-origin:top left}
+  .slide{width:1920px; height:1080px; background:var(--paper); position:absolute;
+         padding:80px 110px 110px; display:none; flex-direction:column;
+         box-shadow:0 10px 60px rgba(0,0,0,.5)}
+  .slide.active{display:flex}
+  .kicker{font-family:var(--mono); font-size:20px; letter-spacing:.18em;
+          text-transform:uppercase; color:var(--teal); margin-bottom:14px}
+  h1{font-size:104px; line-height:1.02; font-weight:700; letter-spacing:-.01em}
+  h2{font-size:60px; line-height:1.05; font-weight:700; margin-bottom:8px}
+  .sub{font-size:28px; color:var(--muted); line-height:1.4; max-width:1500px}
+  .small{font-size:21px; color:var(--muted); line-height:1.4}
+  .foot{position:absolute; left:110px; right:110px; bottom:40px;
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-family:var(--mono); font-size:18px; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:14px}
+  .src{font-family:var(--mono); font-size:18px; color:var(--muted)}
+  .src b{color:var(--ink); font-weight:600}
+  .lab{display:inline-block; font-family:var(--mono); font-size:16px; padding:4px 12px;
+       border-radius:999px; vertical-align:middle; white-space:nowrap}
+  .cw{background:var(--ink); color:var(--paper)}
+  .pr{background:var(--teal); color:#fff}
+  .re{background:var(--green); color:#fff}
+  .flag{background:var(--amber-wash); border:1px solid #e2cba0; border-radius:12px;
+        padding:16px 24px; font-size:23px; line-height:1.45}
+  .flag b{color:var(--amber)}
+  .note{background:var(--teal-wash); border:1px solid #bcd8d1; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .note b{color:var(--teal)}
+  .warn{background:var(--red-wash); border:1px solid #e4c2bb; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .warn b{color:var(--red)}
+  .grid{display:grid; gap:24px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card h3{font-size:30px; margin-bottom:10px}
+  .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding-left:32px; position:relative; margin-bottom:8px}
+  ul.ticks li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-weight:700}
+  pre.code{font-family:var(--mono); font-size:23px; line-height:1.5; background:#22201b;
+           color:#e9e4d8; border-radius:12px; padding:22px 28px; overflow:hidden}
+  pre.code .k{color:#8fd3c7}
+  pre.code .s{color:#e6c98a}
+  pre.code .c{color:#8a8474; font-style:italic}
+  pre.code .d{color:#f0a5a0}
+  pre.code .g{color:#a7d78f}
+  code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
+       padding:2px 8px; border-radius:6px}
+  .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
+        border:1px solid var(--line); border-radius:8px; padding:3px 10px}
+  .tight>.card{padding:18px 24px}
+  .tight>.card h3{font-size:27px; margin-bottom:6px}
+  .tight>.card p{font-size:22px; line-height:1.4}
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
+  .reveal.shown{opacity:1; transform:none}
+  .pausechip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--amber);
+             color:#fff; border-radius:999px; padding:5px 16px; letter-spacing:.08em}
+  table.cmp{width:100%; border-collapse:collapse; font-size:24px}
+  table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
+               color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
+  table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
+  /* kanban mockup (slide 4) */
+  .kanban{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:14px}
+  .kanban .col{background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .kanban .col h4{font-family:var(--mono); font-size:19px; letter-spacing:.06em; text-transform:uppercase;
+                  color:var(--muted); margin-bottom:10px; border-bottom:2px solid var(--line); padding-bottom:8px}
+  .kanban .tk{background:var(--paper); border:1px solid var(--line); border-radius:10px;
+              padding:10px 12px; margin-bottom:10px; font-size:19px; line-height:1.35}
+  .kanban .tk b{font-size:20px}
+  .kanban .meta{font-family:var(--mono); font-size:15px; color:var(--muted); margin-top:6px}
+  .kanban .col.done h4{color:var(--green); border-color:#c4d8bd}
+  /* sheet mockup (slide 5) */
+  table.sheet{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:19px; margin-top:14px}
+  table.sheet th{background:var(--paper2); border:1px solid var(--line); padding:9px 12px;
+                 text-align:left; font-weight:600}
+  table.sheet td{border:1px solid var(--line); padding:8px 12px; background:#fffdf8}
+  table.sheet td.dd{color:var(--teal)}
+  @media print{
+    body{background:#fff; overflow:visible}
+    #stage{position:static}
+    #hud{display:none}
+    .slide{display:flex !important; position:relative; width:1920px; height:1080px;
+           box-shadow:none; page-break-after:always; inset:auto}
+    .reveal{opacity:1 !important; transform:none !important}
+    @page{size:1920px 1080px; margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+
+<!-- ================= s1 · TITLE ================= -->
+<section class="slide" id="s1">
+  <div class="kicker">SG27 · SOLID Principles — Focus on SRP · Grade 9 CS · ≈ 12 min</div>
+  <h1>The Broken Lab</h1>
+  <p class="sub" style="margin-top:20px; font-size:34px; color:var(--ink)"><b>One class, one job. Sketch the split now; build it when the score is real.</b></p>
+  <p class="sub" style="margin-top:14px">Companion deck to Mission E-4 — from Swiss Army knife to specialist toolbox.</p>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:44px">
+    <div class="card">
+      <h3>Source learning objectives (SG27)</h3>
+      <ul class="ticks">
+        <li><b>1.</b> Explain the <b>Single Responsibility Principle (SRP)</b> using real-world analogies</li>
+        <li><b>2.</b> <b>Debug and refactor</b> a poorly designed OOP program to improve readability and maintainability</li>
+        <li><b>3.</b> Identify when a class is doing <b>"too many jobs"</b> and break it apart logically</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">The shape of E-4</h3>
+      <p class="small"><b>Workshop (35 min):</b> SOLID → SRP → Activity 1 sketch → Activity 2 briefing.<br>
+      <b>Graded session (40 min):</b> the Broken Science Lab refactor — <b>individual, LMS, 20 points.</b><br>
+      <b>Those 40 minutes are never compressed.</b></p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>1 / 12</span></div>
+</section>
+
+<!-- ================= s2 · ANALOGY ================= -->
+<section class="slide" id="s2">
+  <div class="kicker">SG27 · introduction</div>
+  <h2>The Swiss Army knife problem</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:30px">
+    <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+      <h3 style="color:var(--amber)">🔪 Eating dinner with a Swiss Army knife</h3>
+      <p class="small">Tiny fork, tiny knife, tiny spoon. <b>Okay in an emergency</b> — but you wouldn't build a house with it, and you wouldn't serve a real meal with it either.</p>
+      <p class="small" style="margin-top:12px">In code: the <b>"Swiss Army Knife" class</b> — one giant block trying to do everything.</p>
+    </div>
+    <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+      <h3 style="color:var(--green)">🔨 The toolbox you actually want</h3>
+      <p class="small">A dedicated, high-quality saw. A dedicated hammer. Each tool does <b>one job well</b> — and you can replace or repair <b>one tool</b> without dismantling the box.</p>
+      <p class="small" style="margin-top:12px">Your classes should be <b>dedicated tools, not Swiss Army knives</b> (source).</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>The promise (source):</b> by the end of this module you won't just be a "coder" — you'll be a <b>Software Architect</b> who builds programs that are easy to read, easy to fix, and built to last.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>2 / 12</span></div>
+</section>
+
+<!-- ================= s3 · SOLID ================= -->
+<section class="slide" id="s3">
+  <div class="kicker">SG27 §1.1 · the five golden rules</div>
+  <h2>SOLID — five letters, one team</h2>
+  <table class="cmp" style="margin-top:26px">
+    <tr><th>Letter</th><th>Principle</th><th>The one line</th></tr>
+    <tr><td><b>S</b></td><td><b>Single Responsibility</b> <span class="lab" style="background:var(--green); color:#fff">today's focus</span></td><td>Each class has only <b>one job</b> / reason to change</td></tr>
+    <tr><td><b>O</b></td><td>Open/Closed</td><td>Open for <b>extension</b>, closed for <b>modification</b></td></tr>
+    <tr><td><b>L</b></td><td>Liskov Substitution</td><td>A child class <b>stands in for its parent</b> without breaking the program</td></tr>
+    <tr><td><b>I</b></td><td>Interface Segregation</td><td>Many <b>small, specific</b> interfaces beat one giant one</td></tr>
+    <tr><td><b>D</b></td><td>Dependency Inversion</td><td>High-level code depends on <b>blueprints</b>, not low-level details</td></tr>
+  </table>
+  <div class="flag" style="margin-top:24px"><b>"Do not panic about the big words!"</b> (source) — we master the <b>S</b> today; the other four just need to be recognized as S's famous team.</div>
+  <div class="card" style="margin-top:20px">
+    <h3>Where this sits in the year</h3>
+    <p class="small">Encapsulation (SG8) bundled data + behavior. <b>SRP decides how many bundles a design should have</b> — and E-1's refactoring gave you the safe hands to move code between them.</p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>3 / 12</span></div>
+</section>
+
+<!-- ================= s4 · THE RULE ================= -->
+<section class="slide" id="s4">
+  <div class="kicker">SG27 §1.2 · the Single Responsibility Principle</div>
+  <h2>One Class = One Job</h2>
+  <p class="sub" style="margin-top:18px"><span class="lab cw">source wording</span> "A class should have <b>one, and only one, reason to change</b>."</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:30px">
+    <div class="card">
+      <h3>What a "reason to change" is</h3>
+      <ul class="ticks">
+        <li>A specific <b>business requirement, stakeholder need, or feature area</b></li>
+        <li>Authentication rules change → <b>only the auth logic</b> should be touched</li>
+        <li>Database operations change → updates stay <b>isolated</b> there</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--red-wash); border-color:#e4c2bb">
+      <h3 style="color:var(--red)">When one class wears many jobs</h3>
+      <p class="small">A change in <b>any</b> area risks breaking <b>unrelated</b> features in the same class — UI + database + security in one file means every requirement change is a landmine.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>The test you can run on any class:</b> name the reasons this class must change. <b>More than one?</b> It's wearing the knife again — time to draw the toolbox.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>4 / 12</span></div>
+</section>
+
+<!-- ================= s5 · PATTERN ================= -->
+<section class="slide" id="s5">
+  <div class="kicker">SG27 §1.2 · the code pattern</div>
+  <h2>Knife → specialists</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3><span class="lab" style="background:var(--red); color:#fff">❌ POOR DESIGN</span> the Swiss Army Knife</h3>
+      <pre class="code"><span class="k">class</span> <span class="d">Robot</span>:
+    <span class="k">def</span> walk(self): <span class="k">pass</span>
+    <span class="k">def</span> play_music(self): <span class="k">pass</span>
+    <span class="k">def</span> calculate_taxes(self): <span class="k">pass</span></pre>
+      <p class="small" style="margin-top:10px">Three unrelated reasons to change — walk, music, and taxes in one class.</p>
+    </div>
+    <div class="card">
+      <h3><span class="lab" style="background:var(--green); color:#fff">✅ SRP DESIGN</span> the specialists</h3>
+      <pre class="code"><span class="k">class</span> <span class="g">Locomotive</span>:
+    <span class="k">def</span> walk(self): <span class="k">pass</span>
+
+<span class="k">class</span> <span class="g">AudioPlayer</span>:
+    <span class="k">def</span> play_music(self): <span class="k">pass</span>
+
+<span class="k">class</span> <span class="g">TaxCalculator</span>:
+    <span class="k">def</span> calculate_taxes(self): <span class="k">pass</span></pre>
+      <p class="small" style="margin-top:10px">Same methods, redistributed — <b>one job per blueprint</b>.</p>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:24px"><b>The shape of every SRP answer in this course:</b> the original behavior survives; the <b>boundaries</b> move. (This is refactoring with a map — E-1's law, SG27's destination.)</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>5 / 12</span></div>
+</section>
+
+<!-- ================= s6 · WHY ================= -->
+<section class="slide" id="s6">
+  <div class="kicker">SG27 §1.2 · the argument</div>
+  <h2>Why the knife loses, why specialists win</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card" style="background:var(--red-wash); border-color:#e4c2bb">
+      <h3 style="color:var(--red)">Knife costs</h3>
+      <ul class="ticks">
+        <li><b>Tight coupling &amp; fragility</b> — editing feature A risks breaking unrelated feature B</li>
+        <li><b>Difficult testing &amp; maintenance</b> — testing one giant class means complex setup and mocking for all its subsystems</li>
+        <li>Bloated classes become <b>unreadable</b> as the codebase grows</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
+      <h3 style="color:var(--green)">Specialist gains</h3>
+      <ul class="ticks">
+        <li><b>Separation of concerns</b> — each class focuses on one task: modular, clear, logical</li>
+        <li><b>High maintainability &amp; testability</b> — modify or unit-test <code>TaxCalculator</code> in isolation</li>
+        <li>A change to alerts <b>cannot reach</b> the sensor code — because it isn't there</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:26px"><b>E-4's situation (the graded brief):</b> a lab where the code is too <i>brittle</i> — "if the school changes from email to SMS alerts, you shouldn't have to touch the sensor or file-saving code."</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>6 / 12</span></div>
+</section>
+
+<!-- ================= s7 · ACTIVITY 1 ================= -->
+<section class="slide" id="s7">
+  <div class="kicker">SG27 Activity 1 · 20-min design task (guided practice in E-4)</div>
+  <h2>Diagnose, then sketch the Class Headers</h2>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>Messy_Social_Media.py — the <code>User</code> class tries to be the entire app</h3>
+      <pre class="code"><span class="k">class</span> <span class="d">User</span>:
+    <span class="c">"""Handles: 1. Account Security (Auth)
+             2. Content Management (Photos)
+             3. Social Networking (Friends)"""</span>
+    <span class="k">def</span> __init__(self, username, password): ...
+    <span class="k">def</span> login(self, entered_password): ...        <span class="c"># JOB 1</span>
+    <span class="k">def</span> upload_photo(self, photo_name): ...      <span class="c"># JOB 2</span>
+    <span class="k">def</span> add_friend(self, friend_username): ...   <span class="c"># JOB 3</span></pre>
+      <p class="small" style="margin-top:10px"><b>Your task (source):</b> identify the different <b>reasons to change</b>; list the <b>three new classes</b> you would create. <b>Class Headers only</b> — architecture, not syntax.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card">
+        <h3>Why headers only</h3>
+        <p class="small">The source's teacher note: asking only for the sketch keeps students on <b>the architecture (the SOLID part)</b> instead of getting lost in syntax.</p>
+      </div>
+      <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+        <h3 style="color:var(--amber)">Self-assessment</h3>
+        <p class="small">The answer key lives in <b>your scroll after you attempt it</b> — the deck does not spoil the sketch. <span class="pausechip">PREDICT FIRST</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:20px"><b>Run it first:</b> E-4 has you execute the messy file so you've <i>seen</i> the behavior your split must preserve.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>7 / 12</span></div>
+</section>
+
+<!-- ================= s8 · KEY TERMS ================= -->
+<section class="slide" id="s8">
+  <div class="kicker">SG27 §1.3 · related key terms</div>
+  <h2>Three words, precisely</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:34px">
+    <div class="card">
+      <h3>Refactoring</h3>
+      <p class="small"><b>Improving the internal structure of code without changing its external behavior.</b></p>
+      <p class="small" style="margin-top:10px"><span class="lab pr">E-1's law, reused</span> Stage 1 of the reforge — and the reason SRP splits are safe.</p>
+    </div>
+    <div class="card">
+      <h3>Maintainability</h3>
+      <p class="small"><b>How easy it is to modify the code to fix bugs or add features.</b></p>
+      <p class="small" style="margin-top:10px">The whole reason SOLID exists — measurable in "how many classes must I open?"</p>
+    </div>
+    <div class="card">
+      <h3>Code smell</h3>
+      <p class="small"><b>A surface indication that there might be a deeper problem in your system's design.</b></p>
+      <p class="small" style="margin-top:10px">Not a bug — a <i>hint</i>. "This class does everything" is the loudest smell in Grade 9.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:28px"><b>The vocabulary chain all quarter:</b> you <i>refactor</i> (SG24) → you spot <i>smells</i> (SG27) → you keep <i>maintainability</i> high → the capstone's rubric (SG28) grades exactly this in its Class Design and Code Quality rows.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>8 / 12</span></div>
+</section>
+
+<!-- ================= s9 · ACTIVITY 2 ================= -->
+<section class="slide" id="s9">
+  <div class="kicker">SG27 Activity 2 · The Broken Science Lab — 40-minute graded assessment</div>
+  <h2>The mission: one class becomes three</h2>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr; margin-top:24px">
+    <div class="card">
+      <h3>The starter: <code>LabManager</code> (Swiss Army Knife)</h3>
+      <pre class="code"><span class="k">class</span> <span class="d">LabManager</span>:
+    <span class="c"># handles: 1. Sensor Reading  2. File Saving  3. Notifications</span>
+    <span class="k">def</span> run_system(self):
+        <span class="c"># Job 1: Sensor Logic  (print + time.sleep + data)</span>
+        <span class="c"># Job 2: File Storage  (open lab_log.txt, append)</span>
+        <span class="c"># Job 3: Notification  (the 'fragile' email line)</span></pre>
+      <p class="small" style="margin-top:10px">Copy the full starter from your scroll into <code>broken_lab.py</code> — <b>refactor it in the graded session, not today</b>.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+        <h3 style="color:var(--teal)">The three targets (source)</h3>
+        <ul class="ticks">
+          <li><b><code>SensorReader</code></b> — handles data</li>
+          <li><b><code>FileManager</code></b> — handles logs</li>
+          <li><b><code>Notifier</code></b> — handles alerts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pro tip (source): composition</h3>
+        <p class="small">A small <code>main</code> script creates objects from the three new classes and <b>makes them work together</b> — instead of one giant class.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3>Standard for success</h3>
+    <p class="small"><b>No single class contains logic for more than one responsibility.</b> Sample output expectation: <code>Reading Sensor... [Success]</code> · <code>Saving to File... [Success]</code> · <code>Sending Email... [Success]</code> · <code>Refactor Status: SRP Compliant!</code></p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>9 / 12</span></div>
+</section>
+
+<!-- ================= s10 · GRADED ================= -->
+<section class="slide" id="s10">
+  <div class="kicker">SG27 Activity 2 · how the 20 points distribute</div>
+  <h2>Graded — individually, on your own machine</h2>
+  <table class="cmp" style="margin-top:24px">
+    <tr><th>#</th><th>Criterion</th><th>Pts</th></tr>
+    <tr><td>1</td><td><b>Code Functionality / Correctness</b> — runs correctly, expected results, requirements met (partial credit for minor errors)</td><td><b>8</b></td></tr>
+    <tr><td>2</td><td><b>Code Efficiency &amp; Logic</b> — appropriate structures, no unnecessary repetition</td><td><b>3</b></td></tr>
+    <tr><td>3</td><td><b>Good Coding Practices</b> — indentation, meaningful names, comments, consistent formatting</td><td><b>3</b></td></tr>
+    <tr><td>4</td><td><b>Debugging &amp; Error Handling</b> — identifies and fixes errors, resilient troubleshooting</td><td><b>2</b></td></tr>
+    <tr><td>5</td><td><b>Portfolio Update &amp; Documentation</b> — final output saved, documented, added to portfolio</td><td><b>2</b></td></tr>
+    <tr><td>6</td><td><b>Creativity &amp; Problem-Solving</b> <i>(bonus)</i> — enhancements or original approaches</td><td><b>2</b></td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:22px">
+    <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+      <h3 style="color:var(--amber)">The 40 minutes are real</h3>
+      <p class="small">Understand, implement, test, debug, <b>and explain</b> the refactor — inside the session. No take-home default; submit to the LMS before the bell.</p>
+    </div>
+    <div class="card">
+      <h3>Individual, not squad</h3>
+      <p class="small">The rubric grades <b>the student</b> — your own <code>broken_lab.py</code>, your own portfolio entry. E-4's seats rotate for practice; <b>the graded run is every shinobi's own design.</b></p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>10 / 12</span></div>
+</section>
+
+<!-- ================= s11 · MISSION PAIRING ================= -->
+<section class="slide" id="s11">
+  <div class="kicker">E-4 ↔ SG27 · how the pieces lock</div>
+  <h2>Mission E-4: The Broken Lab, phase by phase</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr); margin-top:30px">
+    <div class="card"><h3>Phase 0–1</h3><p class="small">Knife analogy → SOLID table → <b>the rule</b> → Robot split. <span class="lab pr">concept</span></p></div>
+    <div class="card"><h3>Phase 2</h3><p class="small">Run the messy <code>User</code> → name three jobs → <b>your own Class-Headers row</b> → self-assess. <span class="lab pr">Activity 1</span></p></div>
+    <div class="card"><h3>Phase 3</h3><p class="small">Read <code>LabManager</code> → predict its jobs → targets, pro tip, sample output, rubric. <span class="lab" style="background:var(--amber); color:#fff">graded briefing</span></p></div>
+    <div class="card"><h3>Then · 40 min</h3><p class="small">Activity 2 on your own machine → LMS → 20 points. <span class="lab" style="background:var(--red); color:#fff">graded</span></p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Prerequisites honestly stated</h3>
+      <p class="small">SG8 classes + encapsulation, and <b>SG24 refactoring (E-1)</b> — SRP tells you <i>where the cuts go</i> once you can move code safely.</p>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">Fully offline</h3>
+      <p class="small">No Git, no accounts, no engine, <b>no chakra check</b> — VS Code + Python only, both sessions.</p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>11 / 12</span></div>
+</section>
+
+<!-- ================= s12 · SOURCES ================= -->
+<section class="slide" id="s12">
+  <div class="kicker">Sources &amp; honesty notes</div>
+  <h2>Where every claim came from</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Primary source</h3>
+      <ul class="ticks">
+        <li><code>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</code> — §1.1 SOLID · §1.2 SRP rule, Robot pattern, coupling argument · Activity 1 (messy User + headers task + self-assessment key) · §1.3 key terms · Activity 2 (LabManager, targets, composition, sample output, 20-pt rubric) · §Summary</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Companion materials</h3>
+      <ul class="ticks">
+        <li><code>workshops/22_mission_e4_the_broken_lab.md</code> — Mission E-4 (35 min + separate 40-min graded session)</li>
+        <li><code>teacher/mission_e4_teacher_prep.md</code> · <code>mission_e4_sg27_alignment.md</code> (teacher-only — carries the source-header flag and pacing adaptations)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:24px"><b>Evidence labels:</b> code patterns and rubric rows quoted from the source; pacing (12 slides ≈ 12 min) is a house estimate; the source's teacher-answer sheet is an <b>external</b> Google Sheet (access is a teacher prep item).</div>
+  <p class="small" style="margin-top:18px">Prepared by Sir Roy · PSHS curriculum · AI-assisted authoring reviewed by the teacher of record.</p>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 27 -roycan_ SOLID Principle in OOP design.md</b> · companion scroll: <b>22_mission_e4_the_broken_lab.md</b></span><span>12 / 12</span></div>
+</section>
+</div></div>
+
+<div id="hud">
+  <button id="prev">←</button>
+  <span id="count">1 / 11</span>
+  <button id="next">→</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var scaler = document.getElementById('scaler');
+  var cur = 0;
+  function totalReveals(s){ return s ? s.querySelectorAll('.reveal').length : 0; }
+  function shownReveals(s){ return s ? s.querySelectorAll('.reveal.shown').length : 0; }
+  function fit(){
+    var sc = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    scaler.style.transform = 'scale('+sc+')';
+    scaler.style.left = ((window.innerWidth-1920*sc)/2)+'px';
+    scaler.style.top  = ((window.innerHeight-1080*sc)/2)+'px';
+  }
+  function show(k){
+    cur = Math.max(0, Math.min(slides.length-1, k));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    document.getElementById('count').textContent = (cur+1)+' / '+slides.length;
+    try{ localStorage.setItem('sg27-slide', cur); }catch(e){}
+    location.hash = 's'+(cur+1);
+  }
+  function next(){
+    var s = slides[cur];
+    if (shownReveals(s) < totalReveals(s)){
+      s.querySelectorAll('.reveal:not(.shown)')[0].classList.add('shown');
+      return;
+    }
+    show(cur+1);
+  }
+  function prev(){
+    var s = slides[cur];
+    if (shownReveals(s) > 0){
+      var rs = s.querySelectorAll('.reveal.shown');
+      rs[rs.length-1].classList.remove('shown');
+      return;
+    }
+    show(cur-1);
+  }
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next();
+    else if (e.key==='ArrowLeft'||e.key==='PageUp') prev();
+    else if (e.key==='Home') show(0);
+    else if (e.key==='End') show(slides.length-1);
+  });
+  window.addEventListener('resize', fit);
+  var saved = 0;
+  try{ saved = parseInt(localStorage.getItem('sg27-slide')||'0',10)||0; }catch(e){}
+  var h = parseInt((location.hash||'').replace('#s',''),10);
+  if (!isNaN(h) && h>=1 && h<=slides.length) saved = h-1;
+  fit(); show(saved);
+})();
+</script>
+</body>
+</html>

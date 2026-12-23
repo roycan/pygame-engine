@@ -49,9 +49,17 @@ const TEACHING_ORDER = [
   '15_mission_c11_the_honest_chart.md',
   '16_mission_c12_the_broken_seal.md',
   '17_mission_c13_the_scribes_mark.md',
-  // Optional bonus (B-3): not one of the five curriculum phases, listed after
-  // them; NN 18 is the next free number, so numbering stays monotonic here.
-  '18_mission_b3_the_shinobis_working_tree_toolkit.md',
+  // Optional bonus (B-3): series-numbered 08 alongside B-2 and the B-2 ILA
+  // (its files run right after them), but listed after the five phases because
+  // it is optional, not a curriculum phase. Card position is unchanged.
+  '08_mission_b3_the_shinobis_working_tree_toolkit.md',
+  // E-series (Quarter 4 project workshops): also not one of the five phases,
+  // so it sits after the bonus block. NN runs 19-22 in teaching order:
+  // E-1 (SG24), E-2 (SG25), E-3 (SG26), E-4 (SG27). SG28 has no scroll.
+  '19_mission_e1_the_reforge.md',
+  '20_mission_e2_the_mission_board.md',
+  '21_mission_e3_the_village_council.md',
+  '22_mission_e4_the_broken_lab.md',
 ];
 
 // Disk truth: every markdown in workshops/ is a scroll. A new workshop
@@ -83,6 +91,14 @@ const DECK_PAIRINGS = {
     'SG22_ethical-use-of-data-concept-deck.html',
   '17_mission_c13_the_scribes_mark.md':
     'SG23_code-documentation-concept-deck.html',
+  '19_mission_e1_the_reforge.md':
+    'SG24_modular-design-concept-deck.html',
+  '20_mission_e2_the_mission_board.md':
+    'SG25_project-tools-and-doc-collaboration-concept-deck.html',
+  '21_mission_e3_the_village_council.md':
+    'SG26_code-collaboration-concept-deck.html',
+  '22_mission_e4_the_broken_lab.md':
+    'SG27_solid-srp-concept-deck.html',
 };
 
 const onDisk = fs

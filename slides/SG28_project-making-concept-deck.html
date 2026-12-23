@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Project Making — SG28 Teaching Deck · RogueEdu Grade 9</title>
+<style>
+  :root{
+    --paper:#f7f3ec; --paper2:#efe9dd; --ink:#23211c; --muted:#6f6a5c;
+    --line:#d9d2c2; --teal:#0e7268; --teal-wash:#e2efeb;
+    --amber:#96591a; --amber-wash:#f4ead6; --red:#a13a2e; --red-wash:#f6e3df;
+    --green:#2e6b34; --green-wash:#e6efe2;
+    --serif:"Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+    --mono:ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  }
+  *{box-sizing:border-box; margin:0}
+  body{background:#2a2721; font-family:var(--serif); color:var(--ink); overflow:hidden}
+  #stage{position:fixed; inset:0}
+  #scaler{position:absolute; transform-origin:top left}
+  .slide{width:1920px; height:1080px; background:var(--paper); position:absolute;
+         padding:80px 110px 110px; display:none; flex-direction:column;
+         box-shadow:0 10px 60px rgba(0,0,0,.5)}
+  .slide.active{display:flex}
+  .kicker{font-family:var(--mono); font-size:20px; letter-spacing:.18em;
+          text-transform:uppercase; color:var(--teal); margin-bottom:14px}
+  h1{font-size:104px; line-height:1.02; font-weight:700; letter-spacing:-.01em}
+  h2{font-size:60px; line-height:1.05; font-weight:700; margin-bottom:8px}
+  .sub{font-size:28px; color:var(--muted); line-height:1.4; max-width:1500px}
+  .small{font-size:21px; color:var(--muted); line-height:1.4}
+  .foot{position:absolute; left:110px; right:110px; bottom:40px;
+        display:flex; justify-content:space-between; align-items:baseline;
+        font-family:var(--mono); font-size:18px; color:var(--muted);
+        border-top:1px solid var(--line); padding-top:14px}
+  .src{font-family:var(--mono); font-size:18px; color:var(--muted)}
+  .src b{color:var(--ink); font-weight:600}
+  .lab{display:inline-block; font-family:var(--mono); font-size:16px; padding:4px 12px;
+       border-radius:999px; vertical-align:middle; white-space:nowrap}
+  .cw{background:var(--ink); color:var(--paper)}
+  .pr{background:var(--teal); color:#fff}
+  .re{background:var(--green); color:#fff}
+  .flag{background:var(--amber-wash); border:1px solid #e2cba0; border-radius:12px;
+        padding:16px 24px; font-size:23px; line-height:1.45}
+  .flag b{color:var(--amber)}
+  .note{background:var(--teal-wash); border:1px solid #bcd8d1; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .note b{color:var(--teal)}
+  .warn{background:var(--red-wash); border:1px solid #e4c2bb; border-radius:12px;
+        padding:16px 24px; font-size:24px; line-height:1.45}
+  .warn b{color:var(--red)}
+  .grid{display:grid; gap:24px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card h3{font-size:30px; margin-bottom:10px}
+  .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
+  ul.ticks{list-style:none}
+  ul.ticks li{padding-left:32px; position:relative; margin-bottom:8px}
+  ul.ticks li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-weight:700}
+  pre.code{font-family:var(--mono); font-size:23px; line-height:1.5; background:#22201b;
+           color:#e9e4d8; border-radius:12px; padding:22px 28px; overflow:hidden}
+  pre.code .k{color:#8fd3c7}
+  pre.code .s{color:#e6c98a}
+  pre.code .c{color:#8a8474; font-style:italic}
+  pre.code .d{color:#f0a5a0}
+  pre.code .g{color:#a7d78f}
+  code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
+       padding:2px 8px; border-radius:6px}
+  .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
+        border:1px solid var(--line); border-radius:8px; padding:3px 10px}
+  .tight>.card{padding:18px 24px}
+  .tight>.card h3{font-size:27px; margin-bottom:6px}
+  .tight>.card p{font-size:22px; line-height:1.4}
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
+  .reveal.shown{opacity:1; transform:none}
+  .pausechip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--amber);
+             color:#fff; border-radius:999px; padding:5px 16px; letter-spacing:.08em}
+  table.cmp{width:100%; border-collapse:collapse; font-size:24px}
+  table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
+               color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
+  table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
+  /* kanban mockup (slide 4) */
+  .kanban{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:14px}
+  .kanban .col{background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .kanban .col h4{font-family:var(--mono); font-size:19px; letter-spacing:.06em; text-transform:uppercase;
+                  color:var(--muted); margin-bottom:10px; border-bottom:2px solid var(--line); padding-bottom:8px}
+  .kanban .tk{background:var(--paper); border:1px solid var(--line); border-radius:10px;
+              padding:10px 12px; margin-bottom:10px; font-size:19px; line-height:1.35}
+  .kanban .tk b{font-size:20px}
+  .kanban .meta{font-family:var(--mono); font-size:15px; color:var(--muted); margin-top:6px}
+  .kanban .col.done h4{color:var(--green); border-color:#c4d8bd}
+  /* sheet mockup (slide 5) */
+  table.sheet{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:19px; margin-top:14px}
+  table.sheet th{background:var(--paper2); border:1px solid var(--line); padding:9px 12px;
+                 text-align:left; font-weight:600}
+  table.sheet td{border:1px solid var(--line); padding:8px 12px; background:#fffdf8}
+  table.sheet td.dd{color:var(--teal)}
+  @media print{
+    body{background:#fff; overflow:visible}
+    #stage{position:static}
+    #hud{display:none}
+    .slide{display:flex !important; position:relative; width:1920px; height:1080px;
+           box-shadow:none; page-break-after:always; inset:auto}
+    .reveal{opacity:1 !important; transform:none !important}
+    @page{size:1920px 1080px; margin:0}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+
+<!-- ================= s1 · TITLE ================= -->
+<section class="slide" id="s1">
+  <div class="kicker">SG28 · Final Project Making · Grade 9 CS · ≈ 14 min · capstone deck</div>
+  <h1>Final Project Making</h1>
+  <p class="sub" style="margin-top:20px; font-size:34px; color:var(--ink)"><b>Choose it well. Use it responsibly. Document it honestly. License it correctly.</b></p>
+  <p class="sub" style="margin-top:14px">The capstone's compass — there is no E-5 workshop; this deck + your teacher's kickoff launch the final project.</p>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:44px">
+    <div class="card">
+      <h3>Desired learning competencies (SG28, source)</h3>
+      <ul class="ticks">
+        <li><b>Evaluate and select</b> emerging technologies for the project — functionality, ease of use, relevance</li>
+        <li><b>Discuss the ethical implications</b> of the selected technologies</li>
+        <li><b>Document the tools and technologies</b> used — purpose and implementation steps</li>
+        <li><b>Identify the appropriate software licenses</b> for the tools and technologies used</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">Source outline (150 min)</h3>
+      <table class="cmp" style="font-size:21px">
+        <tr><td>Introduction</td><td>5 min</td></tr>
+        <tr><td>Key Concepts 1–6</td><td>60 min</td></tr>
+        <tr><td>Integrated Activities</td><td>30 + 35 min (ILA)</td></tr>
+        <tr><td>ILA Task</td><td>15 min</td></tr>
+        <tr><td>Key takeaways</td><td>5 min</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px"><b>2 meetings + 1 ILA</b> — then the capstone window itself.</p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>1 / 14</span></div>
+</section>
+
+<!-- ================= s2 · THE THREAD ================= -->
+<section class="slide" id="s2">
+  <div class="kicker">where this sits · Quarter 4's last mile</div>
+  <h2>Everything this quarter converges here</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>What you already built (this quarter)</h3>
+      <ul class="ticks">
+        <li><b>SG24</b> — refactored with modularity; reviewed peers; tested reliability</li>
+        <li><b>SG25</b> — planned the work on a tracker; documented in shared docs</li>
+        <li><b>SG26</b> — contributed code; ran and documented team meetings</li>
+        <li><b>SG27</b> — split classes by responsibility (SRP)</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--amber-wash); border-color:#e2cba0">
+      <h3 style="color:var(--amber)">What SG28 adds</h3>
+      <ul class="ticks">
+        <li><b>Technology selection</b> — evaluate, choose, justify</li>
+        <li><b>Ethics</b> — privacy, security, accessibility, intellectual property</li>
+        <li><b>Documentation</b> — the written record of tools + how they were used</li>
+        <li><b>Licensing</b> — legal terms for every tool, library, image, font</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:24px"><b>The source's framing (§Introduction):</b> choosing a technology involves more than determining whether it works — students must also evaluate <b>functionality, ease of use, accessibility, relevance, ethical implications, and licensing requirements</b>, and practice <b>responsible technology use</b>: respecting intellectual property, protecting user privacy, ensuring security, acknowledging sources, complying with license terms.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>2 / 14</span></div>
+</section>
+
+<!-- ================= s3 · OBJECTIVES ================= -->
+<section class="slide" id="s3">
+  <div class="kicker">SG28 · module learning objectives (source, all seven)</div>
+  <h2>What you will be able to do</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:28px">
+    <div class="card">
+      <ul class="ticks">
+        <li><b>1.</b> Evaluate emerging technologies on <b>functionality, ease of use, accessibility, relevance</b></li>
+        <li><b>2.</b> <b>Select and justify</b> technologies that improve a project's efficiency and effectiveness</li>
+        <li><b>3.</b> Discuss <b>ethical implications</b> — privacy, security, accessibility, intellectual property, responsible use</li>
+        <li><b>4.</b> Identify appropriate <b>communication and collaboration tools</b> for coordinating tasks</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="ticks">
+        <li><b>5.</b> <b>Document</b> tools and technologies — purposes, benefits, implementation steps</li>
+        <li><b>6.</b> Identify and explain the <b>software licenses</b> applicable to tools, libraries, frameworks, resources</li>
+        <li><b>7.</b> Demonstrate <b>lifelong learning, responsible collaboration, professional practices</b> when developing and presenting the project</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:26px"><b>Assessment shape (source):</b> Integrated Activities <b>1–4 may be graded as FA</b> · the <b>Final Activity may be graded as SA</b> · whether students <b>present orally is the teacher's choice</b> (source note). Everything else is already in the capstone window — see slide 12.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>3 / 14</span></div>
+</section>
+
+<!-- ================= s4 · SELECTION ================= -->
+<section class="slide" id="s4">
+  <div class="kicker">SG28 §1.1 · factors to consider when selecting technologies</div>
+  <h2>Eight questions before you choose</h2>
+  <table class="cmp" style="margin-top:26px">
+    <tr><th>Factor</th><th>Guiding question</th></tr>
+    <tr><td><b>Functionality</b></td><td>Does the technology provide the <b>features needed</b> for the project?</td></tr>
+    <tr><td><b>Ease of use</b></td><td>Can the <b>developers and intended users</b> use it effectively?</td></tr>
+    <tr><td><b>Accessibility</b></td><td>Can users with <b>different abilities, devices, and internet access</b> use it?</td></tr>
+    <tr><td><b>Relevance</b></td><td>Does it help <b>achieve the project's objectives</b>?</td></tr>
+    <tr><td><b>Compatibility</b></td><td>Does it work with the project's <b>language, tools, and existing systems</b>?</td></tr>
+    <tr><td><b>Cost and availability</b></td><td>Is it <b>affordable and accessible</b> within the project budget?</td></tr>
+    <tr><td><b>Security and privacy</b></td><td>Can it <b>protect user information and project data</b>?</td></tr>
+    <tr><td><b>Maintainability</b></td><td>Can it be <b>updated, supported, and improved</b> over time?</td></tr>
+  </table>
+  <div class="note" style="margin-top:22px"><b>Emerging technologies</b> (§1.1): new or rapidly developing technologies that can improve existing processes, solve problems, or create new products and services — at this level: useful, efficient, accessible, innovative <i>for your project</i>.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>4 / 14</span></div>
+</section>
+
+<!-- ================= s5 · ETHICS ================= -->
+<section class="slide" id="s5">
+  <div class="kicker">SG28 §1.2 · Ethical Principles for Digital Technology (five categories, source table)</div>
+  <h2>Ethics — the full map, not a slogan</h2>
+  <table class="cmp" style="margin-top:16px; font-size:22px">
+    <tr><th>Category</th><th>Principles (all of them, as the source groups them)</th></tr>
+    <tr><td><b>1. Values</b></td><td>Harmony and Symbiosis · For Human · Digital for Good · Freedom and Equality · Inclusive Sharing</td></tr>
+    <tr><td><b>2. Protection of Rights and Interests</b></td><td>Respect Human Rights · Privacy Protection · Fairness and Non-Discrimination · Respect Intellectual Property Rights</td></tr>
+    <tr><td><b>3. Prudence and Responsibility</b></td><td>Safety and Trustworthiness · Informed Consent · Steady Development · Responsibility and Accountability · Supervision and Decision-Making · Scientific Utilization</td></tr>
+    <tr><td><b>4. Collaborative Governance</b></td><td>Legal Compliance · Multi-Party Governance · Open and Inclusive · Improving Literacy · Looking to the Future</td></tr>
+    <tr><td><b>5. Sustainable Development</b></td><td>Promoting Employment · Quality Education · Protecting Ecology · Empowering Development · Promoting Peace</td></tr>
+  </table>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:16px">
+    <div class="card"><h3>The source's usage stance</h3><p class="small">Digital technology should be used <b>ethically and responsibly</b> — to support education, protect health, preserve the environment, promote inclusive development, maintain peace; in education, technology should <b>complement rather than unnecessarily replace</b> human-led teaching. <i>(International Research Center for AI Ethics and Governance, 2023 — as cited by the source.)</i></p></div>
+    <div class="card"><h3>Your graded use of this slide</h3><p class="small">Activity 2 asks for <b>at least three ethical concerns</b> from your own project — each with consequences <b>and a responsible solution</b>. The five categories are your search space, not your answer list.</p></div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>5 / 14</span></div>
+</section>
+
+<!-- ================= s6 · COLLAB TOOLS ================= -->
+<section class="slide" id="s6">
+  <div class="kicker">SG28 §1.3 · communication and collaboration tools</div>
+  <h2>Picking the channel — six considerations</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <ul class="ticks">
+        <li><b>Team needs</b> — does it support the team's tasks and workflow?</li>
+        <li><b>Features</b> — the needed functions for communication, collaboration, file sharing, code management?</li>
+        <li><b>Ease of use</b> — can members learn and use it effectively?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="ticks">
+        <li><b>Security and privacy</b> — does it protect project information and user data?</li>
+        <li><b>Compatibility</b> — does it work well with the project's other tools?</li>
+        <li><b>Licensing conditions</b> — is the tool <b>legally permitted</b> for the intended use?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>Why this slide exists in SG28 (not just SG25/SG26)</h3>
+    <p class="small">SG25 and SG26 taught document collaboration and code collaboration. SG28 adds the <b>selection lens</b>: your capstone's documentation must say <b>which</b> channels you use, <b>why</b>, and under <b>what terms</b> — the same discipline you apply to libraries and APIs.</p>
+  </div>
+  <div class="note" style="margin-top:20px"><b>Effective collaboration also requires</b> clear responsibilities, respectful communication, organized project information, and constructive review of one another's work (source).</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>6 / 14</span></div>
+</section>
+
+<!-- ================= s7 · DOCUMENTATION ================= -->
+<section class="slide" id="s7">
+  <div class="kicker">SG28 §1.4 · documentation of tools and technologies</div>
+  <h2>The written record — eight components</h2>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:24px">
+    <div class="card">
+      <table class="cmp" style="font-size:22px">
+        <tr><td><b>Tool or technology name</b></td><td>The software, framework, library, or platform</td></tr>
+        <tr><td><b>Purpose</b></td><td>Why the tool is needed in the project</td></tr>
+        <tr><td><b>Selection justification</b></td><td>Why it suits this project over other options</td></tr>
+        <tr><td><b>Features and benefits</b></td><td>How it contributes to quality or efficiency</td></tr>
+        <tr><td><b>Implementation steps</b></td><td>How it was installed, configured, integrated, or used</td></tr>
+        <tr><td><b>Ethical considerations</b></td><td>Privacy, security, accessibility, IP concerns</td></tr>
+        <tr><td><b>License information</b></td><td>The applicable license and its conditions</td></tr>
+        <tr><td><b>References and acknowledgments</b></td><td>Official docs, sources, third-party credits</td></tr>
+      </table>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card">
+        <h3>Sample entry (source: GitHub)</h3>
+        <p class="small"><b>Purpose:</b> store source code, support team collaboration. <b>Justification:</b> version-control integration + collaborative development. <b>Implementation:</b> create repo → invite members → commit → review. <b>Ethics:</b> protect credentials, no private uploads. <b>License:</b> check the repo's license and GitHub's service terms. <b>Reference:</b> GitHub Docs.</p>
+      </div>
+      <div class="flag"><b>The source's sharp note:</b> a platform's <b>service terms</b> and the <b>license of a project hosted on it</b> are not necessarily the same — identify the relevant license for the specific resource.</div>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>7 / 14</span></div>
+</section>
+
+<!-- ================= s8 · LICENSES ================= -->
+<section class="slide" id="s8">
+  <div class="kicker">SG28 §1.5 · software licenses (1)</div>
+  <h2>A license is a legal agreement</h2>
+  <p class="sub" style="margin-top:16px"><span class="lab cw">source wording</span> "A software license is a legal agreement that specifies how software may be <b>used, copied, modified, and distributed</b>."</p>
+  <table class="cmp" style="margin-top:24px; font-size:23px">
+    <tr><th>Category</th><th>General description</th><th>Important consideration</th></tr>
+    <tr><td><b>Proprietary</b></td><td>Restricts certain uses, copying, modification, or distribution per the terms</td><td>Check permitted use, user limits, payment</td></tr>
+    <tr><td><b>Open-source</b></td><td>Access to source code; grants specified rights to use, modify, distribute</td><td>Follow the <b>exact</b> license conditions</td></tr>
+    <tr><td><b>Permissive</b></td><td>Broad reuse, modification, distribution — subject to conditions</td><td>MIT/BSD commonly require <b>preserving notices</b></td></tr>
+    <tr><td><b>Copyleft</b></td><td>Distributed derivative works must comply with licensing conditions</td><td>GNU <b>GPL</b> is the common example</td></tr>
+    <tr><td><b>Freeware</b></td><td>No purchase price — often restricted on modification/redistribution</td><td><b>Free to use ≠ open source</b></td></tr>
+    <tr><td><b>Shareware / trial</b></td><td>Evaluation or limited use; conditions or payment may apply</td><td>Check trial limits + continued-use terms</td></tr>
+  </table>
+  <div class="flag" style="margin-top:22px"><b>Categories overlap</b> (source): open-source software can be free of charge — but its license still determines the permitted uses. Read the license, not the price tag.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>8 / 14</span></div>
+</section>
+
+<!-- ================= s9 · OSS LICENSES ================= -->
+<section class="slide" id="s9">
+  <div class="kicker">SG28 §1.5 · software licenses (2)</div>
+  <h2>Four licenses you will actually meet</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card"><h3>MIT License</h3><p class="small"><b>Permissive</b> — broad reuse, modification, distribution, <b>requiring preservation of copyright and license notices</b>.</p></div>
+    <div class="card"><h3>Apache License 2.0</h3><p class="small"><b>Permissive</b> — includes conditions concerning <b>notices</b> and an <b>express patent license</b>.</p></div>
+    <div class="card"><h3>GNU GPL</h3><p class="small"><b>Copyleft</b> — distribution of covered works and derivative works may require <b>source-code availability</b> under the GPL terms.</p></div>
+    <div class="card"><h3>BSD License</h3><p class="small"><b>Generally permissive</b> — conditions depend on the <b>specific BSD variant</b>.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
+    <div class="card" style="background:var(--red-wash); border-color:#e4c2bb">
+      <h3 style="color:var(--red)">The distinction that catches people</h3>
+      <p class="small"><b>A resource with no visible license does NOT automatically mean it is free to reuse.</b> When permission is unclear — seek clarification or choose a resource with suitable, explicit terms.</p>
+    </div>
+    <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+      <h3 style="color:var(--teal)">GitHub + open source</h3>
+      <p class="small">Public repositories are often used to share open-source software — for your repository to <b>truly be open source</b>, you need to <b>license it</b> so others may use, change, and distribute it (GitHub, 2026).</p>
+    </div>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>9 / 14</span></div>
+</section>
+
+<!-- ================= s10 · INTEGRATION ================= -->
+<section class="slide" id="s10">
+  <div class="kicker">SG28 §1.6 · integrating technology, ethics, documentation, and licensing</div>
+  <h2>Four lenses, one process</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr); margin-top:34px">
+    <div class="card"><h3>⚙️ Technology</h3><p class="small">Does it <b>work</b> for us — features, compatibility, cost, maintainability?</p></div>
+    <div class="card"><h3>⚖️ Ethics</h3><p class="small">Should we use it <b>this way</b> — privacy, security, accessibility, IP?</p></div>
+    <div class="card"><h3>📝 Documentation</h3><p class="small">Can we <b>explain</b> it — name, purpose, justification, steps?</p></div>
+    <div class="card"><h3>📜 Licensing</h3><p class="small">May we use it <b>legally</b> — conditions, notices, redistribution?</p></div>
+  </div>
+  <div class="note" style="margin-top:28px"><b>The source's sentence (§1.6):</b> these concepts are connected and should be considered <b>throughout the software development process</b> — the process encourages software that is <b>functional, ethical, legally responsible, and well documented</b>.</div>
+  <div class="card" style="margin-top:22px">
+    <h3>The capstone test of all four</h3>
+    <p class="small">In the Final presentation you will explain: <b>technology selection</b> (refer to Activity 1) · <b>ethical considerations</b> (Activity 2) · <b>software licenses</b> (Activity 3) — one project, four answers, each evidence-backed.</p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>10 / 14</span></div>
+</section>
+
+<!-- ================= s11 · ACTIVITIES ================= -->
+<section class="slide" id="s11">
+  <div class="kicker">Assessment · Integrated Activities (30 min + 35 min ILA) — may be graded FA</div>
+  <h2>Activities 1–4: the evidence you gather</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Activity 1 · Technology Evaluation Matrix</h3>
+      <p class="small">Compare <b>≥2 technologies</b> on: Functionality · Ease of Use · Accessibility · Compatibility · Cost and availability · Security and privacy. <b>Choose and justify.</b> <i>Output: completed matrix + short written justification.</i></p>
+    </div>
+    <div class="card">
+      <h3>Activity 2 · Ethical Technology Case Analysis</h3>
+      <p class="small">Identify <b>≥3 ethical concerns</b> in your project — each with <b>possible consequences</b> and a <b>responsible solution</b>. Cases: AI-generated code · downloaded images · student information · online database · accessibility. <i>Output: analysis table or short report.</i></p>
+    </div>
+    <div class="card">
+      <h3>Activity 3 · Software License Investigation</h3>
+      <p class="small">For tools/libraries/frameworks your project uses: visit official sites, locate the license, judge suitability. Guide: <i>Does it permit your use? Attribution required? Modification/redistribution restrictions? What if unclear?</i> <i>Output: table with official-source links.</i></p>
+    </div>
+    <div class="card">
+      <h3>Activity 4 · Lifelong Learning</h3>
+      <p class="small">List technologies used or considered <b>beyond the discussions</b> — with a one-line description each. <i>Output: list of different technologies used and applied.</i></p>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:22px"><b>Source note:</b> Activities 1–4 <b>may be graded as FA</b>; submission is through the platform your teacher specifies. Each expected output is fixed — the deck cannot substitute for producing it.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>11 / 14</span></div>
+</section>
+
+<!-- ================= s12 · FINAL ================= -->
+<section class="slide" id="s12">
+  <div class="kicker">Final Activity · may be graded SA · Annex A template</div>
+  <h2>The Final: build it, document it, present it</h2>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:14px">
+    <div class="card">
+      <h3>The presentation explains (source)</h3>
+      <ul class="ticks">
+        <li><b>Project overview</b> — the problem your software solves and its intended users</li>
+        <li><b>Technology selection</b> — tools chosen and why — <b>refer to Activity 1</b></li>
+        <li><b>Ethical considerations</b> — privacy, security, accessibility, intellectual property — <b>refer to Activity 2</b></li>
+        <li><b>Software licenses</b> — licenses and terms for the software and resources — <b>refer to Activity 3</b></li>
+      </ul>
+      <p class="small" style="margin-top:10px"><b>Final output:</b> a functioning software project, supporting documentation, reflection, and an <b>oral or recorded</b> presentation.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card" style="background:var(--teal-wash); border-color:#bcd8d1">
+        <h3 style="color:var(--teal)">The reflection question (verbatim)</h3>
+        <p class="small">"How did creating your project help you develop your technology skills, make responsible decisions, collaborate effectively with your team, and understand how your choice of technologies, documentation, and testing contributed to the project's success, and what improvements would you apply to future projects?"</p>
+      </div>
+      <div class="card">
+        <h3>Template</h3>
+        <p class="small">Annex A is the documentation template (Google Docs copy linked in the source). Grading shape: slide 3.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <h3>Annex A spine (Final Project Documentation)</h3>
+    <p class="small">Title/members · description (components, features, outputs, users) · Goals + objectives · <b>Tech selection</b> (license, why, how, contribution) · <b>Ethics</b> (data handled/stored/protected) · <b>Timeline ≥3 Q3 + ≥3 Q4</b> (leads, deliverables, dates) · Methodology (SG15 SDLC) · Testing · Conclusion · Appendix with working GitHub link.</p>
+  </div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>12 / 14</span></div>
+</section>
+
+<!-- ================= s13 · RUBRICS ================= -->
+<section class="slide" id="s13">
+  <div class="kicker">Annexes B · C · D — the three scoring instruments</div>
+  <h2>How the capstone is scored</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr; margin-top:28px">
+    <div class="card">
+      <h3>Annex B · Documentation — <b>30 pts</b></h3>
+      <p class="small">10 criteria: Title/Description/Users <b>2</b> · System Design + Python OOP <b>5</b> · Goals &amp; Objectives <b>2</b> · Technology Selection &amp; Licenses <b>2</b> · Ethical Considerations <b>2</b> · Timeline &amp; Collaboration (3+3 milestones) <b>2</b> · Methodology <b>5</b> · Testing Results <b>5</b> · Conclusion <b>2</b> · Appendix &amp; Quality <b>3</b></p>
+      <p class="small" style="margin-top:8px"><i>2 = clear and complete · 1 = present but lacking · 0 = not found.</i></p>
+    </div>
+    <div class="card">
+      <h3>Annex C · Oral — <b>5 pts</b></h3>
+      <p class="small">Content Mastery <b>2</b> · Organization &amp; Flow <b>2</b> · Delivery &amp; Confidence <b>1</b> <i>(per member)</i>.</p>
+      <p class="small" style="margin-top:8px">Same 2/1/0 scale. Applies when the teacher chooses presentation (source note).</p>
+    </div>
+    <div class="card">
+      <h3>Annex D · Software — <b>8 criteria × 5 levels</b></h3>
+      <p class="small">Exemplary 5 → Needs Improvement 1: Functional Completeness · Correctness &amp; Integration · <b>Class &amp; Object Design</b> · <b>Application of OOP Principles</b> · Code Quality · Input Validation &amp; Error Handling · Usability &amp; Accessibility · <b>Responsible Data &amp; Resource Use</b>.</p>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:26px"><b>Read Annex D's last row with E-1 and E-4 in mind:</b> "uses external code or assets with required permission and attribution" — licensing literacy <b>is</b> a software-rubric line, not an essay topic.</div>
+  <div class="note" style="margin-top:18px"><b>Grading stays with the teacher:</b> these are the source's instruments; point values are quoted, not reweighted, here.</div>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>13 / 14</span></div>
+</section>
+
+<!-- ================= s14 · SOURCES ================= -->
+<section class="slide" id="s14">
+  <div class="kicker">Sources &amp; honesty notes</div>
+  <h2>Where every claim came from</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:26px">
+    <div class="card">
+      <h3>Primary source</h3>
+      <ul class="ticks">
+        <li><code>curriculum/SG 28 Project Making.md</code> — header/competencies · §1.1 factors · §1.2 ethics table (5 categories, cited to IRCAIEG 2023) · §1.3 tool considerations · §1.4 documentation components + sample · §1.5 license categories + four OSS licenses + no-license rule · §1.6 integration · Integrated Activities 1–4 + Final + notes · Annex A template · Annexes B/C/D rubrics · §Summary</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Companion materials</h3>
+      <ul class="ticks">
+        <li><b>No student workshop scroll by design</b> — capstone activities are worksheets + rubrics + presentation</li>
+        <li><code>teacher/final_project_teacher_prep.md</code> — capstone timeline, activities, rubrics, checkpoints (teacher-only)</li>
+        <li>Depends on: SG15 SDLC · SG16 planning · E-1…E-4 · your ongoing project</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag" style="margin-top:24px"><b>Evidence labels:</b> all tables, categories, rubric points and notes are quoted or condensed from the source; "condensed" means wording shortened, categories never dropped. Pacing (14 slides ≈ 14 min) is a house estimate. License details for a specific tool must be checked at that tool's official site — this deck teaches the map, not every territory.</div>
+  <p class="small" style="margin-top:18px">Prepared by Sir Roy · PSHS curriculum · AI-assisted authoring reviewed by the teacher of record.</p>
+    <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>curriculum/SG 28 Project Making.md</b> · teacher guide: <b>final_project_teacher_prep.md</b></span><span>14 / 14</span></div>
+</section>
+</div></div>
+
+<div id="hud">
+  <button id="prev">←</button>
+  <span id="count">1 / 11</span>
+  <button id="next">→</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var scaler = document.getElementById('scaler');
+  var cur = 0;
+  function totalReveals(s){ return s ? s.querySelectorAll('.reveal').length : 0; }
+  function shownReveals(s){ return s ? s.querySelectorAll('.reveal.shown').length : 0; }
+  function fit(){
+    var sc = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    scaler.style.transform = 'scale('+sc+')';
+    scaler.style.left = ((window.innerWidth-1920*sc)/2)+'px';
+    scaler.style.top  = ((window.innerHeight-1080*sc)/2)+'px';
+  }
+  function show(k){
+    cur = Math.max(0, Math.min(slides.length-1, k));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    document.getElementById('count').textContent = (cur+1)+' / '+slides.length;
+    try{ localStorage.setItem('sg28-slide', cur); }catch(e){}
+    location.hash = 's'+(cur+1);
+  }
+  function next(){
+    var s = slides[cur];
+    if (shownReveals(s) < totalReveals(s)){
+      s.querySelectorAll('.reveal:not(.shown)')[0].classList.add('shown');
+      return;
+    }
+    show(cur+1);
+  }
+  function prev(){
+    var s = slides[cur];
+    if (shownReveals(s) > 0){
+      var rs = s.querySelectorAll('.reveal.shown');
+      rs[rs.length-1].classList.remove('shown');
+      return;
+    }
+    show(cur-1);
+  }
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') next();
+    else if (e.key==='ArrowLeft'||e.key==='PageUp') prev();
+    else if (e.key==='Home') show(0);
+    else if (e.key==='End') show(slides.length-1);
+  });
+  window.addEventListener('resize', fit);
+  var saved = 0;
+  try{ saved = parseInt(localStorage.getItem('sg28-slide')||'0',10)||0; }catch(e){}
+  var h = parseInt((location.hash||'').replace('#s',''),10);
+  if (!isNaN(h) && h>=1 && h<=slides.length) saved = h-1;
+  fit(); show(saved);
+})();
+</script>
+</body>
+</html>

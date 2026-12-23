@@ -148,7 +148,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>workshops/18_mission_b3_the_shinobis_working_tree_toolkit.md</b> — companion scroll · prerequisite: <b>SG13</b> slides 6, 10, 15, 19</span><span>1 / 6</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>workshops/08_mission_b3_the_shinobis_working_tree_toolkit.md</b> — companion scroll · prerequisite: <b>SG13</b> slides 6, 10, 15, 19</span><span>1 / 6</span></div>
 </section>
 
 <!-- ================= SLIDE 2 · STATUS VS DIFF ================= -->
@@ -159,7 +159,7 @@
     <div>
 <pre class="code" style="font-size:21px"><span class="c">SOURCE CONTROL — status</span>
 <span class="c">CHANGES</span>                  <span class="c">M  U</span>
-  <span class="s">M</span>  mission_log.txt
+  <span class="s">M</span>  DEPLOYING.md
   <span class="d">U</span>  new_jutsu.py
 
 <span class="c">→ which files changed,</span>
@@ -169,12 +169,14 @@
       <b>label, not a change</b> — the badge appears by itself when you save.</p>
     </div>
     <div>
-<pre class="code" style="font-size:21px"><span class="c">mission_log.txt — click the row, read the diff</span>
-@@ -3,4 +3,4 @@
-   Day 1: The training ground opened.
-   Day 2: Two dummies stood in the grove.
-<span class="g">+  Day 3: A new jutsu was written in the dust.</span>
-   Day 4: The squad ran the game together.</pre>
+<pre class="code" style="font-size:21px"><span class="c">DEPLOYING.md — click the row, read the diff</span>
+@@ -3,7 +3,7 @@
+   One free path, on purpose — it **teaches the real-world workflow**:
+   GitHub fork → branch → pull request → review → merge → automatic
+   redeploy. Every merged arena folder appears as a card on the class
+<span class="d">-  arcade at `/games` about two minutes after its PR merges.</span>
+<span class="g">+  arcade at `/games` approximately two minutes after its PR merges.</span>
+   ## Read this first: how the game behaves in the cloud</pre>
       <p class="small" style="margin-top:12px"><b>Diff</b> is the detail: the actual
       line-by-line changes — <b>green + lines added, red − lines removed</b>, compared against
       the last commit. <b>VS Code first:</b> the Source Control panel gives you status; one
@@ -236,7 +238,7 @@
   <h2>The Drawer: stash your mid-mission edits</h2>
   <div class="grid" style="grid-template-columns:1fr 1.05fr; margin-top:16px">
     <div class="vflow">
-      <div class="vf"><b>mission_log.txt</b> edited — badge <b>M</b>, unsaved to history</div>
+      <div class="vf"><b>DEPLOYING.md</b> edited — badge <b>M</b>, unsaved to history</div>
       <div class="varr">↓ <span style="font-family:var(--mono); font-size:20px; color:var(--muted)">Source Control ··· → Stash → Stash</span></div>
       <div class="vf guard">working folder: <b>no M left</b> — changes are <b>parked in the drawer</b></div>
       <div class="varr">↓</div>
