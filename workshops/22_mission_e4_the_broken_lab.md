@@ -196,8 +196,13 @@ must not change any of these three behaviors.
 
 **Individual sketch (every shinobi, 6 min) — Class Headers only:**
 
-| Old class | Proposed new class (your call) | The one job it owns |
+Write your three rows in this table — it **is** your submission sheet (the source's own
+term for where the sketch goes; no separate file or platform).
+
+| Old Class | Proposed New Class | Job Description |
 | --- | --- | --- |
+| `User` | | |
+| `User` | | |
 | `User` | | |
 
 **Self-assessment (source's answer key — compare after your own attempt):**
@@ -302,7 +307,7 @@ score attaches to next session's own-machine run.
 | --- | --- | --- |
 | 1 | SOLID's five letters named from memory (S is today's) | ☐ |
 | 2 | `User` diagnosed: three jobs identified **before** the answer key | ☐ |
-| 3 | My own Class-Headers row written (three classes, one job each) | ☐ |
+| 3 | My own Class-Headers rows written (three classes, one job each) | ☐ |
 | 4 | `LabManager`'s three jobs named in my own words | ☐ |
 | 5 | Activity 2 requirements + rubric read (40 min, individual, LMS) | ☐ |
 

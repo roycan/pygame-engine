@@ -25,10 +25,10 @@ through the whole workflow, and prove your teacher can open your work.
 
 | | **Path A — GitHub Projects** | **Path B — Google Sheets** |
 | --- | --- | --- |
-| What you build | A public **board** with four Status columns; each task is a **draft** card | A spreadsheet named **`Task and Responsibility Matrix`** with three tabs |
+| What you build | A public **board** with four Status columns; each task is a **draft** card — plus the squad's **two-tab** `Task and Responsibility Matrix` workbook (`Team Responsibilities` · `Progress Log`) | A spreadsheet named **`Task and Responsibility Matrix`** with three tabs |
 | Who owns it | One squad member's existing GitHub account | The squad's own spreadsheet (all three members) |
-| Your teacher opens it | The **public URL** — no invitation needed | Direct **Viewer** share to your teacher's school account |
-| Squadmates edit it | Two **Write** collaborators (invited by the owner) | Two **Editors** (shared by the creator) |
+| Your teacher opens it | The **public URL** — no invitation needed (the squad workbook is shared to them as **Viewer**) | Direct **Viewer** share to your teacher's school account |
+| Squadmates edit it | Two **Write** collaborators (invited by the owner) + two **Editors** on the squad workbook | Two **Editors** (shared by the creator) |
 | Best for squads that… | Want a visual board and already live on GitHub | Prefer a table they can sort, filter, and reuse in other subjects |
 
 **Village laws (carried):**
@@ -136,7 +136,8 @@ member whose GitHub account will hold the project — pick by 10-second agreemen
 5. Invite the squad: **Settings → Manage access → Invite collaborators** → type each
    squadmate's GitHub username → role **Write** → **Invite**, for both.
 6. **Squadmates:** watch your GitHub notifications (bell, top-right) or email →
-   **accept** the invitation. You cannot edit until you accept.
+   **accept** the invitation — it runs on its own clock while the turn continues; you
+   cannot edit until you accept.
 
 **Path B — the spreadsheet creator drives:**
 
@@ -149,9 +150,15 @@ member whose GitHub account will hold the project — pick by 10-second agreemen
 5. Move it where it belongs: right-click the file in Drive → **Move to** → your squad's
    Project Management folder *(create the folder now if Part B hasn't yet — name:
    `[sectionTeamName] – Project Management`)*.
+6. **Share it now, before Turn 3:** **Share** → both squadmates as **Editor** · your
+   teacher's school account as **Viewer** · General access stays **Restricted**.
+   *(You created it, you share it — Turn 3's squadmate needs Editor to fill the tabs;
+   Phase 5 re-verifies all three.)*
 
 **Done when (Path A):** the project opens, Visibility says Public, both squadmates
-accepted. **Done when (Path B):** the file is named correctly with three tabs, in the folder.
+accepted.
+**Done when (Path B):** the file is named correctly with three tabs, in the folder,
+and shared (two squadmates **Editor**, teacher **Viewer**, **Restricted**).
 **Evidence (Scout):** Path: ____ · owner/creator: ____________ · done: ____
 
 🛟 **Rescue — no "Projects" tab?** Avatar → **Your profile** → the tab strip may hide
@@ -160,7 +167,8 @@ under **···**. Still lost → the sensei shows the 10-second route live.
 *Pending invitations* → **Resend**. Squadmate: check the bell notifications and the
 email linked to the GitHub account.
 🛟 **Rescue — Drive can't find "New → Google Sheets"?** Open drive.google.com directly,
-or use sheets.google.com → **Blank spreadsheet**, then move it into the folder.
+or use sheets.google.com → **Blank spreadsheet** — Path B moves it into the folder;
+Path A leaves it in Drive for now (it joins the folder at the graded FA).
 
 ### ✂️ TURN 2 — Configure the tracker (4 min)
 
@@ -174,6 +182,15 @@ or use sheets.google.com → **Blank spreadsheet**, then move it into the folder
    type **Single select** → options **High, Medium, Low** → Save.
 3. Show them on cards: **View → Configuration → Fields** → enable **Assignees**,
    **Due Date**, **Priority**.
+4. New tab → sign in to your **school Google account** → **Drive → New → Google
+   Sheets** → rename it (top-left) **`Task and Responsibility Matrix`**. *(Creating it
+   makes you the workbook's owner — the sharing below is yours too.)*
+5. Make exactly **two tabs**: rename Sheet1 → **`Team Responsibilities`**, then **+**
+   → **`Progress Log`**. *(Two tabs only — no `Task Tracker` tab: your GitHub Project
+   is the tracker.)*
+6. **Share it now, before Turn 3:** **Share** → both squadmates as **Editor** · your
+   teacher's school account as **Viewer** · General access stays **Restricted**.
+   *(Turn 3's squadmate needs Editor to fill the tabs; Phase 5 re-verifies all three.)*
 
 **Path B — second squadmate drives:**
 
@@ -189,14 +206,17 @@ or use sheets.google.com → **Blank spreadsheet**, then move it into the folder
      **Project status** preset may offer these — accept it if offered)*
 3. Due date column → select the cells → **Data → Data validation → Add rule → Date →
    is valid date** → Save (rejects typos like "next friday").
-4. Freeze row 1 (**View → Freeze → 1 row**) and click the filter icon on the header row
-   so each column can sort and filter.
-5. *Stretch, if time:* **Format → Conditional formatting** → Status column → color each
+4. Freeze row 1 (**View → Freeze → 1 row**).
+5. *Stretch, if time:* click the **filter icon** on the header row so each column can
+   sort and filter.
+6. *Stretch, if time:* **Format → Conditional formatting** → Status column → color each
    of the four values (four colors) so progress is visible at a glance.
 
-**Done when (Path A):** four columns match, both fields exist, all three shown on cards.
+**Done when (Path A):** four columns match, both fields exist, all three shown on
+cards; the two-tab workbook exists and is shared (two squadmates **Editor**, teacher
+**Viewer**, **Restricted**).
 **Done when (Path B):** headers exact, three dropdowns work, dates validated, header frozen.
-**Evidence (Scout):** columns/headers checked: ____ · dropdowns/fields tested: ____
+**Evidence (Scout):** columns/headers checked: ____ · dropdowns/fields tested: ____ · workbook tabs + share: ____
 
 🛟 **Rescue — Status options won't edit?** Use the fallback the sensei announces:
 create a custom single-select field named **Status** with the four values and set it as
@@ -210,7 +230,12 @@ the column field (**View → Column field**). Same board, same contract.
 
 1. **⋯ → Settings → Add a description:** the three member names (this is your team
    identification — no student numbers, no emails).
-2. Create **one test draft**: bottom row → title `T0 — setup check` → **Enter** → open it →
+2. In the squad workbook: tab **`Team Responsibilities`** — headers: `Member or role` ·
+   `Skills/strengths` · `Assigned responsibilities` · `Agreed commitments` → fill your
+   three rows (honest strengths — they drive task distribution later).
+3. Tab **`Progress Log`** — headers: `Task ID/title` · `Previous status` · `New status` ·
+   `Date` · `Recorded by` · `Evidence note (optional)`. Freeze row 1.
+4. Create **one test draft**: bottom row → title `T0 — setup check` → **Enter** → open it →
    type a one-line body → set **Assignee** to yourself → **Save**. *(This proves your
    Write access works — if you can't edit it, re-check your accepted invitation.)*
 
@@ -224,9 +249,10 @@ the column field (**View → Column field**). Same board, same contract.
 3. Back on **`Task Tracker`**: create row 2 as `T0 — setup check` with owner, priority,
    status `To Do` (your Write-access proof).
 
-**Done when:** team identification exists (Path A description / Path B Tab 2) and a
+**Done when:** team identification exists (Path A description / Path B Tab 2), the
+`Progress Log` tab is headed (Path A: squad workbook · Path B: Tab 3), and a
 `T0` proof item exists that a non-owner created.
-**Evidence (Scout):** T0 created by: ____________ · team identification visible: ____
+**Evidence (Scout):** T0 created by: ____________ · team identification visible: ____ · Progress Log headed: ____
 
 ---
 
@@ -259,7 +285,8 @@ workflow: **To Do → In Progress → Completed** — and the **Progress Log** r
 2. **Operator drives, everyone watches:** move it **To Do → In Progress**, then
    **In Progress → Completed**. (Path A: drag the card across columns · Path B: change
    the Status dropdown twice.)
-3. **Scout logs both transitions** in the Progress Log (Tab 3) — two rows:
+3. **Scout logs both transitions** in the `Progress Log` tab — **Path A: the squad
+   workbook · Path B: Tab 3 of the tracker** — two rows:
    | Task ID/title | Previous status | New status | Date | Recorded by |
    | --- | --- | --- | --- | --- |
    | T1 … | To Do | In Progress | today | Scout |
@@ -289,14 +316,18 @@ your submission is incomplete.** Verify now, not at grading time.
 - [ ] Open the project URL in a **private/incognito window** (signed out) → **the board
       renders without any sign-in** → this is the URL you will submit
 - [ ] Both squadmates can **edit** (each adds or edits one card — Write works)
+- [ ] Squad workbook (`Task and Responsibility Matrix`) — all set in Turn 2: the
+      **Share** box shows both squadmates **Editor** · teacher's school account
+      **Viewer** · General access **Restricted**
 - [ ] Project content obeys the privacy law (no IDs, contacts, credentials, restricted links)
 
 **Path B checklist (Scout runs it):**
-- [ ] **Share** → your two squadmates are listed **Editor**
+- [ ] Spreadsheet — all set in Turn 1 by its creator: **Share** shows your two
+      squadmates listed **Editor**
 - [ ] **Share** → your teacher's school account is listed **Viewer**
 - [ ] General access (top of the Share box) reads **Restricted** — never *Anyone with the link*
 - [ ] The URL you will submit opens **your squad's spreadsheet** (title matches
-      `Task and Responsibility Matrix` + squad name) — not a blank sheet, not someone else's file
+      `Task and Responsibility Matrix`) — not a blank sheet, not someone else's file
 
 **Both paths:** copy the tracker URL into your squad's notes now.
 **Evidence (Scout):** all boxes ticked: ____ · URL copied: ____
@@ -321,8 +352,8 @@ permissions for you; the fix is always in your own hands.**
 | 1 | Path chosen and recorded (Phase 0) | ☐ |
 | 2 | Setup ran in three turns — every shinobi drove one | ☐ |
 | 3 | ≥3 practice tasks, all six data points, owners spread | ☐ |
-| 4 | One task moved To Do → In Progress → Completed, two log rows written | ☐ |
-| 5 | Access verified (Path A: incognito opens · Path B: teacher = Viewer, Restricted) | ☐ |
+| 4 | One task moved To Do → In Progress → Completed, two log rows written (Path A: squad workbook · Path B: tracker file) | ☐ |
+| 5 | Access verified (Path A: incognito opens + workbook shared · Path B: teacher = Viewer, Restricted) | ☐ |
 | 6 | Tracker URL copied for the LMS | ☐ |
 
 **The graded FA — what changes when the score is real (source SG25, 50 + 15 minutes):**
@@ -331,17 +362,44 @@ permissions for you; the fix is always in your own hands.**
 | --- | --- |
 | 3–4 tasks | **At least 8** clear, specific tasks |
 | One status chain (2 log rows) | **Two tasks** fully chained = **4 log rows** — and your sensei may run a **movement window** to watch progress happen live |
-| Your own folder (maybe) | **Part B:** folder `[sectionTeamName] – Project Management` containing **Project Plan (Docs)** · **Task and Responsibility Matrix (Sheets — your tracker file counts)** · **Project Presentation (Slides)**, shared with all members (+ your teacher as Viewer) |
+| Your own folder (maybe) | **Part B:** folder `[sectionTeamName] – Project Management` containing **Project Plan (Docs)** · **Task and Responsibility Matrix** (Path B: Tab 2 of your tracker file counts · Path A: your squad's two-tab workbook) · **Project Presentation (Slides)**, shared with all members (+ your teacher as Viewer) |
 | — | **Part C:** the five reflection questions (tasks divided? why those members? deadlines? how did the board help? challenges?) |
-| — | **Individual peer rating:** every member rates every member 1–10 (separate 10 points) |
+| — | **Individual peer rating:** every member rates every member 1–10 (separately evaluated — 10 of the 60) |
 | URL in your notes | **LMS submission:** squad name · pathway (A/B) · tracker URL · three members · folder URL |
 
 **One submission procedure, both paths. One rubric, both paths** — the tool-neutral
 wording is your teacher's local adaptation of the source rubric; point values are the
-source's (60 + separate peer rating).
+source's: **60 total = 50 across the five project criteria + 10 for the separately
+evaluated peer rating — counted inside the 60, not on top of it.**
 
 **Predict check (Phase 0 guesses):** setup faster was: ______ · easier to show a teacher was: ______
 **Training complete:** ________  **Sensei stamp:** ________
+
+---
+
+## 🥷 NEXT — the ILA (15 minutes, next session — read it on your own time, not class time)
+
+The ILA = your path's setup walkthrough + five reflections on **your tracker**, then the
+Google Workspace video + five reflections on Google Workspace. **Ten reflections, source
+length — fifteen minutes, source duration.**
+
+**About your tracker** (ask them of Path A's Project or Path B's spreadsheet — the
+source's Trello prompts, reworded for your tool):
+
+1. How can your tracker help you organize tasks and manage your responsibilities in a team project?
+2. How would you design your tracker to ensure that your project tasks are clear, organized, and manageable?
+3. Why is it important to assign responsibilities, set deadlines, and prioritize tasks when working with a team?
+4. How can tracking task progress in your tracker help you identify problems and keep your project on schedule?
+5. How can you use your tracker to improve your communication, accountability, and collaboration with your teammates?
+
+**About Google Workspace** (the source's second video, questions as written —
+[Top Google Workspace Collaboration Tools for Remote Teams](https://www.youtube.com/watch?v=8FmTGAtXvKA)):
+
+1. How can you use Google Workspace tools to organize and complete your team projects more efficiently?
+2. Which Google Workspace tools would best suit your project needs, and why?
+3. How can these tools create a clear project plan with specific tasks, responsibilities, and deadlines?
+4. How can real-time collaboration, file sharing, and online meetings help you communicate and work more effectively with your teammates?
+5. How can you integrate Google Workspace tools to monitor progress, promote accountability, and ensure the successful completion of your future projects?
 
 ---
 

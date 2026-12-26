@@ -31,7 +31,7 @@ before/after outputs, your review rows, and the four quick tests.
 
 **The Reforge Law (two stages, never mixed):**
 - **Stage 1 — behavior-preserving refactor:** the structure changes, the behavior must
-  not. Proof = identical output, checked by running it.
+  not. Evidence = the identical output **on this sample**, checked by running it.
 - **Stage 2 — a new requirement:** SG24 §4 asks negative quantities and prices to be
   **rejected**. The source's own `before.py`/`after.py` do **not** do that — adding the
   guard **changes behavior on purpose**. You label it as a new requirement. You never
@@ -63,9 +63,18 @@ before/after outputs, your review rows, and the four quick tests.
 **The rotation law — read this twice.** Roles are *seats, not cells*: the keyboard rotates
 **at every phase line**. All three shinobi refactor, all three review, all three test.
 
+**Your files (the folder rule):** everything today lives in **one practice folder** —
+the squad's folder (shared squad computer) or your own (own computer). Beside the squad
+reference files (`before.py`, `after.py`) sits **one `after_<your name>.py` per
+shinobi** — *your* artifact, created at Phase 1's handoff; your reviewer opens **that**
+file in Phase 2. **Reviews read a partner's file — nobody edits it.** On own computers,
+open your partner's file by the method your sensei names — the source's own ILA leaves
+"exchange programs" to your teacher too.
+
 **Version A (10 min):** sensei demonstrates Phase 0 + Phase 1 on the projector —
-**a demonstration only: it is not equivalent to full hands-on practice.** Squads still
-run the full mission another day. **Version B (20 min):** Phases 0, 1, 3, 4 condensed
+**condensed: the scroll's phase budgets are student-typing time, not a demo schedule** —
+and **a demonstration only: it is not equivalent to full hands-on practice.** Squads
+still run the full mission another day. **Version B (20 min):** Phases 0, 1, 3, 4 condensed
 (4 + 8 + 5 + 3 = 20) — the ILA preview (Phase 5) is read from the scroll on your own,
 and that gap is honest: the individual review is practiced in the source's 30-minute
 ILA instead.
@@ -80,8 +89,8 @@ code without changing what it should do.* Code that repeats takes more work to c
 unclear names hide mistakes. Grade 8 gave you functions — today you use them as a
 reforging tool.
 
-**Set up (Operator, 2 min):** VS Code → open your squad's practice folder → **New File**
-→ name it `before.py` → type exactly:
+**Set up (Operator, 2 min):** VS Code → open your practice folder → **New File**
+→ name it `before.py` (the squad's reference copy) → type exactly:
 
 ```py
 water = 4 * 15
@@ -106,7 +115,8 @@ be `____________________` — because `________________________________`.
 ## 🥷 PHASE 1 — Stage 1: the behavior-preserving refactor (10 min)
 
 **The move:** give the repeated calculation a **name** (a function) and the data a
-**home** (a list) — this is exactly SG24 §3's improved program. **New File** → `after.py`:
+**home** (a list) — this is exactly SG24 §3's improved program. **New File** → `after.py`
+(the squad's reference copy):
 
 ```py
 def get_amount(quantity, price):
@@ -134,12 +144,17 @@ print("Total sales:", total_sales)
 | One word for what changed | structure ☐ behavior ☐ (pick one) |
 
 **Why this counts as refactoring:** the *shape* changed (function + list + loop instead
-of three copy-pasted lines), the *behavior* did not — the proof is the identical output,
-not a promise. If the formula ever needs to change, you now edit **one** line instead of
+of three copy-pasted lines), the *behavior* did not — the evidence is the identical
+output, on this sample, not a promise. If the formula ever needs to change, you now edit **one** line instead of
 three: that is modularity (SG24 §1).
 
 **🎯 PREDICT:** if you changed `15` to `20` for Water only, the new total would be
-`________` — (Run it to confirm: `________`)
+`________` — run it to confirm: `________`, **then change `20` back to `15` and run
+again: the Stage-1 record must stay `Total sales: 225`.**
+
+**Handoff — your artifact (1 min):** every shinobi now owns their reviewable copy:
+**File → Save As → `after_<your name>.py`** (own computer: Save As the copy you typed).
+The reference `after.py` stays untouched — it is the squad's, not yours to rename.
 
 ---
 
@@ -149,13 +164,11 @@ three: that is modularity (SG24 §1).
 problems and ways to improve it — **respectful and specific**. Instead of "your code is
 bad," name the line and suggest a change.
 
-**The rotation:** **A reviews B · B reviews C · C reviews A** (Scout writes the names:
-A ____ → B ____ → C ____ → A ____).
+**The rotation:** **A reviews B · B reviews C · C reviews A** — Scout writes the real
+names: A `______` → B `______` → C `______` (each arrow means *reviews*).
 
-**Swap (2 min):** Operator copies your partner's `after.py` into your own folder as
-`review_<partner>.py` — you are reading, **not editing, your partner's file**.
-
-**Run the five questions (SG24 §2, verbatim) against your partner's program:**
+**The five questions (SG24 §2, verbatim)** — Navigator reads them once; they are your
+whole checklist:
 
 1. Does the program give the correct total?
 2. Are names meaningful?
@@ -163,15 +176,19 @@ A ____ → B ____ → C ____ → A ____).
 4. Does the program handle zero and negative values?
 5. Are the changes easy for another student to understand?
 
-**Write your individual review (Scout + every shinobi, 5 min):** at least **two specific
-comments** — **one strength and one useful improvement** — on your own rows below. This
-is *your* attributable contribution; initials or a squad stamp do not substitute.
+**Reviewer's turn — three turns of 2 min, rotation order:** each reviewer opens the
+partner's **`after_<partner name>.py`** (the handoff copy), **reads — never edits**, runs
+it once, answers question 4 live (zero/negative: handled or not?), and writes their row
+below. On a shared squad computer the keyboard follows the rotation; own computers: use
+the exchange method your sensei named. Every row carries **two specific comments** — one
+strength, one useful improvement — and **your initials**: this is *your* attributable
+contribution; a squad stamp does not substitute.
 
-| My review of | Strength (specific) | Useful improvement (specific) | My initials |
+| My review of (partner's file) | Strength (specific) | Useful improvement (specific) | My initials |
 | --- | --- | --- | --- |
-| `review_____.py` | | | |
+| `after_____.py` | | | |
 
-**🎯 PREDICT (yourself, before you read their answer):** will your partner's output also
+**🎯 PREDICT (each turn, before you run their file):** will your partner's output also
 be 225? ☐ yes ☐ no — then run it: `____________________`
 
 **Honest note:** question 4 is where most reviews bite today — the source's
@@ -190,8 +207,9 @@ It is a **new requirement**, and you announce it.
 error. 🎯 **PREDICT:** with the guard added, the same call will
 `________________________________`.
 
-**The change (Operator):** in `after.py`, replace the function body with the source's
-checked version — **only the function changes**:
+**The change (Operator):** in the reference `after.py`, replace the function body with
+the source's checked version — **only the function changes** (your `after_<name>.py`
+stays unguarded: it is your Stage-1 record):
 
 ```py
 def get_amount(quantity, price):
@@ -200,8 +218,8 @@ def get_amount(quantity, price):
     return quantity * price
 ```
 
-**Run the source's four quick tests (SG24 §4) — call them from a scratch line or the
-shell, one at a time:**
+**Run the source's four quick tests (SG24 §4) — add them one at a time as temporary
+lines at the bottom of `after.py` (below the print), running the file after each:**
 
 | # | Test | Prediction | Observed |
 | --- | --- | --- | --- |
@@ -249,14 +267,16 @@ more complicated is not faster.
 **The SG24 ILA (source-defined, 30 minutes, next session) — what will be asked:**
 - **Each student** writes their own sales calculator for **at least three products**,
   saved as `before.py`.
-- **Exchange programs** and give at least **two specific comments**: one strength and one
-  useful improvement (today's Phase 2 rows are your rehearsal).
+- **Work in pairs** (the source's words) — locally, pairs = today's **A→B→C rotation**:
+  every shinobi exchanges with exactly one partner, gives two specific comments, and
+  receives two. (Today's Phase 2 rows are your rehearsal).
 - **Refactor your pair's program to classes** — `after.py` — using **encapsulation** and
   **special dunder methods that allow operator overloading** (`__init__`, `__str__`,
   `__add__`). *The source's `oop_example.py` is your model — it will be on screen.*
 - **Test both versions** with the same three normal products, compare totals; then test
-  **zero quantity and a negative quantity using the checked function**; record what
-  happens; write a short explanation of one change that improved readability, reuse, or
+  **zero quantity and a negative quantity using the checked function — the Phase 3
+  guard; carry it into your ILA `after.py`** (the model's `__init__` runs the same
+  check); record what happens; write a short explanation of one change that improved readability, reuse, or
   efficiency. Submit both versions, test results, and peer comments.
 
 **Dunder scope — stated plainly:** writing dunders is **ILA work**, not today's work.

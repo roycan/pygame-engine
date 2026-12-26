@@ -27,7 +27,10 @@ round segments, each written by a different note-taker.**
   hardest for that facilitator (time? voices? decisions?).
 - **Action:** three rounds with rotating Facilitator / Note-taker / Participant seats.
 - **Observe:** by Round 3, **your name is in the Facilitator slot once and the
-  Note-taker slot once** — in your own handwriting (or keystrokes).
+  Note-taker slot once** — recorded individually in each round's header and checked
+  in the Phase 4 evidence boxes: the Note-taker dictates their segment and the
+  Operator types it into the shared minutes document, so the file shows whose
+  council it was, not whose fingers typed it.
 - **Explain:** why "who does what by when" is the line that makes minutes worth
   keeping — and how a change log tells your council where to look.
 
@@ -87,7 +90,11 @@ mission must produce; if it did not happen, the mission did not happen.
 
 **Version A (10 min):** sensei demonstrates Round 1 live and shows a finished segment —
 **a demonstration only: no rotation occurs, and it is not equivalent to practice.**
-**Version B (20 min):** Phases 0, 1, 2 + **two** rounds (3 + 3 + 4 + 8 + 2 = 20).
+**Version B (20 min):** a deliberately compressed schedule — Phase 0 = **3** ·
+Phase 1 = **3** (read-through tightened) · Phase 2 = **4** (log tightened) · **two
+4-minute rounds = 8** · Debrief (Phase 4) = **2** → **20**. The rounds are half the
+normal 7 minutes; **the normal rounds do not fit Version B** — phases and rounds are
+compressed on purpose, not spare time.
 **Honest limit:** two rounds cannot seat all three facilitators — one shinobi's
 facilitator turn is skipped in Version B, and their rotation completes at the graded
 FA's Part B (where your teacher assigns facilitator and note-taker anyway). Version B
@@ -191,7 +198,7 @@ before deciding anything. It is not a leaderboard.
 | --- | --- | --- |
 | 0:00–0:30 | Facilitator | Opens with the four-point agenda, names the note-taker |
 | 0:30–4:30 | All three | Discussion: progress (one line each) → blocker → next task |
-| 4:30–6:00 | Note-taker | Reads back **decisions** and **assigned tasks (member / task / deadline)** — members confirm |
+| 4:30–6:00 | Note-taker + Operator | Note-taker reads back **decisions** and **assigned tasks (member / task / deadline)** — members confirm while the Operator types the segment |
 | 6:00–7:00 | Facilitator | Closes; roles rotate for the next round; Operator saves (`Ctrl+S`) |
 
 **Round 1 — facilitator A, note-taker B** (seats per the rotation table):
