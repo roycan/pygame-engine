@@ -1,6 +1,6 @@
-# 🌀 RogueEdu — MISSION E-2: The Mission Board
+# 🌀 RogueEdu — C-RANK MISSION · SG25: The Mission Board
 
-*(Mission E-2 · SG25 Workshop · Grade 9 CS · Browser Scroll · 35 minutes · two pathways, one contract)*
+*(C-Rank Mission · SG25 Workshop · Grade 9 CS · Browser Scroll · 35 minutes · two pathways, one contract)*
 
 > **SG25 companion workshop —** plan work the way a team plans work: one tracker,
 > eight graded tasks, visible progress. Your squad **chooses one of two tools**;

@@ -1,6 +1,6 @@
-# 🌀 RogueEdu — MISSION E-4: The Broken Lab
+# 🌀 RogueEdu — C-RANK MISSION · SG27: The Broken Lab
 
-*(Mission E-4 · SG27 Workshop · Grade 9 CS · VS Code Scroll · 35 minutes + a separate 40-minute graded session · no Git, no engine, no accounts)*
+*(C-Rank Mission · SG27 Workshop · Grade 9 CS · VS Code Scroll · 35 minutes + a separate 40-minute graded session · no Git, no engine, no accounts)*
 
 > **SG27 companion workshop —** one class is doing too much. It walks, plays music, and
 > calculates taxes — a Swiss Army knife pretending to be a toolbox. Today you learn the
@@ -32,7 +32,7 @@ checklist.
 - **Explain:** why splitting *fragility* is the point — a change to alerts must never
   be able to break sensors.
 
-**Why this order (SG24 → … → SG27):** refactoring (E-1) taught you to change shape
+**Why this order (SG24 → … → SG27):** refactoring taught you to change shape
 without changing behavior. SRP tells you **where the cuts go** when the shape itself is
 wrong.
 
@@ -218,7 +218,7 @@ all three behaviors still reachable from somewhere.*
 
 **The three vocabulary words (§1.3) — write them in your own words:**
 - **Refactoring:** improving the internal structure **without changing external
-  behavior** ← the E-1 law, reused.
+  behavior** ← the SG24 law, reused.
 - **Maintainability:** how easy it is to modify the code to fix bugs or add features.
 - **Code smell:** a surface indication that there might be a deeper design problem.
   *Name one smell you just read in `User`:* `________________`

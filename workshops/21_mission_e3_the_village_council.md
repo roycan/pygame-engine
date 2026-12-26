@@ -1,6 +1,6 @@
-# 🌀 RogueEdu — MISSION E-3: The Village Council
+# 🌀 RogueEdu — B-RANK MISSION · SG26: The Village Council
 
-*(Mission E-3 · SG26 Workshop · Grade 9 CS · VS Code Scroll · 35 minutes · meetings on paper, minutes on disk, no Git re-teaching)*
+*(B-Rank Mission · SG26 Workshop · Grade 9 CS · VS Code Scroll · 35 minutes · meetings on paper, minutes on disk, no Git re-teaching)*
 
 > **SG26 companion workshop —** your squad already knows how to put work on GitHub
 > (B-1, B-2, the B-2 ILA). Today is **not** Git class. Today the council convenes:

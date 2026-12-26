@@ -1,6 +1,6 @@
-# 🌀 RogueEdu — MISSION E-1: The Reforge
+# 🌀 RogueEdu — C-RANK MISSION · SG24: The Reforge
 
-*(Mission E-1 · SG24 Workshop · Grade 9 CS · VS Code Scroll · 35 minutes · no Git, no engine, no accounts)*
+*(C-Rank Mission · SG24 Workshop · Grade 9 CS · VS Code Scroll · 35 minutes · no Git, no engine, no accounts)*
 
 > **SG24 companion workshop —** a working program is a good start, but it can still be
 > hard to read and harder to change. Today you improve a small canteen program **without
