@@ -238,12 +238,13 @@
   <h2>The Drawer: stash your mid-mission edits</h2>
   <div class="grid" style="grid-template-columns:1fr 1.05fr; margin-top:16px">
     <div class="vflow">
-      <div class="vf"><b>DEPLOYING.md</b> edited — badge <b>M</b>, unsaved to history</div>
+      <div class="vf" style="font-size:22px"><b>DEPLOYING.md</b> + <b>.gitignore</b> both <b>M</b>
+      <span class="small" style="font-size:19px">(tracked edits — the added <code>scratch.tmp</code> ignore rule is one of them)</span></div>
       <div class="varr">↓ <span style="font-family:var(--mono); font-size:20px; color:var(--muted)">Source Control ··· → Stash → Stash</span></div>
-      <div class="vf guard">working folder: <b>no M left</b> — changes are <b>parked in the drawer</b></div>
+      <div class="vf guard" style="font-size:22px"><b>no M rows left</b> — both tracked edits are <b>parked in the drawer</b></div>
       <div class="varr">↓</div>
-      <div class="vf good">the folder is quiet — switch, test, help a teammate…
-      <span class="small">(<b>U</b> files never entered the drawer; they stay put)</span></div>
+      <div class="vf good" style="font-size:22px"><span class="pausechip">PREDICT</span> Is <b>scratch.tmp</b> still hidden — or visible again?
+      <span class="small reveal" style="display:block; margin-top:8px; font-size:19px"><b>?? new_jutsu.py</b> and <b>?? scratch.tmp — visible again!</b> The drawer took the tracked <code>.gitignore</code> rule too; without it Git sees the file. <b>Pop</b> returns the rule and hides it again.</span></div>
     </div>
     <div class="grid tight" style="grid-template-columns:1fr">
       <div class="card"><h3>Not a commit</h3>
@@ -254,10 +255,11 @@
         <p class="small">A stash lives on <b>your machine and nowhere else</b>. Nothing reaches
         GitHub: no push, no pull, teammates cannot see it. <span class="lab cw">verified</span>
         <b>Stash is a local tool — GitHub is not involved at any step.</b></p></div>
-      <div class="card" style="border:3px solid var(--amber)"><h3>Untracked files stay outside</h3>
-        <p class="small">The default stash parks <b>tracked changes only</b>. Your
-        <b>U</b> files remain in the folder, untouched — saving you from a surprise
-        “where did my new file go?” <span class="lab re">B-3 M4</span></p></div>
+      <div class="card" style="border:3px solid var(--amber)"><h3>The tracked ignore rule</h3>
+        <p class="small">A plain stash parks <b>tracked changes only</b> — here, <b>both</b>
+        <code>DEPLOYING.md</code> and your added <code>.gitignore</code> rule. <b>U</b> files
+        (<code>new_jutsu.py</code>) stay put; with the rule parked, <code>scratch.tmp</code>
+        reappears as <b>??</b> — <b>not a fault, nothing lost</b>. <span class="lab re">B-3 M4</span></p></div>
     </div>
   </div>
   <div class="grid" style="grid-template-columns:1fr; margin-top:12px">
@@ -265,7 +267,7 @@
     box (“Optionally provide a stash message”) is your label on the drawer —
     <code>parked mid-mission</code> will still mean something an hour later.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>Mission B-3 M4</b> · stash push/list behavior verified in scratch rehearsal (tracked parked, untracked remain, local-only)</span><span>4 / 6</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>Mission B-3 M4</b> · tracked .gitignore rule parked → ?? scratch.tmp reappears; pop restores it · zero commits/pushes</span><span>4 / 6</span></div>
 </section>
 
 <!-- ================= SLIDE 5 · POP ================= -->

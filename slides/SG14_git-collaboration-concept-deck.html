@@ -158,8 +158,13 @@
         Git can store it</li>
         <li><b>Verification is a separate act</b> — and it needs a second pair of eyes</li>
       </ul>
-      <div class="flag" style="margin-top:14px; font-size:21px"><b>Mission B-2's warning, decoded</b> <span class="lab re">flashback</span>:
-      the chakra check said 3 passed <i>with a WARN</i>. Technically processed — honestly
+      <div class="flag" style="margin-top:14px; font-size:20px"><b>Code Clinic — the class's own-code check</b> <span class="lab re">flashback</span>:
+      from <code>rogue_edu/</code>, run <code>python check_my_class.py</code>. It inspects your class
+      definitions — required methods, safe construction, stat limits — and prints
+      <code>[PASS]</code> / <code>[WARN]</code> / <code>[FAIL]</code> lines plus a
+      <code>Summary: 3 passed, 0 warnings, 0 failures.</code> line. Read a <code>[WARN]</code> or
+      <code>[FAIL]</code> to diagnose what broke; <b>Green</b> = 0 warnings, 0 failures.
+      In B-2 the Code Clinic said 3 passed <i>with a WARN</i>: technically processed — honestly
       failed. Sharing code is not the same as trusting code.</div>
     </div>
   </div>
@@ -277,7 +282,7 @@ compare:<span class="k">feature/slime-stats</span>  <span class="c"># what you p
         <li><b>Moderately stronger</b> — numbers you can reason about (3 → 6: harder, winnable)</li>
         <li><b>Playable</b> — the starter game must remain winnable on the board</li>
         <li><b>Within limits</b> — <code>hp</code> in [1, 200]; <code>attack_power</code> in [0, 40]</li>
-        <li><b>Without warnings</b> — the chakra check prints <code>0 warnings</code></li>
+        <li><b>Without warnings</b> — the Code Clinic prints <code>0 warnings</code></li>
       </ul>
     </div>
     <div class="warn"><b>The argument the standard kills:</b> *"But 40 is inside [0, 40] —
@@ -293,7 +298,7 @@ compare:<span class="k">feature/slime-stats</span>  <span class="c"># what you p
 <section class="slide" id="s7">
   <div class="kicker">4 · Code reviews</div>
   <h2>Reading the actual diff — not the description</h2>
-  <div class="grid" style="grid-template-columns:1.1fr 1fr; margin-top:24px">
+  <div class="grid" style="grid-template-columns:1.1fr 1fr; margin-top:18px">
     <div>
 <pre class="code" style="font-size:20px"><span class="c">FILES CHANGED — the reviewer's first stop</span>
 rogue_edu/student_starter/classes.py
@@ -310,13 +315,14 @@ rogue_edu/student_starter/classes.py
       <b>reviewing</b> and <b>approving on faith</b>.</p>
     </div>
     <div class="grid" style="grid-template-columns:1fr">
-      <div class="card"><h3>What a review is <span class="lab cw">SG14</span></h3><p class="small">Checking someone's
-      code <b>before it is accepted</b> — catching errors, improving quality, keeping the
-      village's standards.</p></div>
+      <div class="card"><h3>What a code review is <span class="lab cw">SG14</span></h3><p class="small">The established professional practice of checking code
+      <b>before it is accepted</b> — catching errors, improving quality, keeping the
+      village's standards. <b>Debugging</b> is finding and fixing a defect; <b>Code Clinic</b>
+      is our classroom name for the check that supplies evidence.</p></div>
       <div class="card"><h3>What a review is NOT</h3><p class="small">Not spell-checking the
       commit message · not skimming the description · not rubber-stamping a friend.
       <b>SG 14 calls it "code review" for a reason.</b></p></div>
-      <div class="card"><h3>The reviewer runs it too</h3><p class="small">⚖️ Chakra check on the
+      <div class="card"><h3>The reviewer runs it too</h3><p class="small">⚖️ Code Clinic on the
       branch — the reviewer collects the <b>same evidence</b> the author sees: the
       <code>[WARN] … clamped to 40</code> line. Two machines, one truth.</p></div>
     </div>
@@ -335,8 +341,9 @@ rogue_edu/student_starter/classes.py
       the standard written before the attempt?</p></div>
       <div class="card"><p style="font-size:25px"><b>2 · Valid ranges.</b> hp in [1, 200],
       attack_power in [0, 40] — inside, honestly?</p></div>
-      <div class="card"><p style="font-size:25px"><b>3 · Warnings.</b> Quote the chakra
-      output line — verbatim. A WARN is public evidence, not a private feeling.</p></div>
+      <div class="card"><p style="font-size:25px"><b>3 · Warnings.</b> Quote the Code Clinic
+      output line — verbatim (a <code>[WARN]</code>, <code>[FAIL]</code>, or <code>[PASS]</code> line).
+      A WARN is public evidence, not a private feeling.</p></div>
     </div>
     <div class="grid" style="grid-template-columns:1fr; gap:16px">
       <div class="card"><p style="font-size:25px"><b>4 · Game behavior.</b> Will the board
@@ -379,8 +386,9 @@ hero in one hit. Propose values inside
       fails" — never "you failed." The next commit is the author's answer, and the
       village expects one.</p></div>
       <div class="card"><h3>Request changes ≠ rejection</h3><p class="small">It means:
-      <b>not yet, like this.</b> The PR stays open; the author answers with a commit.
-      In B-2 the fix took one line and one push.</p></div>
+      <b>not yet, like this.</b> The PR stays open; the author fixes the class or stat range
+      so the Code Clinic passes cleanly, re-runs <code>check_my_class.py</code>, and commits
+      to the same branch. In B-2 the fix took one line and one push.</p></div>
     </div>
   </div>
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG14 §1.3 Part 3</b> (comment, suggest improvement, requested changes) · <b>mission_b2 Phase 3</b> comment verified</span><span>9 / 25</span></div>
@@ -437,8 +445,8 @@ hero in one hit. Propose values inside
     <div class="card"><h3>Verified numbers from Mission B-2 <span class="lab re">flashback</span></h3>
       <p class="small">Attempt 1: <code>attack_power=99</code> → WARN, clamped to 40 ·
       Request changes with the quoted warning · Attempt 2: <code>hp=14, attack_power=6</code>
-      → <code>3 passed, 0 warnings</code> → Approved. <b>One line, one push, same branch —
-      the PR did the ceremony for you.</b></p></div>
+      → Code Clinic re-run: <code>3 passed, 0 warnings</code> → Approved. <b>One line, one push,
+      same branch — the PR did the ceremony for you.</b></p></div>
     <div class="card"><h3>Why the fix goes to the same branch</h3>
       <p class="small">The PR <i>is</i> the branch's proposal. New commits on that branch
       join the same review — history stays one story: attempt, evidence, answer, stamp.
@@ -636,7 +644,7 @@ git push          <span class="c"># the PR updates itself</span></pre>
           <li><b>All three marker lines gone</b> — any survivor means the fight is still on</li>
           <li><b>Both ideas present</b> — walls AND slimes, not one erased</li>
           <li><b>One coherent sentence</b> — the Elder must still sound wise</li>
-          <li><b>Chakra check green</b> — then commit, push, re-review</li>
+          <li><b>Code Clinic green</b> — re-run <code>check_my_class.py</code>, then commit, push, re-review</li>
         </ul></div>
       <div class="warn" style="font-size:21px"><b>Escape hatch:</b> drowning mid-resolution?
       <code>git merge --abort</code> restores your branch cleanly — read the map, then
@@ -757,7 +765,7 @@ __pycache__/   <span class="c"># python's scratch work</span>
 curriculum/    <span class="c"># teacher materials</span>
 plans/         <span class="c"># teacher answer keys</span>
 slides/*.pdf   <span class="c"># teacher-local exports</span></pre>
-      <p class="small" style="margin-top:10px">Why it matters to you: the chakra check and
+      <p class="small" style="margin-top:10px">Why it matters to you: the Code Clinic and
       the game run from a venv <b>outside history</b> — ignored on purpose, so squads
       clone <b>clean</b> games, not your machine's innards.</p>
     </div>
@@ -775,7 +783,7 @@ slides/*.pdf   <span class="c"># teacher-local exports</span></pre>
         Ignore files you can rebuild; track files you must remember.</div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG14 §1.2</b> (.gitignore, README.md definitions) · living examples: repo <code>.gitignore</code> + <code>README.md</code></span><span>21 / 25</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG14 §1.2</b> (.gitignore, README.md) · living examples in repo root</span><span>21 / 25</span></div>
 </section>
 
 <!-- ================= SLIDE 22 · COMPLETE WORKFLOW ================= -->
