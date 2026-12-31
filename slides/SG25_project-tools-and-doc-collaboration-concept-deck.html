@@ -75,7 +75,7 @@
   table.cmp{width:100%; border-collapse:collapse; font-size:24px}
   table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
                color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
-  table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
+  table.cmp td{padding:10px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
   /* kanban mockup (slide 4) */
   .kanban{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:14px}
   .kanban .col{background:#fffdf8; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
@@ -114,7 +114,7 @@
     <b>Plan the work before you build it — and show the work moving.</b></p>
   <p class="sub" style="margin-top:14px">Companion deck for SG25. Your squad picks the tool;
     the contract below is the same either way.</p>
-  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:44px">
+  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:24px">
     <div class="card">
       <h3>Source learning objectives (SG25)</h3>
       <ul class="ticks">
@@ -136,9 +136,11 @@
       </div>
       <div class="card">
         <h3>What you already know <span class="small">(D-5 · SG16)</span></h3>
-        <p class="small">Your squad's mission blueprint: roles, goals, and the paper
-        management card. Today that thinking goes digital — <b>no code, no Git commands,
-        browser only.</b></p>
+        <p class="small"><b>Missed it? The gist:</b> in Mission D-5 (SG16) your squad turned
+        one project idea into a <b>paper mission blueprint</b> — <b>roles</b> split across
+        members (Loremaster · Arena-Master · Scout), <b>goals</b> narrowed to a deliverable
+        scope, all recorded on a <b>paper mission management card</b>. Today that thinking
+        goes digital — <b>no code, no Git commands, browser only.</b></p>
       </div>
     </div>
   </div>
@@ -395,26 +397,34 @@
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: privacy rule per campus adaptation · GitHub Docs visibility + Google Drive Help sharing (2026-12-21) [V]</span><span>8 / 11</span></div>
 </section>
 
-<!-- ================= SLIDE 9 · PRACTICE VS FA ================= -->
+<!-- ================= SLIDE 9 · DOCUMENT COLLABORATION ================= -->
 <section class="slide" id="s9">
-  <div class="kicker">The contract</div>
-  <h2>Practice versus the graded FA</h2>
-  <table class="cmp" style="margin-top:6px">
-    <tr><th style="width:34%">Requirement</th><th style="width:33%">Today — SG25 practice</th><th style="width:33%">Graded FA — "Team Up: From Ideas to Action"</th></tr>
-    <tr><td><b>Tasks</b></td><td>3–4 practice tasks, all six data points</td><td><b>At least 8</b> clear, specific, relevant tasks</td></tr>
-    <tr><td><b>Motion</b></td><td>One task walked the full workflow + <b>2 log rows</b></td><td><b>Two tasks</b> walked To Do → In Progress → Completed = <b>4 log rows</b>, plus a live <b>movement window</b> your sensei may run</td></tr>
-    <tr><td><b>Team</b></td><td>Owners spread across three members</td><td>Distribution by roles &amp; skills · <b>Team Responsibilities</b> tab</td></tr>
-    <tr><td><b>Part B — Google Workspace</b></td><td>Folder created (Path B) / noted (Path A)</td><td>Folder <code>[sectionTeamName] – Project Management</code>: <b>Plan (Docs) · Task and Responsibility Matrix</b> (B: Tab 2 of tracker · A: squad workbook) <b>· Presentation (Slides)</b></td></tr>
-    <tr><td><b>Part C + rating</b></td><td>—</td><td>Five reflection questions + <b>individual peer rating 1–10</b> (separate 10 pts)</td></tr>
-    <tr><td><b>Submit</b></td><td>URL copied into squad notes</td><td><b>LMS:</b> squad · pathway · tracker URL · three members · folder URL</td></tr>
-  </table>
-  <div class="grid" style="grid-template-columns:1fr; margin-top:4px">
-    <div class="note" style="font-size:21px"><b>One rubric, 60 points total, both paths</b> — 50 across the five project
-    criteria (board setup · task creation · assignment · deadlines/priorities · document
-    management) + 10 for the separately evaluated peer rating: <b>inside the 60, not on
-    top of it.</b></div>
+  <div class="kicker">Document collaboration — the title's second half</div>
+  <h2>Many hands, one document — not many copies</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:22px">
+    <div class="card">
+      <h3>What it is · why it exists</h3>
+      <p class="small"><b>Document collaboration</b> (SG25 §1.2) is "the process of two or more people working together on the same digital document to create, edit, review, organize, and finalize information."</p>
+      <p class="small" style="margin-top:12px"><b>Why it exists (§1.2.1):</b> everyone works on the <b>latest version in real time</b> — no copies emailed back and forth, so "which file is the real one?" disappears; teammates review one another's work live.</p>
+      <p class="small" style="margin-top:12px">Six editors on six copies = six documents; one shared file = <b>one</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Document Collaboration Workflow <span class="small">(SG25 §1.2.2)</span></h3>
+      <ul class="ticks">
+        <li><b>1 · Store it in an online library</b> — one shared copy in the cloud (Drive, OneDrive, SharePoint)</li>
+        <li><b>2 · Confirm the collaboration type</b> — everyone at once, revisions in turn, or a review pass?</li>
+        <li><b>3 · Share the right way</b> — right people, right permission level</li>
+        <li><b>4 · Communicate in the document</b> — comments, replies, mentions beat side chat</li>
+        <li><b>5 · Finalize</b> — resolve every comment and suggested change before calling it done</li>
+        <li><b>6 · Share, don't send</b> — a link with the right permissions, never an attachment</li>
+      </ul>
+    </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG25 §Graded Formative Assessment</b> (Parts A–C) + <b>Rubric</b> 60/60 (50 + peer rating 10), verbatim structure [V]</span><span>9 / 11</span></div>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr; margin-top:12px">
+    <div class="note"><b>You already know the sharing half:</b> slide 8's two sharing stories are move 3 applied to your tracker — and they make your Part B folder documents collaborative the same way. The rubric grades this as <b>Document and File Management</b>.</div>
+    <div class="flag"><b>Not code collaboration:</b> branches, commits, and pull requests are how collaborators work on <i>code</i>. That is <b>SG26's</b> territory: named here, taught there.</div>
+  </div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG25 §1.2</b> definition (verbatim) · <b>§1.2.1</b> importance · <b>§1.2.2</b> workflow + six tips</span><span>9 / 11</span></div>
 </section>
 
 <!-- ================= SLIDE 10 · CHOOSING ================= -->
@@ -447,9 +457,10 @@
     updated</b> — a perfect plan nobody maintains loses to an honest plan everyone updates.
     Choose, build, and commit to the update habit.</div>
     <div class="flag" style="margin-top:14px"><b>Source note:</b> SG25 names <i>Trello</i>
-    as its example tool ("e.g., Trello"). This campus runs <b>GitHub Projects or Google
-    Sheets</b> — same competency, same rubric, campus-adapted tools. The source document
-    itself is not changed.</div>
+    as its example tool ("e.g., Trello"); its learning resource surveys <b>six free PM
+    tools</b> — ClickUp, Wrike, Monday.com, Jira, Asana, Trello. This campus runs
+    <b>GitHub Projects or Google Sheets</b> — same competency, same rubric, campus-adapted
+    tools. The source document itself is not changed.</div>
   </div>
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG25 competency header</b> ("a project management board (e.g., Trello)") + campus adaptation · criteria [I]</span><span>10 / 11</span></div>
 </section>
