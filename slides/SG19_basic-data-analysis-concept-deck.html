@@ -125,8 +125,9 @@
       </div>
       <div class="card">
         <h3>You already lived this <span class="lab re">Mission C-8</span></h3>
-        <p class="small">You cleaned a village ledger until it was honest. Today you ask
-        it questions — and the answers are only as good as that cleaning was.</p>
+        <p class="small">You cleaned a village ledger — 8 raw rows down to 6 retained.
+        Today the <b>C-9 tally</b> is a fresh cleaned ledger: you ask <b>it</b> questions,
+        and the answers are only as good as that cleaning was.</p>
       </div>
     </div>
   </div>
@@ -137,7 +138,7 @@
 <section class="slide" id="s2">
   <div class="kicker">The workflow you are stepping into</div>
   <h2>Cleaning was step two. This is step three.</h2>
-  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:26px">
+  <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:6px">
     <div class="card">
       <h3>The six-step data analysis workflow <span class="lab cw">SG19</span></h3>
       <div class="vflow" style="margin-top:8px">
@@ -162,8 +163,8 @@
         machine learning, no guessing. Snapshot, not crystal ball.</p>
       </div>
       <div class="note" style="font-size:22px"><span class="pausechip">PREDICT</span>
-        Before any code: your C-8 ledger held 14 records once it was cleaned. Name
-        <b>one question</b> you could answer with numbers alone — and one you
+        Before any code: the <b>C-9 tally</b> is a cleaned ledger of mission records.
+        Name <b>one question</b> you could answer with numbers alone — and one you
         <b>could not</b>.</div>
     </div>
   </div>
@@ -188,7 +189,7 @@ cleared = []
 
 <span class="c"># a second condition, chained</span>
 big = [m <span class="k">for</span> m <span class="k">in</span> missions
-       <span class="k">if</span> m[<span class="s">"rank"</span>] <span class="k">in</span> (<span class="s">"B"</span>, <span class="s">"C"</span>) <span class="k">and</span> m[<span class="s">"ryo_reward"</span>] &gt; 1000]</pre>
+       <span class="k">if</span> m[<span class="s">"rank"</span>] <span class="k">in</span> (<span class="s">"X"</span>, <span class="s">"Y"</span>) <span class="k">and</span> m[<span class="s">"ryo_reward"</span>] &gt; 1000]</pre>
       <p class="small" style="margin-top:10px"><i>(executed before this deck shipped —
       the comprehension and the loop produce the identical list)</i></p>
     </div>
@@ -207,12 +208,12 @@ big = [m <span class="k">for</span> m <span class="k">in</span> missions
           <li>Count the subset <b>before</b> you average it: <code>len()</code> first</li>
         </ul>
       </div>
-      <div class="flag" style="font-size:21px"><b>Predict before you run:</b> of 14
-      records, how many have <code>success == True</code>? Write the number down, then
-      run it. A wrong prediction is information, not failure.</div>
+      <div class="flag" style="font-size:21px"><b>Predict before you run:</b> 8 illustrative
+      records — 3 with <code>success == True</code>. How many does the filter keep?
+      Write it down, then run it.</div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR1 §1 Data Filtering</b> ("conditional statements inside loops or list comprehensions") · code executed, both forms compared</span><span>3 / 11</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR1 §1 Data Filtering</b> ("conditional statements inside loops or list comprehensions") · code executed</span><span>3 / 11</span></div>
 </section>
 
 <!-- ================= SLIDE 4 · THE SIX NUMBERS ================= -->
@@ -238,7 +239,7 @@ big = [m <span class="k">for</span> m <span class="k">in</span> missions
     <code>total / count if count &gt; 0 else 0</code>. An empty subset is data, not a
     crash — slide 10.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR1 §2 Descriptive Summary Statistics</b> (Count/Sum/Mean/Median/Min/Max definitions verbatim) · Python docs: builtins + statistics</span><span>4 / 11</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR1 §2 Descriptive Summary Statistics</b> (definitions verbatim) · Python docs: builtins, statistics</span><span>4 / 11</span></div>
 </section>
 
 <!-- ================= SLIDE 5 · MEDIAN MECHANICS ================= -->
@@ -273,7 +274,7 @@ median = ordered[n <span class="k">//</span> 2] <span class="k">if</span> n % 2 
     is middle <i>by position</i>, not middle <i>by value</i> — plausible, printed with
     confidence, and wrong. Rescue card R3 in your scroll catches exactly this.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR1 §2 Median</b> ("middle value when ordered … average of the two middle numbers") · examples executed with statistics.median</span><span>5 / 11</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR1 §2 Median</b> ("middle value when ordered …") · examples executed</span><span>5 / 11</span></div>
 </section>
 
 <!-- ================= SLIDE 6 · MEAN VS MEDIAN ================= -->
@@ -306,9 +307,8 @@ median = <span class="k">statistics</span>.median(values)  <span class="c"># 300
       used and why.</b> Reporting only the flattering number is the first step toward
       the dishonest chart SG 22 warns about.</div>
       <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
-        <p class="small"><b>Your mission file was built for this:</b> one reward sits
-        far above the rest. When your mean and median split apart, that is the dataset
-        talking — not your code being broken.</p>
+        <p class="small"><b>Mean and median split apart?</b> Ask what is pulling the
+        mean — data talking, not code.</p>
       </div>
     </div>
   </div>
@@ -389,9 +389,9 @@ median = <span class="k">statistics</span>.median(values)  <span class="c"># 300
         groups come out in the order you first met them — not alphabetically, not by
         size. <code>sorted(grouped)</code> if you want a fixed reading order.</p>
       </div>
-      <div class="flag" style="font-size:21px"><b>Predict:</b> grouping 14 records by
-      <code>rank</code> gives how many buckets? (The file uses three ranks — write the
-      number before you run it.)</div>
+      <div class="flag" style="font-size:21px"><b>Predict:</b> a file's records carry
+      <b>4 distinct</b> <code>rank</code> values. How many buckets does the loop create?
+      Write the number before you run it.</div>
     </div>
   </div>
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 19 LR2 "How to Group Data Using Python Dictionaries"</b> (six-step algorithm, verbatim) · code executed</span><span>8 / 11</span></div>
@@ -403,13 +403,13 @@ median = <span class="k">statistics</span>.median(values)  <span class="c"># 300
   <h2>Aggregation: one summary per category</h2>
   <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:24px">
     <div>
-      <p class="small" style="margin-bottom:10px"><b>Structure, with illustrative
-      numbers — your figures come from the mission file:</b></p>
+      <p class="small" style="margin-bottom:10px"><b>Illustrative bucket names —
+      your counts and sums come from the file you analyze:</b></p>
       <table class="cmp">
         <tr><th>Bucket</th><th>Count</th><th>Sum</th><th>Mean</th></tr>
-        <tr><td><code>rank D</code></td><td>—</td><td>—</td><td>—</td></tr>
-        <tr><td><code>rank C</code></td><td>—</td><td>—</td><td>—</td></tr>
-        <tr><td><code>rank B</code></td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td><code>rank X</code></td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td><code>rank Y</code></td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td><code>rank Z</code></td><td>—</td><td>—</td><td>—</td></tr>
       </table>
       <p class="small" style="margin-top:12px">Fill it by looping the buckets:
       <code>len(vals)</code>, <code>sum(vals)</code>, <code>sum(vals)/len(vals)</code>.</p>
@@ -499,8 +499,8 @@ median = <span class="k">statistics</span>.median(values)  <span class="c"># 300
       <div class="card" style="border:3px solid var(--red)">
         <h3 style="color:var(--red)">The claim you must not make</h3>
         <p class="small">Descriptive statistics describe <b>what is in this file</b>.
-        They do not predict tomorrow, prove cause, or justify a policy. Fourteen
-        records is fourteen records — say the number.</p>
+        They do not predict tomorrow, prove cause, or justify a policy. A number
+        without its N is a rumor — say the number.</p>
       </div>
       <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
         <h3 style="color:var(--green)">Next: SG 20 — Handling Data Sources</h3>

@@ -355,7 +355,7 @@ total_sales = 0
 <!-- ================= s9 · DUNDERS ================= -->
 <section class="slide" id="s9">
   <div class="kicker">SG24 §5 · special methods you will meet in the ILA</div>
-  <h2>Three dunder names — recognition, not mastery</h2>
+  <h2>Four dunder names — recognition, not mastery</h2>
   <div class="grid" style="grid-template-columns:repeat(3,1fr); margin-top:30px">
     <div class="card">
       <h3><code>__init__</code></h3>
@@ -366,8 +366,8 @@ total_sales = 0
       <p class="small">How the object is represented as <b>human-readable text when printed</b> — e.g. <code>Water: 4 x 15 = 60</code>.</p>
     </div>
     <div class="card">
-      <h3><code>__add__</code></h3>
-      <p class="small"><b>Operator overloading</b> — lets <code>+</code> work between objects: <code>Item + Item</code> adds their amounts. Python's <code>sum()</code> then works on a list of Items.</p>
+      <h3><code>__add__</code> + <code>__radd__</code></h3>
+      <p class="small"><b>Operator overloading</b> — <code>__add__</code> adds <code>Item + Item</code>. <code>sum()</code> starts at <code>0</code>, so <code>0 + Item</code> needs <code>__radd__</code> to hand the work to <code>__add__</code>.</p>
     </div>
   </div>
   <div class="card" style="margin-top:14px">
@@ -376,8 +376,8 @@ total_sales = 0
     <span class="k">def</span> __init__(self, name, quantity, price): ...      <span class="c"># builds + validates</span>
     <span class="k">def</span> get_amount(self): <span class="k">return</span> self.quantity * self.price
     <span class="k">def</span> __add__(self, other): ...                       <span class="c"># Item + Item → total</span>
+    <span class="k">def</span> __radd__(self, other): <span class="k">return</span> self.__add__(other)  <span class="c"># 0 + Item → total</span>
     <span class="k">def</span> __str__(self): ...                              <span class="c"># printable line</span>
-
 total_sales = sum(products)   <span class="c"># operator overloading does the adding</span></pre>
   </div>
   <div class="warn" style="margin-top:8px"><b>Scope honesty:</b> this workshop stops at the names. Writing dunders happens in the ILA with this model on screen — not in a preview.</div>

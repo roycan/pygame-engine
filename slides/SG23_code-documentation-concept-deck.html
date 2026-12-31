@@ -48,7 +48,7 @@
         padding:16px 24px; font-size:23px; line-height:1.45}
   .flag b{color:var(--amber)}
   .grid{display:grid; gap:24px}
-  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px; min-width:0}
   .card h3{font-size:30px; margin-bottom:10px}
   .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
   ul.ticks{list-style:none}
@@ -59,6 +59,7 @@
   pre.code .k{color:#8fd3c7}
   pre.code .s{color:#e6c98a}
   pre.code .c{color:#8a8474; font-style:italic}
+  #s5 pre.code{white-space:pre-wrap; overflow-wrap:anywhere}
   code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
        padding:2px 8px; border-radius:6px}
   .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
@@ -156,10 +157,10 @@
   <h2>Four kinds of documentation — know which one you are writing</h2>
   <table class="cmp" style="margin-top:24px">
     <tr><th>Type</th><th>Where it lives</th><th>Answers</th></tr>
-    <tr><td><b>Code level</b></td><td>inline comments · docstrings</td><td>What does <b>this line or block</b> do?</td></tr>
-    <tr><td><b>High level</b></td><td>module docstring · README overview</td><td>What is this file's <b>role in the whole program</b>?</td></tr>
+    <tr><td><b>Code level</b></td><td>inline comments · docstrings · module docstring</td><td>What does <b>this line or block</b> do?</td></tr>
+    <tr><td><b>High level</b></td><td>flowcharts · UML diagrams · SRS / DDS</td><td>What is this file's <b>role in the whole program</b>?</td></tr>
     <tr><td><b>Internal</b></td><td>team conventions document</td><td>How do <b>we</b> name, space and structure things here?</td></tr>
-    <tr><td><b>External</b></td><td>API guides · user-facing README</td><td>How does someone <b>use</b> this without reading the source?</td></tr>
+    <tr><td><b>External</b></td><td>API guides · user-facing README · README overview</td><td>How does someone <b>use</b> this without reading the source?</td></tr>
   </table>
   <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
     <div class="note" style="font-size:23px"><b>The SG's point:</b> these four are not
@@ -365,7 +366,7 @@
     written entirely by one person scores below a good one the squad actually built
     together.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Grading Rubric: 20pts</b> (5 criteria × 4/3/2/1, verbatim criteria column) — this rubric exists only in copy 1 of the source file</span><span>9 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Grading Rubric: 20pts</b> (5 criteria × 4/3/2/1, verbatim criteria column) — identical in both copies of the source file</span><span>9 / 10</span></div>
 </section>
 
 <!-- ================= SLIDE 10 · CLOSE ================= -->

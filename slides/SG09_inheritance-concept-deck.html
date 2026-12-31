@@ -297,12 +297,13 @@ print(<span class="d">isinstance</span>(dog1, Animal))</pre>
       (<code>mkdir -p ~/RogueEdu</code> → <code>git clone …</code> → <code>code .</code>).
       Last week's scroll (D-3 → C-2) woke the game and ran your first controlled
       experiment. <b>We will not repeat those steps here.</b></p>
-      <h3 style="margin-top:16px">After today's session: <span class="lab re">recommended new mission</span></h3>
-      <p class="small">⚠ <b>Gap, honestly flagged:</b> no existing mission has you
-      <i>write a child class</i> yet. Recommended companion (teacher creates the file):
-      <b>“Mission 1 — The Goblin Dynasty”</b> (draft in your mission map handout):
-      add <code>Goblin(Villain)</code> and a one-line <code>GoblinKing(Goblin)</code> to
-      <code>classes.py</code>, register them, watch them ride the engine's loop.</p>
+      <h3 style="margin-top:16px">Your first child class <span class="lab re">Mission C-4</span></h3>
+      <p class="small">In <b>Mission C-4 (Tactical Retreat)</b> squads wrote
+      <code>class CowardGoblin(Slime)</code> — calling <code>super().__init__(x, y)</code>
+      and overriding <code>act(view)</code> so a wounded goblin flees; the check printed
+      <code>[PASS] Villain 'CowardGoblin'</code>. Today's <code>Goblin(Villain)</code> and
+      <code>GoblinKing(Goblin)</code> example zooms in on that same move: a child inherits
+      its parent's setup and adds or overrides behaviour.</p>
     </div>
     <div>
 <pre class="code" style="font-size:21px"><span class="k">class</span> Goblin(<span class="g">Villain</span>):          <span class="c"># child of an ENGINE parent</span>
@@ -545,9 +546,9 @@ print(g.name)   <span class="c"># ?</span></pre>
       <h3>Mission map for the week</h3>
       <ul class="ticks">
         <li><b>Before Session 1:</b> Mission Zero (done — one-time setup)</li>
-        <li><b>After Session 1:</b> <b>Mission 1 (recommended draft): Goblin Dynasty</b> —
-        write <code>Goblin(Villain)</code> + one-line <code>GoblinKing(Goblin)</code>,
-        register both, play. <i>Gap flagged: no such mission exists yet.</i></li>
+        <li><b>Session 1 anchor:</b> <b>Mission C-4 (Tactical Retreat) — your first child class</b>:
+        squads wrote <code>CowardGoblin(Slime)</code> with <code>super().__init__(x, y)</code>
+        and an overridden <code>act(view)</code>; today consolidates that experience.</li>
         <li><b>After Session 2:</b> <b>Mission 2 (recommended draft): Crash Lab</b> — delete
         <code>super()</code>, read the AttributeError, restore, verify 3 PASS with the doctor.</li>
         <li><b>ILA today:</b> Activity 2 (above)</li>
