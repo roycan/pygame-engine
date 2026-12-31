@@ -106,13 +106,12 @@
   <p class="sub" style="margin-top:20px; font-size:34px; color:var(--ink)">
     <b>From Idea to Application — the journey your blueprint already started.</b></p>
   <p class="sub" style="margin-top:14px">You planned, interrogated, and sketched. Today, software developers hand you the names.</p>
-  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:30px">
+  <div class="grid" style="grid-template-columns:1.15fr 1fr; margin-top:10px">
     <div class="card">
       <h3>Where this unit goes</h3>
       <ul class="ticks">
-        <li><b>Meeting 1:</b> recall the Hungry Grove mission → name what you did
-        (<b>Planning · Requirements Analysis · Design</b>) → meet the project documents
-        (TOR · SRS · Design Document) and all seven SDLC activities</li>
+        <li><b>Meeting 1:</b> recall Hungry Grove → name <b>Planning · Requirements
+        Analysis · Design</b> → meet the TOR, SRS, Design Document, and seven SDLC activities</li>
         <li><b>Meeting 2:</b> why different projects need different rhythms → the
         <b>nine SDLC models</b> → choose and justify one for the Cookie App</li>
         <li><b>Next mission:</b> the official Cookie simulation — feeding your SG 16
@@ -178,8 +177,8 @@
   <div class="grid" style="grid-template-columns:1fr 1fr 1fr; margin-top:30px">
     <div class="card"><h3>§1 · Initial Project Plan</h3>
       <p class="small">Problem · users/stakeholders · purpose · <b>scope</b> (existing
-      pieces only — the engine is frozen) · constraints (stat ranges, chakra check
-      without warnings) · deliverables.</p></div>
+      pieces only — the engine is frozen) · constraints (stat ranges, Code Clinic — the
+      class's own-code checker — without warnings) · deliverables.</p></div>
     <div class="card"><h3>§2 · Software Requirements</h3>
       <p class="small">The distilled requirement — <i>"a clear warning about the danger
       before entering the Slime's attack range"</i> — functional requirements, a user
@@ -212,7 +211,7 @@
 <section class="slide" id="s4">
   <div class="kicker">The naming ceremony</div>
   <h2>What developers call what you did</h2>
-  <div class="grid" style="grid-template-columns:1fr 110px 1fr 110px 1fr; margin-top:34px; align-items:stretch">
+  <div class="grid" style="grid-template-columns:1fr 110px 1fr 110px 1fr; margin-top:20px; align-items:stretch">
     <div class="card" style="text-align:center">
       <p class="small" style="font-family:var(--mono); color:var(--muted)">you filled §1 —<br>problem · users · scope · constraints</p>
       <p style="font-size:40px; font-weight:700; color:var(--teal); margin-top:14px">PLANNING</p>
@@ -239,12 +238,15 @@
       diagrams).</p>
     </div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr; margin-top:26px">
+  <div class="grid" style="grid-template-columns:1fr; margin-top:14px">
     <div class="note" style="font-size:24px"><b>Keep the wall you built in D-4:</b>
     requirements describe <b>the problem</b>; design decides <b>the solution</b>. In
     formal language: the SRS states <i>what</i> the system must do; the Design Document
     states <i>how</i> it will be done. Mixing them is how projects promise things nobody
     designed.</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr; margin-top:8px">
+    <div class="note" style="font-size:19px; line-height:1.35; padding:12px 20px"><b>The whole journey has a name:</b> the <b>Software Development Life Cycle (SDLC)</b> is a structured process that developers follow to create a solution that answers the needs or requirements of an individual or an organization — a clear framework for managing work and aiming for high-quality software. <b>Stages feed one another</b> — each uses the previous stage's output (Planning → Requirements Analysis → Design → Implementation → Testing → Deployment → Maintenance); how strictly you keep that order depends on the model (Meeting 2). <b>Example:</b> a school library book-loan app — who may borrow (Planning), search/reserve rules (Requirements Analysis), screens (Design), code (Implementation), a reservation test (Testing), release to students (Deployment), overdue-rule fixes (Maintenance).</div>
   </div>
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG15 § phase table rows 1–3 + Annex A/B/C titles</b> · mapped to <b>09_mission_d4_record.md §1–§3</b></span><span>4 / 25</span></div>
 </section>
@@ -299,7 +301,7 @@
       <div class="card" style="background:var(--green-wash); border-color:#c4d8bd">
         <h3 style="color:var(--green)">Your version <span class="lab re">D-4 §2</span></h3>
         <p class="small">The warning requirement (problem-shaped, solution-neutral), a user
-        story, validation requirements (ranges, chakra check without warnings, warning
+        story, validation requirements (ranges, Code Clinic without warnings, warning
         before the first bite) — and your two questions to the Gamekeeper.</p>
       </div>
       <div class="card"><h3>The official example <span class="lab cw">Cookie App · Annex B</span></h3>
@@ -355,7 +357,7 @@
       <p style="font-size:24px; line-height:2">
       A · "The player must be warned before entering the Slime's attack range."<br><br>
       B · "Place an Elder near tile (7,7) whose dialogue warns about the bite."<br><br>
-      C · "The warning must be seen before the first bite, and the chakra check must
+      C · "The warning must be seen before the first bite, and the Code Clinic must
       pass without warnings."</p>
       <p class="small" style="margin-top:14px">The D-4 test applies: <b>would the sentence
       still make sense if we solved it with a wall instead of an NPC?</b></p>
@@ -577,7 +579,7 @@
 <section class="slide" id="s15">
   <div class="kicker">Model 2 of 9</div>
   <h2>V-Model — every step plans its own test</h2>
-  <svg viewBox="0 0 1500 440" style="width:100%; margin-top:24px" aria-hidden="true">
+  <svg viewBox="0 0 1500 440" style="width:100%; margin-top:16px" aria-hidden="true">
     <path d="M 150 60 L 750 400 L 1350 60" stroke="#0e7268" stroke-width="8" fill="none"/>
     <circle cx="150" cy="60" r="16" fill="#0e7268"/><circle cx="450" cy="170" r="16" fill="#0e7268"/>
     <circle cx="750" cy="400" r="16" fill="#0e7268"/><circle cx="1050" cy="170" r="16" fill="#0e7268"/>
@@ -593,7 +595,7 @@
     <text x="1030" y="420" font-family="monospace" font-size="26" fill="#96591a">↔ unit tests</text>
     <text x="180" y="120" font-family="monospace" font-size="24" fill="#6f6a5c">acceptance criteria written here</text>
   </svg>
-  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:18px">
+  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:8px">
     <div class="card"><h3>What it is <span class="lab cw">SG15</span></h3>
       <p class="small"><b>Verification and Validation:</b> extends Waterfall by
       <b>pairing each development phase with a corresponding testing phase</b>. While you
@@ -758,7 +760,7 @@
       minutes, not terms.</p></div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG15 §1.2</b> (DevOps: integration, automation, CI/CD) · culture-not-sequence correction per approved brief · Render example from DEPLOYING.md</span><span>20 / 25</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG15 §1.2</b> (DevOps: CI/CD) · culture-not-sequence correction · Render example: DEPLOYING.md</span><span>20 / 25</span></div>
 </section>
 
 <!-- ================= SLIDE 21 · RUP ================= -->
