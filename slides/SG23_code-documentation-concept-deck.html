@@ -48,7 +48,7 @@
         padding:16px 24px; font-size:23px; line-height:1.45}
   .flag b{color:var(--amber)}
   .grid{display:grid; gap:24px}
-  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px}
+  .card{background:#fffdf8; border:1px solid var(--line); border-radius:14px; padding:26px 30px; min-width:0}
   .card h3{font-size:30px; margin-bottom:10px}
   .card p, .card li{font-size:24px; line-height:1.45; color:#3c382f}
   ul.ticks{list-style:none}
@@ -59,6 +59,7 @@
   pre.code .k{color:#8fd3c7}
   pre.code .s{color:#e6c98a}
   pre.code .c{color:#8a8474; font-style:italic}
+  #s5 pre.code{white-space:pre-wrap; overflow-wrap:anywhere}
   code{font-family:var(--mono); font-size:.92em; background:var(--paper2);
        padding:2px 8px; border-radius:6px}
   .chip{display:inline-block; font-family:var(--mono); font-size:17px; background:var(--paper2);
@@ -119,7 +120,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 — Code Documentation</b> (competency, outline, LR1, Activity 1, Annex A) · companion workshop: <b>17_mission_c13_*</b></span><span>1 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 — Code Documentation</b> (competency, outline, LR1, Activity 1, Annex A) · companion workshop: <b>17_mission_c13_*</b></span><span>1 / 8</span></div>
 </section>
 
 <!-- ================= SLIDE 2 · WHO READS IT ================= -->
@@ -147,7 +148,7 @@
     Open your own `classes.py`. Name <b>one place</b> where you had to guess what the
     code meant the first time you read it. That guess is the gap today closes.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Summary</b> ("future readers in mind — teammates, teachers, or even your future self", verbatim)</span><span>2 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Summary</b> ("future readers in mind — teammates, teachers, or even your future self", verbatim)</span><span>2 / 8</span></div>
 </section>
 
 <!-- ================= SLIDE 3 · FOUR TYPES ================= -->
@@ -156,10 +157,10 @@
   <h2>Four kinds of documentation — know which one you are writing</h2>
   <table class="cmp" style="margin-top:24px">
     <tr><th>Type</th><th>Where it lives</th><th>Answers</th></tr>
-    <tr><td><b>Code level</b></td><td>inline comments · docstrings</td><td>What does <b>this line or block</b> do?</td></tr>
-    <tr><td><b>High level</b></td><td>module docstring · README overview</td><td>What is this file's <b>role in the whole program</b>?</td></tr>
+    <tr><td><b>Code level</b></td><td>inline comments · docstrings · module docstring</td><td>What does <b>this line or block</b> do?</td></tr>
+    <tr><td><b>High level</b></td><td>flowcharts · UML diagrams · SRS / DDS</td><td>What is this file's <b>role in the whole program</b>?</td></tr>
     <tr><td><b>Internal</b></td><td>team conventions document</td><td>How do <b>we</b> name, space and structure things here?</td></tr>
-    <tr><td><b>External</b></td><td>API guides · user-facing README</td><td>How does someone <b>use</b> this without reading the source?</td></tr>
+    <tr><td><b>External</b></td><td>API guides · user-facing README · README overview</td><td>How does someone <b>use</b> this without reading the source?</td></tr>
   </table>
   <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
     <div class="note" style="font-size:23px"><b>The SG's point:</b> these four are not
@@ -169,7 +170,7 @@
     The unit's real work is adding the other three — and making #1 say something the
     code cannot say for itself.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 LR1</b> (four types table: code level / high level / internal / external)</span><span>3 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 LR1</b> (four types table: code level / high level / internal / external)</span><span>3 / 8</span></div>
 </section>
 
 <!-- ================= SLIDE 4 · DOCSTRINGS ================= -->
@@ -210,7 +211,7 @@
       If the code still says everything it said, the docstring was decoration.</div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 LR1</b> (code-level documentation: inline comments and docstrings) · example values illustrative</span><span>4 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 LR1</b> (code-level documentation: inline comments and docstrings) · example values illustrative</span><span>4 / 8</span></div>
 </section>
 
 <!-- ================= SLIDE 5 · COMMENTS ================= -->
@@ -241,7 +242,7 @@
     mean <i>no</i> comments — it means comments are reserved for what naming cannot
     carry: <b>intent, constraints, and reasons.</b></div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 LR1 key point 2</b> (inline comments) <b>+ key point 4</b> (refactor for self-documenting code) · right-hand example drawn from this course's own engine boundary</span><span>5 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 LR1 key point 2</b> (inline comments) <b>+ key point 4</b> (refactor for self-documenting code) · right-hand example drawn from this course's own engine boundary</span><span>5 / 8</span></div>
 </section>
 
 <!-- ================= SLIDE 6 · NAMING ================= -->
@@ -265,7 +266,7 @@
     conventions document asks for <b>good and bad examples</b> per row. Writing the bad
     example is how you discover what your rule actually forbids.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Annex A §A Name Convention</b> (7-row table) · examples drawn from this course's own files</span><span>6 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Annex A §A Name Convention</b> (7-row table) · examples drawn from this course's own files</span><span>6 / 8</span></div>
 </section>
 
 <!-- ================= SLIDE 7 · THE TEAM DOCUMENT ================= -->
@@ -298,78 +299,11 @@
     documents creates a <b>professional workflow that mirrors industry practice</b>."
     This is not busywork — it is the actual job.</div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Annex A §B–§D + Documentation Standards</b> (indentation, file organization, error handling, version control, README, changelog)</span><span>7 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Annex A §B–§D + Documentation Standards</b> (indentation, file organization, error handling, version control, README, changelog)</span><span>7 / 8</span></div>
 </section>
 
-<!-- ================= SLIDE 8 · TRIAD ================= -->
+<!-- ================= SLIDE 8 · CLOSE ================= -->
 <section class="slide" id="s8">
-  <div class="kicker">The three-way read</div>
-  <h2>Curriculum wording · Python reality · engine boundary</h2>
-  <div class="grid" style="grid-template-columns:1fr 1fr 1fr; margin-top:26px">
-    <div class="card">
-      <h3><span class="lab cw">CURRICULUM WORDING</span></h3>
-      <p class="small">"Apply code conventions in a development team project. Document
-      code using <b>comments and external documentation</b>." Two obligations — the
-      code <b>and</b> the documents around it.</p>
-      <p class="small" style="margin-top:10px">Judged on a <b>20-point rubric</b>
-      (slide 9): clarity, consistency, completeness, collaboration, presentation.</p>
-    </div>
-    <div class="card">
-      <h3><span class="lab pr">PYTHON REALITY</span></h3>
-      <p class="small">Python gives documentation <b>first-class syntax</b>: the
-      module/class/function <b>docstring</b> is a real object —
-      <code>SomeClass.__doc__</code> — so tools like <code>help()</code> and PyDoc can
-      read it and render it.</p>
-      <p class="small" style="margin-top:10px">A comment is thrown away by the parser.
-      A docstring <b>survives</b> and can be extracted. That is the technical
-      difference behind the advice.</p>
-    </div>
-    <div class="card" style="border:3px solid var(--green)">
-      <h3 style="color:var(--green)"><span class="lab re">ROGUEEDU ENGINE</span></h3>
-      <p class="small">You edit exactly <b>two files</b>: <code>classes.py</code> and
-      <code>game_config.py</code>. Both already ship with a module docstring and class
-      docstrings — <b>you are extending an existing documentation culture, not starting
-        one.</b></p>
-      <p class="small" style="margin-top:10px">The engine itself is read-only for you;
-      your documentation obligation is to the files you own.</p>
-    </div>
-  </div>
-  <div class="grid" style="grid-template-columns:1fr; margin-top:24px">
-    <div class="warn" style="font-size:23px"><b>Honest boundary:</b> documenting your
-    code does not make it correct. The chakra check still decides whether your classes
-    work — documentation is judged by a <b>human</b> reading it, against a rubric, and
-    it can be beautifully written and still describe the wrong behaviour.</div>
-  </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 competency line</b> · docstring-as-object verified in CPython (function.__doc__) · starter-file state read directly</span><span>8 / 10</span></div>
-</section>
-
-<!-- ================= SLIDE 9 · RUBRIC ================= -->
-<section class="slide" id="s9">
-  <div class="kicker">How it is judged</div>
-  <h2>The 20-point rubric, in plain language</h2>
-  <table class="cmp" style="margin-top:24px">
-    <tr><th>Criterion</th><th>What "Excellent" looks like</th></tr>
-    <tr><td><b>Clarity</b> (4)</td><td>Rules are precise, easy to follow, consistently formatted</td></tr>
-    <tr><td><b>Consistency</b> (4)</td><td>Conventions align across <b>all</b> examples and categories</td></tr>
-    <tr><td><b>Completeness</b> (4)</td><td>Covers naming, spacing, comments, file structure, documentation</td></tr>
-    <tr><td><b>Team collaboration</b> (4)</td><td>Evident group input; roles clearly defined and balanced</td></tr>
-    <tr><td><b>Professionalism &amp; presentation</b> (4)</td><td>Well organized, formatted, visually clear (Markdown or Docs)</td></tr>
-  </table>
-  <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:24px">
-    <div class="note" style="font-size:23px"><b>Read the progression, not the words:</b>
-    each row slides <i>Excellent → Proficient → Developing → Beginning</i>. You are not
-    chasing perfection — you are climbing four named steps, and you can see exactly
-    which step you are on.</div>
-    <div class="flag" style="font-size:22px"><b>Two rows are not about code at all:</b>
-    <b>team collaboration</b> and <b>presentation</b>. A perfect conventions document
-    written entirely by one person scores below a good one the squad actually built
-    together.</div>
-  </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Grading Rubric: 20pts</b> (5 criteria × 4/3/2/1, verbatim criteria column) — this rubric exists only in copy 1 of the source file</span><span>9 / 10</span></div>
-</section>
-
-<!-- ================= SLIDE 10 · CLOSE ================= -->
-<section class="slide" id="s10">
   <div class="kicker">Mission close</div>
   <h2>Leave the trail you would want to follow</h2>
   <div class="grid" style="grid-template-columns:1.2fr 1fr; margin-top:24px">
@@ -398,14 +332,14 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Summary + Annex A</b> (team conventions document, README, changelog) · objectives: code conventions + comments and external documentation</span><span>10 / 10</span></div>
+  <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG 23 Summary + Annex A</b> (team conventions document, README, changelog) · objectives: code conventions + comments and external documentation</span><span>8 / 8</span></div>
 </section>
 
 </div></div>
 
 <div id="hud">
   <button id="prev">←</button>
-  <span id="count">1 / 10</span>
+  <span id="count">1 / 8</span>
   <button id="next">→</button>
 </div>
 
