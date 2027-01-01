@@ -16,7 +16,7 @@
   *{box-sizing:border-box; margin:0}
   body{background:#2a2721; font-family:var(--serif); color:var(--ink); overflow:hidden}
   #stage{position:fixed; inset:0}
-  #scaler{position:absolute; transform-origin:top left}
+  #scaler{position:absolute; width:1920px; height:1080px; transform-origin:top left}
   .slide{width:1920px; height:1080px; background:var(--paper); position:absolute;
          padding:80px 110px 110px; display:none; flex-direction:column;
          box-shadow:0 10px 60px rgba(0,0,0,.5)}
@@ -104,8 +104,8 @@
   table.cmp th{font-family:var(--mono); font-size:18px; letter-spacing:.08em; text-transform:uppercase;
                color:var(--muted); text-align:left; padding:10px 16px; border-bottom:2px solid var(--ink)}
   table.cmp td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4}
-  #hud{position:fixed; right:26px; bottom:20px; z-index:50; display:flex; gap:10px;
-       font-family:var(--mono); color:#cfc8b8; align-items:center}
+  #hud{position:absolute; right:26px; top:20px; bottom:auto; z-index:50; display:flex; gap:10px;
+       font-family:var(--mono); color:var(--muted); align-items:center}
   #hud button{background:#3a362e; color:#e8e2d4; border:1px solid #57524a;
        border-radius:8px; font-family:var(--mono); font-size:16px; padding:8px 14px; cursor:pointer}
   @media print{
@@ -957,13 +957,13 @@ git help everyday      <span class="c"># the daily commands</span></pre>
   <div class="foot"><span>© 2026 Sir Roy · </span><span class="src">source: <b>SG13 §1.1</b> (steps, prerequisites, GitHub Education, git help) · lab reality: teacher/mission_b1_teacher_prep.md</span><span>25 / 25</span></div>
 </section>
 
-</div></div>
-
 <div id="hud">
   <button id="prev">←</button>
   <span id="count">1 / 25</span>
   <button id="next">→</button>
 </div>
+
+</div></div>
 
 <script>
 (function(){
